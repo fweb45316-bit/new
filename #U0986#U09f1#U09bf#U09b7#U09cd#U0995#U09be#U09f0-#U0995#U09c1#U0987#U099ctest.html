@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>আৱিষ্কাৰ কুইজ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans Assamese","Noto Sans Bengali","Arial",sans-serif;
+  color:#172033;
+  background:radial-gradient(circle at 15% 10%,#52677c 0,#182b42 48%,#0d1728 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.5vw,18px);
+}
+.app{
+  width:min(100%,1050px);height:100%;max-height:950px;
+  display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);
+}
+.hero{
+  flex:0 0 clamp(112px,25vh,260px);min-height:0;
+  border-radius:clamp(18px,3vw,34px);
+  background:linear-gradient(110deg,#ff9d21,#ffd16a 55%,#ff9d21);
+  box-shadow:0 7px 24px #ffb33d55,inset 0 0 0 2px #ffffff55;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #fff7;border-radius:50%;width:150px;height:150px}
+.hero:before{left:-65px;top:-80px}.hero:after{right:-70px;bottom:-100px}
+.hero h1{
+  font-size:clamp(27px,5vw,55px);font-weight:900;line-height:1.35;
+  color:#182033;text-shadow:0 2px 0 #fff8,0 4px 10px #6c3b1740;
+  position:relative;z-index:1;
+}
+.quiz{
+  flex:1;min-height:0;background:#fff;border-radius:clamp(20px,3vw,34px);
+  padding:clamp(13px,2.4vw,25px);display:flex;flex-direction:column;
+  gap:clamp(8px,1.35vh,14px);box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,2.1vw,22px);font-weight:800}
+.progress{height:clamp(10px,1.7vh,17px);background:#dedfe3;border-radius:99px;overflow:hidden;flex-shrink:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9b20,#ffca55);border-radius:99px;transition:width .3s}
+.question{
+  font-size:clamp(19px,3.2vw,34px);font-weight:900;line-height:1.35;
+  min-height:2.3em;display:flex;align-items:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,14px);flex-shrink:0}
+.answer{
+  min-height:clamp(48px,8.5vh,84px);border:3px solid #dce1eb;border-radius:clamp(13px,2vw,22px);
+  background:#f2f5fb;color:#1d293b;text-align:left;padding:8px clamp(10px,2vw,22px);
+  font-size:clamp(14px,2.3vw,23px);font-weight:750;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.answer:active{transform:scale(.98)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#d9f7e5;border-color:#20a65a;color:#126b37}
+.answer.wrong{background:#ffe0e0;border-color:#e24b4b;color:#a51e1e}
+.media{
+  flex:1;min-height:70px;border-radius:clamp(14px,2vw,24px);overflow:hidden;
+  background:linear-gradient(135deg,#302e68,#48256b);position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
+.media:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff22;border-radius:inherit}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.score{font-size:clamp(15px,2.4vw,23px);font-weight:850}
+.next{
+  min-height:clamp(48px,7.5vh,72px);border:0;border-radius:18px;
+  background:#a9a9a9;color:#fff;font-size:clamp(17px,2.8vw,26px);font-weight:900;
+  width:100%;cursor:not-allowed;flex-shrink:0;
+}
+.next.ready{background:linear-gradient(100deg,#ff9b20,#f6b83c);cursor:pointer;box-shadow:0 5px 14px #ffae3645}
+.result{display:none;text-align:center;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.result h2{font-size:clamp(25px,5vw,46px)}
+.result p{font-size:clamp(19px,3vw,28px);font-weight:800}
+.restart{border:0;border-radius:14px;padding:13px 30px;background:#ff9f26;color:#172033;font-size:20px;font-weight:900}
+@media (max-width:600px){
+  body{padding:6px}
+  .app{gap:7px}
+  .hero{flex-basis:clamp(105px,22vh,205px);border-radius:24px}
+  .quiz{padding:12px;gap:8px;border-radius:24px}
+  .question{min-height:2.25em}
+  .answer{min-height:clamp(46px,7.5vh,66px);border-width:2px}
+  .media{min-height:65px}
+  .next{min-height:48px}
+}
+@media (max-height:650px){
+  .hero{flex-basis:19vh}
+  .quiz{gap:6px;padding:10px}
+  .answer{min-height:42px}
+  .question{font-size:clamp(17px,2.7vw,25px);min-height:1.8em}
+  .media{min-height:55px}
+  .next{min-height:42px}
+}
+
+.hero{justify-content:flex-start;text-align:left;gap:clamp(14px,3vw,34px)}
+.hero h1{text-align:left}
+.portrait-wrap{height:100%;max-height:220px;aspect-ratio:1;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.portrait-wrap:before{content:"";position:absolute;inset:-7px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 10px #fff,0 0 20px #ff8a00;animation:photoRing 2.5s linear infinite}
+.portrait-wrap:after{content:"";position:absolute;inset:-12px;border-radius:35px;border:2px dashed #fff9;animation:photoSpin 9s linear infinite}
+.portrait{width:100%;height:100%;max-height:none;aspect-ratio:1;border:0;position:relative;z-index:1;border-radius:20px;object-fit:cover}
+@keyframes photoRing{0%,100%{box-shadow:0 0 8px #fff,0 0 15px #ff8a00}50%{box-shadow:0 0 18px #fff,0 0 32px #ff5a00}}
+@keyframes photoSpin{to{transform:rotate(360deg)}}
+.level-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow:auto;min-height:0;padding:3px}
+.level-btn{border:2px solid #d8deea;border-radius:14px;background:#f3f5fa;padding:10px 4px;font-weight:900;font-size:clamp(13px,2vw,19px);color:#273449}
+.level-btn.done{background:#d9f7e5;border-color:#1eaa58;color:#087b38}
+.level-btn:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.level-btn.locked{background:#e8ebf1;color:#7b8494;border-color:#d4d9e2}
+.unlock-note{font-size:clamp(12px,1.8vw,16px);font-weight:800;color:#a15b08;text-align:center}
+.level-btn.current{border-color:#ff9f26;box-shadow:0 0 0 3px #ffbd6540}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;font-weight:900;font-size:clamp(13px,2vw,21px)}
+.level-tag{color:#07833d;background:#dcf8e7;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.back-btn{border:0;background:#e9edf5;color:#273449;border-radius:10px;padding:7px 12px;font-weight:800}
+#levelScreen{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+#gameScreen{display:none;flex-direction:column;gap:clamp(8px,1.2vh,13px);min-height:0;flex:1}
+.level-heading{text-align:center;font-size:clamp(18px,3vw,28px);font-weight:900}
+.level-note{text-align:center;color:#64748b;font-size:clamp(12px,1.8vw,16px)}
+.quiz{gap:clamp(8px,1.2vh,13px)}
+@media(max-width:600px){.hero{gap:12px}.portrait-wrap{max-width:42%;height:100%}.level-menu{gap:7px}.level-btn{padding:9px 2px}}
+@media(max-height:650px){.hero{flex-basis:19vh}.level-menu{gap:6px}.level-btn{padding:6px 2px}}
+
+.media{flex:1;min-height:58px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#252d68,#54266d);isolation:isolate}
+.media:before,.media:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;z-index:-1;width:clamp(90px,20vw,180px);height:clamp(90px,20vw,180px);animation:orbitGlow 4s ease-in-out infinite}
+.media:before{left:7%;top:5%}.media:after{right:8%;bottom:-40%}
+.media-content{text-align:center;color:#fff;z-index:1;padding:8px}
+.media-title{font-size:clamp(17px,2.8vw,28px);font-weight:900;animation:softPulse 2s ease-in-out infinite}
+.media-subtitle{font-size:clamp(11px,1.5vw,15px);opacity:.85;margin-top:4px}
+.spark{position:absolute;color:#fff;opacity:.8;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.s1{left:22%;top:18%}.spark.s2{right:20%;top:18%;animation-delay:.7s}.spark.s3{right:10%;bottom:20%;animation-delay:1.2s}
+.equalizer{position:absolute;left:10%;right:10%;bottom:9%;height:20px;display:flex;align-items:center;justify-content:center;gap:5px}
+.equalizer i{display:block;width:5px;height:var(--h,12px);border-radius:20px;background:#f3c66b;animation:bars .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.equalizer i:nth-child(3n){--h:18px;--d:.2s}.equalizer i:nth-child(3n+1){--h:10px;--d:.4s}.equalizer i:nth-child(3n+2){--h:23px;--d:.1s}
+@keyframes bars{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1.15);opacity:1}}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.2);opacity:1}}
+@keyframes orbitGlow{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="portrait-wrap"><img class="portrait" src="https://i.supaimg.com/ad054955-8497-4a46-a57a-d32ab8732ea1/20823e78-80c4-4c58-9fee-1d8b7c4b2795.png" alt="আৱিষ্কাৰ"></div><h1>আৱিষ্কাৰ<br>কুইজ</h1></header>
+<section class="quiz">
+<div id="levelScreen"><div class="level-heading">কুইজৰ ১০টা লেভেল</div><div class="level-note">প্ৰতিটো লেভেলত ১০টা প্ৰশ্ন আছে। পৰৱৰ্তী লেভেল খুলিবলৈ ক্ৰমে ১, ২, ৩...টা শুদ্ধ উত্তৰ দিব লাগিব।</div><div class="unlock-note" id="unlockNote">লেভেল ১ খোলা আছে</div><div class="level-menu" id="levelMenu"></div>
+<div class="media"><div class="media-content"><div class="media-title">💡 আৱিষ্কাৰৰ জগত 💡</div><div class="media-subtitle">কোনে কি আৱিষ্কাৰ কৰিছিল?</div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="gameScreen">
+<div class="game-head"><button class="back-btn" id="backBtn">← লেভেল</button><span class="level-tag" id="levelLabel">1</span><span id="counter">প্ৰশ্ন 1 / 10</span></div>
+<div class="topline"><span>স্কোৰ: <b id="scoreTop">0</b></span><span id="totalProgress">মুঠ 0 / 100</span></div><div class="progress"><span id="progressBar"></span></div>
+<h2 class="question" id="question"></h2><div class="answers" id="answers"></div>
+<div class="media"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="media-content"><div class="media-title">💡 আৱিষ্কাৰৰ জগত 💡</div><div class="media-subtitle">কোনে কি আৱিষ্কাৰ কৰিছিল?</div></div><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bottom"><div class="score">মুঠ স্কোৰ: <span id="scoreBottom">0</span></div></div><button class="next" id="next" disabled>পৰৱৰ্তী প্ৰশ্ন</button>
+<div class="result" id="result"><h2 id="resultTitle">লেভেল সম্পূৰ্ণ!</h2><p id="finalScore"></p><p id="resultMessage"></p><button class="restart" id="retryLevel">পুনৰ চেষ্টা কৰক</button><button class="restart" id="toLevels">লেভেল বাছনি কৰক</button></div>
+</div></section></main>
+<script>
+const quiz = [{q:"টেলিফোন কোনে আৱিষ্কাৰ কৰিছিল?",e:"📞",a:"আলেকজেণ্ডাৰ গ্ৰাহাম বেল",o:["টমাছ এডিচন","নিকোলা টেছলা","গুগলিয়েলমো মাৰ্কনি"]},
+{q:"বিজুলী বাতি (লাইট বাল্ব) কোনে আৱিষ্কাৰ কৰিছিল?",e:"💡",a:"টমাছ আলভা এডিচন",o:["আলেকজেণ্ডাৰ গ্ৰাহাম বেল","বেঞ্জামিন ফ্ৰেংকলিন","মাইকেল ফেৰাডে"]},
+{q:"এৰোপ্লেন কোনে আৱিষ্কাৰ কৰিছিল?",e:"✈️",a:"ৰাইট ভাতৃদ্বয় (অৰভিল আৰু উইলবাৰ)",o:["লিঅ'নাৰ্ডো দা ভিঞ্চি","চাৰ্লছ লিণ্ডবাৰ্গ","এমেলিয়া ইয়াৰহাৰ্ট"]},
+{q:"ৰেডিঅ' কোনে আৱিষ্কাৰ কৰিছিল?",e:"📻",a:"গুগলিয়েলমো মাৰ্কনি",o:["টমাছ এডিচন","আলেকজেণ্ডাৰ গ্ৰাহাম বেল","নিকোলা টেছলা"]},
+{q:"পেনিচিলিন কোনে আৱিষ্কাৰ কৰিছিল?",e:"💊",a:"আলেকজেণ্ডাৰ ফ্লেমিং",o:["লুই পাষ্টুৰ","এডৱাৰ্ড জেনাৰ","ৰবাৰ্ট কক"]},
+{q:"মুদ্ৰণ যন্ত্ৰ (প্ৰিণ্টিং প্ৰেছ) কোনে আৱিষ্কাৰ কৰিছিল?",e:"📰",a:"জোহানেছ গুটেনবাৰ্গ",o:["বেঞ্জামিন ফ্ৰেংকলিন","উইলিয়াম কেক্সটন","লিঅ'নাৰ্ডো দা ভিঞ্চি"]},
+{q:"ভাপ ইঞ্জিনক ব্যৱহাৰযোগ্য কৰাৰ কৃতিত্ব কাৰ?",e:"🚂",a:"জেমছ ৱাট",o:["জৰ্জ ষ্টিফেনছন","ৰবাৰ্ট ফুলটন","টমাছ নিউকমেন"]},
+{q:"প্ৰথম ব্যৱহাৰযোগ্য অটোমোবাইল কোনে বনাইছিল?",e:"🚗",a:"কাৰ্ল বেঞ্জ",o:["হেনৰী ফোৰ্ড","গটলিব ডাইমলাৰ","ৰবাৰ্ট ফুলটন"]},
+{q:"ৱৰ্ল্ড ৱাইড ৱেব (WWW) কোনে আৱিষ্কাৰ কৰিছিল?",e:"🌐",a:"টিম বাৰ্নাৰ্ছ-লী",o:["বিল গেটছ","ষ্টিভ জবছ","মাৰ্ক জুকাৰবাৰ্গ"]},
+{q:"এক্স-ৰে কোনে আৱিষ্কাৰ কৰিছিল?",e:"🦴",a:"উইলহেল্ম ৰণ্টগেন",o:["মেৰী কিউৰী","হেনৰী বেকৰেল","এলবাৰ্ট আইনষ্টাইন"]},
+{q:"ডিনামাইট কোনে আৱিষ্কাৰ কৰিছিল?",e:"💣",a:"আলফ্ৰেড ন’বেল",o:["ৰবাৰ্ট অপেনহাইমাৰ","টমাছ এডিচন","নিকোলা টেছলা"]},
+{q:"টেলিগ্ৰাফ আৰু মৰ্ছ ক’ড কোনে উদ্ভাৱন কৰিছিল?",e:"📡",a:"চেমুৱেল মৰ্ছ",o:["আলেকজেণ্ডাৰ গ্ৰাহাম বেল","টমাছ এডিচন","গুগলিয়েলমো মাৰ্কনি"]},
+{q:"ফ’ন’গ্ৰাফ (ধ্বনি ৰেকৰ্ডিং) কোনে আৱিষ্কাৰ কৰিছিল?",e:"🎵",a:"টমাছ এডিচন",o:["আলেকজেণ্ডাৰ গ্ৰাহাম বেল","এমিল বাৰ্লিনাৰ","গুগলিয়েলমো মাৰ্কনি"]},
+{q:"বেটাৰী কোনে আৱিষ্কাৰ কৰিছিল?",e:"🔋",a:"এলেচান্দ্ৰো ভল্টা",o:["মাইকেল ফেৰাডে","বেঞ্জামিন ফ্ৰেংকলিন","টমাছ এডিচন"]},
+{q:"অণুবীক্ষণ যন্ত্ৰৰ বিকাশ কোনে কৰিছিল?",e:"🔬",a:"এণ্টনী ভান লিউৱেনহুক",o:["ৰবাৰ্ট হুক","গেলিলিঅ’ গেলিলি","আইজাক নিউটন"]},
+{q:"দূৰবীক্ষণ যন্ত্ৰক জনপ্ৰিয় কৰাৰ কৃতিত্ব কাৰ?",e:"🔭",a:"গেলিলিঅ’ গেলিলি",o:["আইজাক নিউটন","জোহানেছ কেপলাৰ","টাইক’ ব্ৰাহে"]},
+{q:"ডিজেল ইঞ্জিন কোনে আৱিষ্কাৰ কৰিছিল?",e:"🚛",a:"ৰুডলফ ডিজেল",o:["কাৰ্ল বেঞ্জ","গটলিব ডাইমলাৰ","হেনৰী ফোৰ্ড"]},
+{q:"এয়াৰ কণ্ডিশনিং কোনে আৱিষ্কাৰ কৰিছিল?",e:"❄️",a:"উইলিছ কেৰিয়াৰ",o:["টমাছ এডিচন","মাইকেল ফেৰাডে","বেঞ্জামিন ফ্ৰেংকলিন"]},
+{q:"মাইক্ৰ’ৱেভ অ’ভেন কোনে আৱিষ্কাৰ কৰিছিল?",e:"🍲",a:"পাৰ্চি স্পেন্সাৰ",o:["টমাছ এডিচন","আলেকজেণ্ডাৰ গ্ৰাহাম বেল","ৰুডলফ ডিজেল"]},
+{q:"লেজাৰ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🔴",a:"থিয়ড’ৰ মেইমেন",o:["এলবাৰ্ট আইনষ্টাইন","নিকোলা টেছলা","টমাছ এডিচন"]},
+{q:"প্ৰথম ম’বাইল ফোন কোনে বনাইছিল?",e:"📱",a:"মাৰ্টিন কুপাৰ",o:["আলেকজেণ্ডাৰ গ্ৰাহাম বেল","ষ্টিভ জবছ","বিল গেটছ"]},
+{q:"কম্পিউটাৰৰ ধাৰণা (এনালিটিকেল ইঞ্জিন) কোনে দিছিল?",e:"💻",a:"চাৰ্লছ বেবেজ",o:["এলান ট্যুৰিং","বিল গেটছ","ষ্টিভ জবছ"]},
+{q:"ট্ৰেনজিষ্টৰ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🔌",a:"শ্বকলী, বাৰ্ডিন আৰু ব্ৰাটেইন",o:["টমাছ এডিচন","নিকোলা টেছলা","মাইকেল ফেৰাডে"]},
+{q:"টেলিভিছনৰ ইলেক্ট্ৰনিক আৱিষ্কাৰ কোনে কৰিছিল?",e:"📺",a:"ফিলো ফাৰ্ণছৱৰ্থ",o:["জন লগি বেয়াৰ্ড","টমাছ এডিচন","আলেকজেণ্ডাৰ গ্ৰাহাম বেল"]},
+{q:"বাস্কেটবল কোনে আৱিষ্কাৰ কৰিছিল?",e:"🏀",a:"জেমছ নেইস্মিথ",o:["মাইকেল জৰ্ডান","উইলিয়াম মৰ্গান","জেক ডেম্পছি"]},
+{q:"জিপৰ আধুনিক ডিজাইন কোনে বনাইছিল?",e:"🧥",a:"গিডিয়ন ছুণ্ডবেক",o:["এলিয়াছ হাউ","আইজাক মেৰিট ছিংগাৰ","টমাছ এডিচন"]},
+{q:"ভল্কেনাইজড ৰবাৰ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🛞",a:"চাৰ্লছ গুডইয়াৰ",o:["জন ডানলপ","হেনৰী ফোৰ্ড","কাৰ্ল বেঞ্জ"]},
+{q:"চিলাই যন্ত্ৰ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🧵",a:"এলিয়াছ হাউ",o:["আইজাক ছিংগাৰ","টমাছ এডিচন","আলেকজেণ্ডাৰ গ্ৰাহাম বেল"]},
+{q:"কাগজ তৈয়াৰ কৰা প্ৰক্ৰিয়াৰ কৃতিত্ব কাৰ?",e:"📄",a:"চাই লুন (চীন)",o:["জোহানেছ গুটেনবাৰ্গ","বেঞ্জামিন ফ্ৰেংকলিন","লিঅ'নাৰ্ডো দা ভিঞ্চি"]},
+{q:"চকাৰ আৱিষ্কাৰ প্ৰায় ক’ত হৈছিল?",e:"⚙️",a:"মেছ’পটেমিয়া",o:["মিশৰ","চীন","ভাৰত"]},
+{q:"গানপাউডাৰৰ আৱিষ্কাৰ ক’ত হৈছিল?",e:"🧨",a:"চীন",o:["ভাৰত","ইউৰোপ","মিশৰ"]},
+{q:"ছেলপক্স ভেকছিন কোনে উদ্ভাৱন কৰিছিল?",e:"💉",a:"এডৱাৰ্ড জেনাৰ",o:["লুই পাষ্টুৰ","আলেকজেণ্ডাৰ ফ্লেমিং","ৰবাৰ্ট কক"]},
+{q:"ষ্টেথ’স্কোপ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🩺",a:"ৰেনে লেননেক",o:["হিপ’ক্ৰেটিছ","উইলিয়াম হাৰ্ভে","লুই পাষ্টুৰ"]},
+{q:"এনেস্থেছিয়াৰ আধুনিক ব্যৱহাৰ কোনে আৰম্ভ কৰিছিল?",e:"😷",a:"উইলিয়াম মৰ্টন",o:["জোচেফ লিষ্টাৰ","ফ্ল’ৰেন্স নাইটিংগেল","লুই পাষ্টুৰ"]},
+{q:"ব্ৰেইল লিপি কোনে আৱিষ্কাৰ কৰিছিল?",e:"👆",a:"লুই ব্ৰেইল",o:["হেলেন কেলাৰ","টমাছ এডিচন","আলেকজেণ্ডাৰ গ্ৰাহাম বেল"]},
+{q:"এলিভেটৰৰ ছেফটি ব্ৰেক কোনে আৱিষ্কাৰ কৰিছিল?",e:"🛗",a:"এলিছা অ’টিছ",o:["টমাছ এডিচন","হেনৰী ফোৰ্ড","কাৰ্ল বেঞ্জ"]},
+{q:"টাইপৰাইটাৰৰ ব্যৱহাৰযোগ্য মডেল কোনে বনাইছিল?",e:"⌨️",a:"ক্ৰিষ্টোফাৰ লেথম শ্ব’লছ",o:["টমাছ এডিচন","আলেকজেণ্ডাৰ গ্ৰাহাম বেল","চাৰ্লছ বেবেজ"]},
+{q:"কেমেৰা (ডেগেৰ’টাইপ)ৰ বিকাশ কোনে কৰিছিল?",e:"📷",a:"লুই ডেগেৰ",o:["জৰ্জ ইষ্টমেন","টমাছ এডিচন","ভিক্টৰ হুগ’"]},
+{q:"চিনেমা (মুভি)ৰ ব্যৱসায়িক আৱিষ্কাৰ কোনে কৰিছিল?",e:"🎬",a:"লুমিয়েৰ ভাতৃদ্বয়",o:["টমাছ এডিচন","চাৰ্লী চাপলিন","জৰ্জ মেলিয়েছ"]},
+{q:"হট এয়াৰ বেলুন কোনে উড়াইছিল?",e:"🎈",a:"মণ্টগোলফিয়াৰ ভাতৃদ্বয়",o:["ৰাইট ভাতৃদ্বয়","লিঅ'নাৰ্ডো দা ভিঞ্চি","চাৰ্লছ লিণ্ডবাৰ্গ"]},
+{q:"অভ্যন্তৰীণ দহন ইঞ্জিনৰ ব্যৱহাৰযোগ্য বিকাশ কোনে কৰিছিল?",e:"🔥",a:"নিক’লাছ অ’ট’",o:["ৰুডলফ ডিজেল","কাৰ্ল বেঞ্জ","জেমছ ৱাট"]},
+{q:"এচি কাৰেণ্ট ছিষ্টেমৰ বিকাশ কোনে কৰিছিল?",e:"⚡",a:"নিকোলা টেছলা",o:["টমাছ এডিচন","মাইকেল ফেৰাডে","বেঞ্জামিন ফ্ৰেংকলিন"]},
+{q:"লাইটনিং ৰড কোনে আৱিষ্কাৰ কৰিছিল?",e:"🌩️",a:"বেঞ্জামিন ফ্ৰেংকলিন",o:["মাইকেল ফেৰাডে","টমাছ এডিচন","নিকোলা টেছলা"]},
+{q:"ইলেক্ট্ৰনৰ আৱিষ্কাৰ কোনে কৰিছিল?",e:"⚛️",a:"জে.জে. টমছন",o:["আৰ্ণেষ্ট ৰাদাৰফোৰ্ড","নীলছ ব’হৰ","এলবাৰ্ট আইনষ্টাইন"]},
+{q:"ৰেডিঅ’এক্টিভিটীৰ আৱিষ্কাৰ কোনে কৰিছিল?",e:"☢️",a:"হেনৰী বেকৰেল",o:["মেৰী কিউৰী","আৰ্ণেষ্ট ৰাদাৰফোৰ্ড","উইলহেল্ম ৰণ্টগেন"]},
+{q:"ৰেডিয়ামৰ আৱিষ্কাৰ কোনে কৰিছিল?",e:"💎",a:"মেৰী কিউৰী",o:["হেনৰী বেকৰেল","আৰ্ণেষ্ট ৰাদাৰফোৰ্ড","এলবাৰ্ট আইনষ্টাইন"]},
+{q:"প্ৰথম ব্যৱহাৰযোগ্য ষ্টীমশ্বিপ কোনে বনাইছিল?",e:"🚢",a:"ৰবাৰ্ট ফুলটন",o:["জেমছ ৱাট","জৰ্জ ষ্টিফেনছন","কাৰ্ল বেঞ্জ"]},
+{q:"ৰেলৱে ল’ক’ম’টিভৰ বিকাশ কোনে কৰিছিল?",e:"🚆",a:"জৰ্জ ষ্টিফেনছন",o:["জেমছ ৱাট","ৰবাৰ্ট ফুলটন","টমাছ নিউকমেন"]},
+{q:"কটন জিন কোনে আৱিষ্কাৰ কৰিছিল?",e:"🌱",a:"এলি হুইটনী",o:["জন ডিয়াৰ","চাইৰাছ মেককৰ্মিক","হেনৰী ফোৰ্ড"]},
+{q:"মেকানিকেল ৰিপাৰ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🌾",a:"চাইৰাছ মেককৰ্মিক",o:["এলি হুইটনী","জন ডিয়াৰ","জেমছ ৱাট"]},
+{q:"ষ্টীল বনোৱাৰ বেছেমাৰ প্ৰক্ৰিয়া কোনে উদ্ভাৱন কৰিছিল?",e:"🏗️",a:"হেনৰী বেছেমাৰ",o:["এণ্ড্ৰু কাৰ্নেগী","জেমছ ৱাট","টমাছ এডিচন"]},
+{q:"প্ৰথম ব্যৱহাৰযোগ্য হেলিকপ্টাৰ কোনে উদ্ভাৱন কৰিছিল?",e:"🚁",a:"ইগৰ ছিক’ৰ্ছকী",o:["ৰাইট ভাতৃদ্বয়","লিঅ'নাৰ্ডো দা ভিঞ্চি","চাৰ্লছ লিণ্ডবাৰ্গ"]},
+{q:"জেট ইঞ্জিন কোনে আৱিষ্কাৰ কৰিছিল?",e:"🛫",a:"ফ্ৰেংক হুইটল",o:["ৰাইট ভাতৃদ্বয়","ৰবাৰ্ট গ’ডাৰ্ড","ৱাৰ্নাৰ ভ’ন ব্ৰাউন"]},
+{q:"ৰকেট (লিকুইড ফুয়েল) কোনে আৱিষ্কাৰ কৰিছিল?",e:"🚀",a:"ৰবাৰ্ট গ’ডাৰ্ড",o:["ৱাৰ্নাৰ ভ’ন ব্ৰাউন","ইউৰি গাগাৰিন","নীল আৰ্মষ্ট্ৰং"]},
+{q:"এয়াৰশ্বিপ (জেপেলিন)ৰ বিকাশ কোনে কৰিছিল?",e:"🛩️",a:"ফাৰ্ডিনেণ্ড ভ’ন জেপেলিন",o:["ৰাইট ভাতৃদ্বয়","গুগলিয়েলমো মাৰ্কনি","টমাছ এডিচন"]},
+{q:"বেৰ’মিটাৰ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🌡️",a:"ইভেঞ্জেলিষ্টা ট’ৰিচেলি",o:["ব্লেজ পাস্কেল","গেলিলিঅ’ গেলিলি","আইজাক নিউটন"]},
+{q:"থাৰ্ম’মিটাৰ (মাৰ্কিউৰী)ৰ বিকাশ কোনে কৰিছিল?",e:"🌡️",a:"ডেনিয়েল গেব্ৰিয়েল ফাৰেনহাইট",o:["এণ্ডাৰ্ছ চেলছিয়াছ","গেলিলিঅ’ গেলিলি","আইজাক নিউটন"]},
+{q:"চেলছিয়াছ স্কেল কোনে প্ৰস্তাৱ কৰিছিল?",e:"🌡️",a:"এণ্ডাৰ্ছ চেলছিয়াছ",o:["ডেনিয়েল ফাৰেনহাইট","লৰ্ড কেলভিন","গেলিলিঅ’"]},
+{q:"ইলেক্ট্ৰিক ম’টৰৰ বিকাশ কোনে কৰিছিল?",e:"⚙️",a:"মাইকেল ফেৰাডে",o:["টমাছ এডিচন","নিকোলা টেছলা","জেমছ ৱাট"]},
+{q:"ডাইনাম’ (ইলেক্ট্ৰিক জেনেৰেটৰ) কোনে আৱিষ্কাৰ কৰিছিল?",e:"⚡",a:"মাইকেল ফেৰাডে",o:["টমাছ এডিচন","নিকোলা টেছলা","বেঞ্জামিন ফ্ৰেংকলিন"]},
+{q:"এয়াৰটাইট কণ্টেইনাৰ (প্ৰিজাৰ্ভড ফুড) কোনে আৱিষ্কাৰ কৰিছিল?",e:"🥫",a:"নিক’লাছ এপাৰ্ট",o:["লুই পাষ্টুৰ","ক্লেৰেন্স বাৰ্ডছই","টমাছ এডিচন"]},
+{q:"ফ্ৰ’জেন ফুডৰ ব্যৱসায়িক বিকাশ কোনে কৰিছিল?",e:"🧊",a:"ক্লেৰেন্স বাৰ্ডছই",o:["নিক’লাছ এপাৰ্ট","লুই পাষ্টুৰ","টমাছ এডিচন"]},
+{q:"ভেকুৱাম ক্লিনাৰ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🧹",a:"হিউবাৰ্ট চেচিল বুথ",o:["টমাছ এডিচন","জেমছ স্পেংগলাৰ","উইলিছ কেৰিয়াৰ"]},
+{q:"ৱাশ্বিং মেচিনৰ আধুনিক বিকাশ কোনে কৰিছিল?",e:"👕",a:"এলভা ফিচাৰ",o:["টমাছ এডিচন","জেমছ ৱাট","হেনৰী ফোৰ্ড"]},
+{q:"ৰেফ্ৰিজাৰেটৰৰ ব্যৱহাৰযোগ্য আৱিষ্কাৰ কোনে কৰিছিল?",e:"🧊",a:"কাৰ্ল ভ’ন লিণ্ডে",o:["টমাছ এডিচন","মাইকেল ফেৰাডে","উইলিছ কেৰিয়াৰ"]},
+{q:"ছেফটি মেচ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🔥",a:"গুষ্টাভ এৰিক পাছ",o:["জন ৱাকাৰ","টমাছ এডিচন","আলফ্ৰেড ন’বেল"]},
+{q:"বলপইণ্ট পেন কোনে আৱিষ্কাৰ কৰিছিল?",e:"🖊️",a:"লাছজল’ বিৰ’",o:["টমাছ এডিচন","লুইছ ৱাটাৰমেন","জৰ্জ পাৰ্কাৰ"]},
+{q:"কম্পিউটাৰ মাউছ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🖱️",a:"ডগলাছ এংগেলবাৰ্ট",o:["বিল গেটছ","ষ্টিভ জবছ","এলান ট্যুৰিং"]},
+{q:"ইণ্টাৰনেট প্ৰ’ট’কল (TCP/IP) কোনে উদ্ভাৱন কৰিছিল?",e:"🌍",a:"ভিণ্টন চাৰ্ফ আৰু ৰবাৰ্ট কান",o:["টিম বাৰ্নাৰ্ছ-লী","বিল গেটছ","ষ্টিভ জবছ"]},
+{q:"লিনাক্স অপাৰেটিং ছিষ্টেম কোনে বনাইছিল?",e:"🐧",a:"লিনাছ ট’ৰভাল্ডছ",o:["বিল গেটছ","ষ্টিভ জবছ","ৰিচাৰ্ড ষ্টলমেন"]},
+{q:"গুগল চাৰ্চ ইঞ্জিন কোনে বনাইছিল?",e:"🔍",a:"লেৰী পেজ আৰু চাৰ্গেই ব্ৰিন",o:["বিল গেটছ","মাৰ্ক জুকাৰবাৰ্গ","জেফ বেজ’ছ"]},
+{q:"ফেচবুক কোনে বনাইছিল?",e:"📘",a:"মাৰ্ক জুকাৰবাৰ্গ",o:["লেৰী পেজ","বিল গেটছ","ষ্টিভ জবছ"]},
+{q:"টুইটাৰ (X)ৰ সহ-আৱিষ্কাৰক কোন?",e:"🐦",a:"জেক ড’ৰ্ছী",o:["মাৰ্ক জুকাৰবাৰ্গ","এলন মাস্ক","বিল গেটছ"]},
+{q:"আইফোনৰ বিকাশ কোন কোম্পানীয়ে কৰিছিল?",e:"📱",a:"এপল (ষ্টিভ জবছ)",o:["মাইক্ৰ’ছফ্ট","চেমছাং","ন’কিয়া"]},
+{q:"প্ৰথম ব্যৱসায়িক পাৰ্ছনেল কম্পিউটাৰ (Apple II) কোনে বনাইছিল?",e:"🖥️",a:"ষ্টিভ ৱজনিয়াক আৰু ষ্টিভ জবছ",o:["বিল গেটছ","চাৰ্লছ বেবেজ","এলান ট্যুৰিং"]},
+{q:"মাইক্ৰ’প্ৰ’চেছৰ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🧠",a:"ফেডেৰিকো ফাগিন (Intel দল)",o:["বিল গেটছ","ষ্টিভ জবছ","চাৰ্লছ বেবেজ"]},
+{q:"এটিএমৰ আধুনিক বিকাশ কোনে কৰিছিল?",e:"🏧",a:"ডন ৱেটজেল",o:["টমাছ এডিচন","আলেকজেণ্ডাৰ গ্ৰাহাম বেল","হেনৰী ফোৰ্ড"]},
+{q:"বেণ্ড-এইড কোনে আৱিষ্কাৰ কৰিছিল?",e:"🩹",a:"আৰ্ল ডিক্সন",o:["আলেকজেণ্ডাৰ ফ্লেমিং","লুই পাষ্টুৰ","জোচেফ লিষ্টাৰ"]},
+{q:"ভেলক্ৰ’ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🔗",a:"জৰ্জ ডি মেষ্ট্ৰেল",o:["গিডিয়ন ছুণ্ডবেক","এলিয়াছ হাউ","টমাছ এডিচন"]},
+{q:"লেগ’ ব্ৰিক্সৰ বিকাশ কোনে কৰিছিল?",e:"🧱",a:"অ’লে কিৰ্ক ক্ৰিষ্টিয়ানচেন",o:["টমাছ এডিচন","হেনৰী ফোৰ্ড","ৱাল্ট ডিজনী"]},
+{q:"জিনছ (ব্লু জিনছ)ৰ ব্যৱসায়িক আৱিষ্কাৰ কোনে কৰিছিল?",e:"👖",a:"লেভি ষ্ট্ৰাউছ",o:["হেনৰী ফোৰ্ড","টমাছ এডিচন","জন ডিয়াৰ"]},
+{q:"টেট্ৰিছ গেম কোনে বনাইছিল?",e:"🧩",a:"এলেক্সী পাজিত্নভ",o:["বিল গেটছ","ষ্টিভ জবছ","ছিগেৰু মিয়াম’ট’"]},
+{q:"ছুপাৰ গ্লু (চায়ানোএক্ৰাইলেট)ৰ আৱিষ্কাৰ কোনে কৰিছিল?",e:"🧴",a:"হেৰী কুভাৰ",o:["টমাছ এডিচন","আলেকজেণ্ডাৰ ফ্লেমিং","চাৰ্লছ গুডইয়াৰ"]},
+{q:"টেলিফোন ছুইচব’ৰ্ডৰ ব্যৱহাৰযোগ্য বিকাশ কোনে কৰিছিল?",e:"☎️",a:"আলমন ষ্ট্ৰ’জাৰ",o:["আলেকজেণ্ডাৰ গ্ৰাহাম বেল","টমাছ এডিচন","গুগলিয়েলমো মাৰ্কনি"]},
+{q:"ফেক্স মেচিনৰ আধুনিক বিকাশ কোনে কৰিছিল?",e:"📠",a:"আলেকজেণ্ডাৰ বেন",o:["আলেকজেণ্ডাৰ গ্ৰাহাম বেল","টমাছ এডিচন","গুগলিয়েলমো মাৰ্কনি"]},
+{q:"ৰাডাৰৰ বিকাশ কোনে কৰিছিল?",e:"📡",a:"ৰবাৰ্ট ৱাটছন-ৱাট",o:["গুগলিয়েলমো মাৰ্কনি","নিকোলা টেছলা","টমাছ এডিচন"]},
+{q:"ছ’নাৰৰ বিকাশ কোনে কৰিছিল?",e:"🔊",a:"পল লেংগভিন",o:["ৰবাৰ্ট ৱাটছন-ৱাট","গুগলিয়েলমো মাৰ্কনি","টমাছ এডিচন"]},
+{q:"GPS ছিষ্টেমৰ বিকাশ কোনে কৰিছিল?",e:"🛰️",a:"আমেৰিকান প্ৰতিৰক্ষা বিভাগ (DoD)",o:["নাছা","এপল","গুগল"]},
+{q:"প্ৰথম সফল পেৰাছুটৰ পৰীক্ষা কোনে কৰিছিল?",e:"🪂",a:"জেক গাৰ্নেৰিন",o:["লিঅ'নাৰ্ডো দা ভিঞ্চি","ৰাইট ভাতৃদ্বয়","মণ্টগোলফিয়াৰ ভাতৃদ্বয়"]},
+{q:"প্ৰথম ব্যৱহাৰযোগ্য ছাবমেৰিনৰ বিকাশ কোনে কৰিছিল?",e:"潜艇",a:"জন হলেণ্ড",o:["ৰবাৰ্ট ফুলটন","নিকোলা টেছলা","টমাছ এডিচন"]},
+{q:"মেচিন গান কোনে আৱিষ্কাৰ কৰিছিল?",e:"🔫",a:"ৰিচাৰ্ড গেটলিং",o:["চেমুৱেল কল্ট","হিৰাম মেক্সিম","আলফ্ৰেড ন’বেল"]},
+{q:"ৰিভলভাৰৰ ব্যৱসায়িক আৱিষ্কাৰ কোনে কৰিছিল?",e:"🔫",a:"চেমুৱেল কল্ট",o:["ৰিচাৰ্ড গেটলিং","হিৰাম মেক্সিম","আলফ্ৰেড ন’বেল"]},
+{q:"মেক্সিম গান কোনে আৱিষ্কাৰ কৰিছিল?",e:"💥",a:"হিৰাম মেক্সিম",o:["ৰিচাৰ্ড গেটলিং","চেমুৱেল কল্ট","আলফ্ৰেড ন’বেল"]},
+{q:"বেকেলাইট (প্ৰথম প্লাষ্টিক) কোনে আৱিষ্কাৰ কৰিছিল?",e:"🧪",a:"লিঅ’ বেকলেণ্ড",o:["চাৰ্লছ গুডইয়াৰ","টমাছ এডিচন","আলেকজেণ্ডাৰ ফ্লেমিং"]},
+{q:"নাইলন কোনে আৱিষ্কাৰ কৰিছিল?",e:"🧵",a:"ৱালেছ কেৰ’টাৰ্ছ",o:["লিঅ’ বেকলেণ্ড","চাৰ্লছ গুডইয়াৰ","টমাছ এডিচন"]},
+{q:"টেফলনৰ আৱিষ্কাৰ কোনে কৰিছিল?",e:"🍳",a:"ৰয় প্লাংকেট",o:["লিঅ’ বেকলেণ্ড","ৱালেছ কেৰ’টাৰ্ছ","টমাছ এডিচন"]},
+{q:"কেভলাৰ কোনে আৱিষ্কাৰ কৰিছিল?",e:"🛡️",a:"ষ্টেফানী কোৱলেক",o:["ৱালেছ কেৰ’টাৰ্ছ","লিঅ’ বেকলেণ্ড","ৰয় প্লাংকেট"]},
+{q:"প্ৰথম ব্যৱহাৰযোগ্য কেলকুলেটৰ কোনে বনাইছিল?",e:"🔢",a:"জেক কিলবী",o:["চাৰ্লছ বেবেজ","ব্লেজ পাস্কেল","গটফ্ৰাইড লাইবনিজ"]},
+{q:"ইণ্টিগ্ৰেটেড চাৰ্কিট (মাইক্ৰ’চিপ) কোনে আৱিষ্কাৰ কৰিছিল?",e:"💾",a:"জেক কিলবী",o:["ৰবাৰ্ট নয়ছ","বিল গেটছ","ষ্টিভ জবছ"]},
+{q:"ফাইবাৰ অপটিক্সৰ বিকাশ কোনে কৰিছিল?",e:"📡",a:"নৰিন্দৰ সিং কাপানী",o:["আলেকজেণ্ডাৰ গ্ৰাহাম বেল","টমাছ এডিচন","গুগলিয়েলমো মাৰ্কনি"]}];
+/* প্ৰতিটো প্ৰশ্নত সঠিক উত্তৰ আৰু তিনিটা বিকল্প মিহলাই দেখুওৱা হয়। */
+const questions = quiz.map((item, index) => {
+  const options = [...item.o, item.a];
+  // প্ৰশ্ন অনুসৰি স্থিৰভাৱে বিকল্পৰ ক্ৰম মিহলোৱা
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (index * 17 + i * 13 + 7) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q: item.q, o: options, a: options.indexOf(item.a) };
+});
+const LEVELS=10,PER_LEVEL=10,STORAGE_KEY="inventionQuizAssamese_v1";
+let saved={completed:[],best:{},inProgress:null};try{saved={...saved,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch(e){}
+let level=0,questionIndex=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){}}
+function sound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;let tones,type,volume,duration,spacing;if(kind==="correct"){tones=[523.25,659.25,783.99,1046.5];type="sine";volume=.13;duration=.23;spacing=.13}else if(kind==="wrong"){tones=[220,165];type="triangle";volume=.07;duration=.23;spacing=.08}else{tones=[587.33,880];type="sine";volume=.045;duration=.12;spacing=.045}tones.forEach((f,i)=>{const t=now+i*spacing,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.02)});setTimeout(()=>ctx.close(),1200)}catch(e){}}
+// কোমল টেপ-সাউন্ড: পেজৰ যিকোনো ঠাইত ক্লিক/টেপ কৰিলে বাজিব
+ document.addEventListener("click",()=>sound("tap"),true);
+function isUnlocked(n){return n===0||saved.completed.includes(n-1)}
+function renderLevels(){
+  $("levelScreen").style.display="flex";$("gameScreen").style.display="none";
+  const menu=$("levelMenu");menu.innerHTML="";
+  for(let i=0;i<LEVELS;i++){
+    const done=saved.completed.includes(i),unlocked=isUnlocked(i);
+    const b=document.createElement("button");
+    b.className="level-btn"+(done?" done":"")+(i===level?" current":"")+(!unlocked?" locked":"");
+    b.textContent=done?"✓ "+(i+1):(!unlocked?"🔒 ":"")+(i+1);
+    b.disabled=!unlocked;
+    if(unlocked)b.onclick=()=>startLevel(i);
+    menu.appendChild(b);
+  }
+  const next=saved.completed.length>=LEVELS? "সকলো ১০টা লেভেল সম্পূৰ্ণ হৈছে!":`লেভেল ${Math.min(LEVELS,saved.completed.length+1)} খোলা আছে`;
+  $("unlockNote").textContent=next;
+}
+function startLevel(n){
+  if(!isUnlocked(n))return;
+  level=n;questionIndex=0;score=0;answered=false;
+  saved.inProgress={level:n,index:0,score:0};save();
+  $("levelScreen").style.display="none";$("gameScreen").style.display="flex";
+  $("result").style.display="none";$("question").style.display="flex";
+  $("answers").style.display="grid";$("next").style.display="block";
+  $("backBtn").style.display="inline-block";
+  document.querySelector("#gameScreen .media").style.display="flex";
+  document.querySelector("#gameScreen .bottom").style.display="flex";
+  renderQuestion();
+}
+function renderQuestion(){answered=false;const gi=level*10+questionIndex,item=questions[gi];$("levelLabel").textContent=String(level+1);$("counter").textContent=`প্ৰশ্ন ${questionIndex+1} / 10`;$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("totalProgress").textContent=`মুঠ ${gi+1} / 100`;$("progressBar").style.width=(questionIndex/10*100)+"%";$("question").textContent=item.q;$("answers").innerHTML="";item.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)});$("next").disabled=true;$("next").classList.remove("ready");$("next").textContent=questionIndex===9?"লেভেল সম্পূৰ্ণ কৰক":"পৰৱৰ্তী প্ৰশ্ন"}
+function choose(choice){if(answered)return;answered=true;const correct=questions[level*10+questionIndex].a;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});if(choice===correct){score++;sound("correct")}else sound("wrong");$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("next").disabled=false;$("next").classList.add("ready");saved.inProgress={level,index:questionIndex,score};save()}
+$("next").onclick=()=>{if(!answered)return;if(questionIndex<9){questionIndex++;saved.inProgress={level,index:questionIndex,score};save();renderQuestion()}else completeLevel()};
+function completeLevel(){
+  const required=level+1;
+  const passed=score>=required;
+  saved.best[level]=Math.max(saved.best[level]||0,score);
+  if(passed&&!saved.completed.includes(level))saved.completed.push(level);
+  saved.inProgress=null;save();
+  $("progressBar").style.width="100%";
+  $("question").style.display="none";$("answers").style.display="none";
+  document.querySelector("#gameScreen .media").style.display="none";
+  document.querySelector("#gameScreen .bottom").style.display="none";
+  $("next").style.display="none";$("backBtn").style.display="none";
+  $("result").style.display="flex";
+  $("finalScore").textContent=`আপোনাৰ স্কোৰ: ${score} / 10`;
+  $("resultTitle").textContent=passed?"লেভেল সম্পূৰ্ণ!":"চেলেঞ্জ সম্পূৰ্ণ নহ'ল";
+  if(passed){
+    $("resultMessage").textContent=level===LEVELS-1
+      ?"অভিনন্দন! আপুনি সকলো ১০টা লেভেল জয় কৰিছে।"
+      :`আপুনি ${required}টা বা তাতকৈ অধিক শুদ্ধ উত্তৰ দিছে। এতিয়া লেভেল ${level+2} আনলক হৈছে।`;
+    $("retryLevel").style.display="none";
+  }else{
+    $("resultMessage").textContent=`এই লেভেল খুলিবলৈ কমেও ${required}টা শুদ্ধ উত্তৰ লাগিব। পুনৰ চেষ্টা কৰক!`;
+    $("retryLevel").style.display="inline-block";
+  }
+}
+$("backBtn").onclick=()=>{saved.inProgress=null;save();renderLevels()};
+$("retryLevel").onclick=()=>startLevel(level);
+$("toLevels").onclick=renderLevels;
+renderLevels();
+</script></body></html>

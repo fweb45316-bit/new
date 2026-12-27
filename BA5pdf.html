@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class Now</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(160deg,#d8fff0,#e3edff,#ffe4f5);
+  transition: background 0.5s;
+  padding: 15px;
+}
+
+body.night {
+  background: linear-gradient(160deg,#101a3c,#252052,#462b58);
+  color: white;
+}
+
+.page {
+  max-width: 850px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* HEADER */
+header {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 30px 15px;
+  border-radius: 25px;
+  color: white;
+  background: linear-gradient(135deg,#102b70,#6442c8,#d34dbb);
+  box-shadow: 0 8px 20px #5840a555;
+}
+
+header h1 {
+  font-size: 38px;
+  margin-bottom: 8px;
+  text-shadow: 2px 3px 5px #0005;
+}
+
+header p {
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.students {
+  font-size: 38px;
+  margin-top: 12px;
+  animation: studentBounce 2s infinite ease-in-out;
+}
+
+@keyframes studentBounce {
+  50% { transform: translateY(-8px); }
+}
+
+.header-star {
+  position: absolute;
+  animation: starFloat 3s infinite ease-in-out;
+}
+
+.header-star:nth-child(1) {
+  top: 15px;
+  left: 10%;
+}
+
+.header-star:nth-child(2) {
+  top: 25px;
+  right: 12%;
+  animation-delay: 1s;
+}
+
+.header-star:nth-child(3) {
+  bottom: 15px;
+  left: 20%;
+  animation-delay: 1.5s;
+}
+
+@keyframes starFloat {
+  50% { transform: translateY(-12px) rotate(25deg); }
+}
+
+/* NIGHT BUTTON */
+.mode-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 12px;
+  background: #ffffffdd;
+  color: #222;
+  font-size: 13px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+/* CLOUDS */
+.cloud {
+  position: fixed;
+  top: 15%;
+  font-size: 48px;
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 1;
+  animation: cloudMove 35s linear infinite;
+}
+
+.cloud.one { left: -100px; }
+.cloud.two {
+  top: 35%;
+  left: -150px;
+  font-size: 35px;
+  animation-delay: 12s;
+}
+
+@keyframes cloudMove {
+  from { transform: translateX(-100px); }
+  to { transform: translateX(120vw); }
+}
+
+/* BUTTERFLIES */
+.butterfly {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  font-size: 25px;
+  animation: butterflyFly 12s linear infinite;
+}
+
+.b1 { top: 18%; left: -40px; animation-duration: 15s; }
+.b2 { top: 38%; left: -40px; animation-duration: 19s; animation-delay: 2s; }
+.b3 { top: 60%; left: -40px; animation-duration: 17s; animation-delay: 4s; }
+.b4 { top: 75%; left: -40px; animation-duration: 21s; animation-delay: 1s; }
+.b5 { top: 28%; left: -40px; animation-duration: 14s; animation-delay: 5s; }
+.b6 { top: 50%; left: -40px; animation-duration: 18s; animation-delay: 7s; }
+.b7 { top: 85%; left: -40px; animation-duration: 16s; animation-delay: 3s; }
+.b8 { top: 12%; left: -40px; animation-duration: 20s; animation-delay: 8s; }
+.b9 { top: 68%; left: -40px; animation-duration: 13s; animation-delay: 6s; }
+.b10 { top: 45%; left: -40px; animation-duration: 22s; animation-delay: 9s; }
+
+@keyframes butterflyFly {
+  0% { transform: translate(0,0) rotate(0deg); }
+  25% { transform: translate(25vw,-45px) rotate(15deg); }
+  50% { transform: translate(55vw,35px) rotate(-15deg); }
+  75% { transform: translate(85vw,-35px) rotate(15deg); }
+  100% { transform: translate(120vw,20px) rotate(0deg); }
+}
+
+/* BIRDS */
+.bird {
+  position: fixed;
+  top: 25%;
+  left: -50px;
+  font-size: 25px;
+  pointer-events: none;
+  z-index: 2;
+  animation: birdFly 16s linear infinite;
+}
+
+.bird.two {
+  top: 42%;
+  animation-delay: 6s;
+}
+
+.bird.three {
+  top: 10%;
+  animation-delay: 10s;
+}
+
+@keyframes birdFly {
+  from { transform: translateX(-50px) translateY(0); }
+  50% { transform: translateX(55vw) translateY(-35px); }
+  to { transform: translateX(115vw) translateY(10px); }
+}
+
+/* BEES */
+.bee {
+  position: fixed;
+  left: -30px;
+  top: 55%;
+  font-size: 23px;
+  pointer-events: none;
+  z-index: 8;
+  animation: beeFly 11s linear infinite;
+}
+
+.bee.two {
+  top: 72%;
+  animation-delay: 4s;
+}
+
+.bee.three {
+  top: 30%;
+  animation-delay: 7s;
+}
+
+@keyframes beeFly {
+  0% { transform: translateX(-30px) translateY(0); }
+  25% { transform: translateX(30vw) translateY(-30px); }
+  50% { transform: translateX(60vw) translateY(25px); }
+  75% { transform: translateX(90vw) translateY(-25px); }
+  100% { transform: translateX(115vw) translateY(0); }
+}
+
+/* FALLING PETALS */
+.petal {
+  position: fixed;
+  top: -30px;
+  z-index: 9;
+  pointer-events: none;
+  font-size: 19px;
+  animation: petalFall 9s linear infinite;
+}
+
+.p1 { left: 10%; animation-delay: 0s; }
+.p2 { left: 25%; animation-delay: 2s; }
+.p3 { left: 40%; animation-delay: 4s; }
+.p4 { left: 55%; animation-delay: 1s; }
+.p5 { left: 70%; animation-delay: 3s; }
+.p6 { left: 85%; animation-delay: 5s; }
+.p7 { left: 95%; animation-delay: 6s; }
+.p8 { left: 15%; animation-delay: 7s; }
+
+@keyframes petalFall {
+  0% { transform: translateY(-30px) rotate(0deg); }
+  100% { transform: translateY(110vh) translateX(70px) rotate(500deg); }
+}
+
+/* SPARKLES */
+.sparkle {
+  position: fixed;
+  z-index: 3;
+  pointer-events: none;
+  color: #fff7a8;
+  font-size: 20px;
+  animation: sparkle 2s infinite alternate;
+}
+
+.s1 { top: 20%; left: 15%; }
+.s2 { top: 45%; left: 80%; animation-delay: 1s; }
+.s3 { top: 70%; left: 30%; animation-delay: 0.5s; }
+.s4 { top: 85%; left: 90%; animation-delay: 1.5s; }
+.s5 { top: 12%; left: 70%; animation-delay: 0.8s; }
+.s6 { top: 55%; left: 8%; animation-delay: 1.2s; }
+.s7 { top: 35%; left: 55%; animation-delay: 0.4s; }
+.s8 { top: 90%; left: 55%; animation-delay: 1.8s; }
+
+@keyframes sparkle {
+  from { opacity: 0.2; transform: scale(0.5) rotate(0deg); }
+  to { opacity: 1; transform: scale(1.4) rotate(90deg); }
+}
+
+/* FIREFLIES */
+.firefly {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  background: #fff78a;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 5px #fff78a;
+  z-index: 3;
+  pointer-events: none;
+  animation: fireflyMove 5s infinite alternate ease-in-out;
+}
+
+.f1 { top: 30%; left: 20%; }
+.f2 { top: 55%; left: 75%; animation-delay: 1s; }
+.f3 { top: 80%; left: 40%; animation-delay: 2s; }
+.f4 { top: 15%; left: 90%; animation-delay: 3s; }
+.f5 { top: 65%; left: 12%; animation-delay: 1.5s; }
+
+@keyframes fireflyMove {
+  from { transform: translate(0,0); opacity: 0.2; }
+  to { transform: translate(35px,-30px); opacity: 1; }
+}
+
+/* GARDEN */
+.garden {
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  height: 75px;
+  margin: 8px 0;
+  overflow: hidden;
+}
+
+.flower {
+  font-size: 30px;
+  transform-origin: bottom;
+  animation: flowerSway 2s infinite ease-in-out alternate;
+}
+
+.flower:nth-child(even) {
+  animation-delay: 0.5s;
+}
+
+@keyframes flowerSway {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(12deg); }
+}
+
+.grass {
+  font-size: 30px;
+  animation: grassSway 1.5s infinite alternate;
+}
+
+@keyframes grassSway {
+  from { transform: skewX(-10deg); }
+  to { transform: skewX(10deg); }
+}
+
+/* WELCOME */
+.welcome {
+  text-align: center;
+  margin: 22px 0;
+  color: #26356f;
+}
+
+.welcome h2 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  font-size: 15px;
+}
+
+body.night .welcome {
+  color: #fff;
+}
+
+/* CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+
+.card {
+  min-height: 130px;
+  border-radius: 20px;
+  padding: 20px 10px;
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 6px 15px #0002;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:active {
+  transform: scale(0.94);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 22px #0003;
+}
+
+.card .emoji {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.card1 { background: linear-gradient(135deg,#ffb347,#ff416c); }
+.card2 { background: linear-gradient(135deg,#36d1dc,#3655e8); }
+.card3 { background: linear-gradient(135deg,#c471f5,#7028e4); }
+.card4 { background: linear-gradient(135deg,#56d98b,#078c67); }
+.card5 { background: linear-gradient(135deg,#ff82c0,#e52d91); }
+.card6 { background: linear-gradient(135deg,#38e6d0,#1674bd); }
+.card7 { background: linear-gradient(135deg,#c6e65c,#58a832); }
+.card8 { background: linear-gradient(135deg,#9b8bff,#4934b9); }
+
+/* FOOTER */
+footer {
+  text-align: center;
+  margin-top: 25px;
+  padding: 22px 10px;
+  border-radius: 22px;
+  color: white;
+  background: linear-gradient(135deg,#13275f,#55338f,#963c9b);
+  line-height: 1.8;
+}
+
+footer .trophy {
+  font-size: 30px;
+}
+
+/* BOOK OPEN ANIMATION */
+.book-animation {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%) scale(0);
+  font-size: 85px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.book-animation.show {
+  animation: bookOpen 1s ease forwards;
+}
+
+@keyframes bookOpen {
+  0% { transform: translate(-50%,-50%) scale(0) rotate(-20deg); }
+  50% { transform: translate(-50%,-50%) scale(1.5) rotate(10deg); }
+  100% { transform: translate(-50%,-50%) scale(0) rotate(0); }
+}
+
+/* CELEBRATION */
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 101;
+  pointer-events: none;
+  font-size: 24px;
+  animation: confettiFall 2.5s linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* MOBILE */
+@media(max-width:500px) {
+  body { padding: 10px; }
+
+  header h1 { font-size: 32px; }
+
+  .grid { gap: 12px; }
+
+  .card { min-height: 125px; }
+
+  .card h3 { font-size: 14px; }
+
+  .card .emoji { font-size: 34px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CLOUDS -->
+<div class="cloud one">☁️</div>
+<div class="cloud two">☁️</div>
+
+<!-- BUTTERFLIES -->
+<div class="butterfly b1">🦋</div>
+<div class="butterfly b2">🦋</div>
+<div class="butterfly b3">🦋</div>
+<div class="butterfly b4">🦋</div>
+<div class="butterfly b5">🦋</div>
+<div class="butterfly b6">🦋</div>
+<div class="butterfly b7">🦋</div>
+<div class="butterfly b8">🦋</div>
+<div class="butterfly b9">🦋</div>
+<div class="butterfly b10">🦋</div>
+
+<!-- BIRDS -->
+<div class="bird">🐦</div>
+<div class="bird two">🐦</div>
+<div class="bird three">🕊️</div>
+
+<!-- BEES -->
+<div class="bee">🐝</div>
+<div class="bee two">🐝</div>
+<div class="bee three">🐝</div>
+
+<!-- FALLING PETALS -->
+<div class="petal p1">🌸</div>
+<div class="petal p2">🌺</div>
+<div class="petal p3">🌸</div>
+<div class="petal p4">🌼</div>
+<div class="petal p5">🌸</div>
+<div class="petal p6">🌺</div>
+<div class="petal p7">🌸</div>
+<div class="petal p8">🌼</div>
+
+<!-- SPARKLES -->
+<div class="sparkle s1">✦</div>
+<div class="sparkle s2">✨</div>
+<div class="sparkle s3">✧</div>
+<div class="sparkle s4">✨</div>
+<div class="sparkle s5">✦</div>
+<div class="sparkle s6">✧</div>
+<div class="sparkle s7">✨</div>
+<div class="sparkle s8">✦</div>
+
+<!-- FIREFLIES -->
+<div class="firefly f1"></div>
+<div class="firefly f2"></div>
+<div class="firefly f3"></div>
+<div class="firefly f4"></div>
+<div class="firefly f5"></div>
+
+<div class="page">
+
+<header>
+  <button class="mode-btn" onclick="toggleMode()" id="modeBtn">
+    🌙 Night
+  </button>
+
+  <span class="header-star">⭐</span>
+  <span class="header-star">✨</span>
+  <span class="header-star">🌟</span>
+
+  <h1>Class Now</h1>
+  <p>LEARN • PRACTICE • EXCEL</p>
+
+  <div class="students">👩‍🎓 👨‍🎓</div>
+</header>
+
+<!-- GARDEN -->
+<div class="garden">
+  <span class="flower">🌷</span>
+  <span class="grass">🌿</span>
+  <span class="flower">🌻</span>
+  <span class="grass">🌱</span>
+  <span class="flower">🌸</span>
+  <span class="grass">🌿</span>
+  <span class="flower">🌼</span>
+</div>
+
+<!-- WELCOME -->
+<section class="welcome">
+  <h2>📚 Welcome to Class Now!</h2>
+  <p>Your learning journey starts here ✨</p>
+</section>
+
+<!-- CARDS -->
+<div class="grid">
+
+  <a href="BA5-PDF-BOOKS.html " class="card card1">
+    <div class="emoji">📚</div>
+    <h3>PDF Books</h3>
+  </a>
+
+  <a href="class-notes.html" class="card card2">
+    <div class="emoji">📝</div>
+    <h3>Class Notes</h3>
+  </a>
+
+  <a href="question-papers.html" class="card card3">
+    <div class="emoji">📄</div>
+    <h3>Question Papers</h3>
+  </a>
+
+  <a href="important-questions.html" class="card card4">
+    <div class="emoji">⭐</div>
+    <h3>Important Questions</h3>
+  </a>
+
+  <a href="BA5quiz.html" class="card card5">
+    <div class="emoji">🎯</div>
+    <h3>Online Quiz</h3>
+  </a>
+
+  <a href="solved-answers.html" class="card card6">
+    <div class="emoji">✍️</div>
+    <h3>Solved Answers</h3>
+  </a>
+
+  <a href="assamese-english.html" class="card card7">
+    <div class="emoji">🌐</div>
+    <h3>Assamese & English Notes</h3>
+  </a>
+
+  <a href="previous-papers.html" class="card card8">
+    <div class="emoji">📖</div>
+    <h3>Previous Year Solved Papers</h3>
+  </a>
+
+</div>
+
+<footer>
+  <div class="trophy">🏆</div>
+  <h3>Study Smart • Grow Smart</h3>
+  <p>© 2026 Class Now. All Rights Reserved.</p>
+</footer>
+
+</div>
+
+<!-- BOOK ANIMATION -->
+<div class="book-animation" id="bookAnimation">📖</div>
+
+<script>
+
+/* DAY / NIGHT MODE */
+function toggleMode() {
+  document.body.classList.toggle("night");
+
+  const button = document.getElementById("modeBtn");
+
+  if (document.body.classList.contains("night")) {
+    button.innerHTML = "☀️ Day";
+  } else {
+    button.innerHTML = "🌙 Night";
+  }
+}
+
+/* CARD CLICK CELEBRATION */
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(function(card) {
+  card.addEventListener("click", function() {
+
+    const book = document.getElementById("bookAnimation");
+
+    book.classList.remove("show");
+    void book.offsetWidth;
+    book.classList.add("show");
+
+    const emojis = ["🎉","✨","🌸","⭐","🎊","💖","🦋","📚"];
+
+    for (let i = 0; i < 12; i++) {
+      const confetti = document.createElement("div");
+
+      confetti.className = "confetti";
+      confetti.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.animationDelay = Math.random() * 0.5 + "s";
+
+      document.body.appendChild(confetti);
+
+      setTimeout(function() {
+        confetti.remove();
+      }, 3000);
+    }
+
+  });
+});
+
+</script>
+
+</body>
+</html>
+
+

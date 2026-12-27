@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ড° এ. পি. জে. আব্দুল কালাম কুইজ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans Bengali","Noto Sans Assamese","Arial",sans-serif;
+  color:#172033;
+  background:radial-gradient(circle at 15% 10%,#52677c 0,#182b42 48%,#0d1728 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.5vw,18px);
+}
+.app{
+  width:min(100%,1050px);height:100%;max-height:950px;
+  display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);
+}
+.hero{
+  flex:0 0 clamp(112px,25vh,260px);min-height:0;
+  border-radius:clamp(18px,3vw,34px);
+  background:linear-gradient(110deg,#ff9d21,#ffd16a 55%,#ff9d21);
+  box-shadow:0 7px 24px #ffb33d55,inset 0 0 0 2px #ffffff55;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #fff7;border-radius:50%;width:150px;height:150px}
+.hero:before{left:-65px;top:-80px}.hero:after{right:-70px;bottom:-100px}
+.hero h1{
+  font-size:clamp(27px,5vw,55px);font-weight:900;line-height:1.35;
+  color:#182033;text-shadow:0 2px 0 #fff8,0 4px 10px #6c3b1740;
+  position:relative;z-index:1;
+}
+.quiz{
+  flex:1;min-height:0;background:#fff;border-radius:clamp(20px,3vw,34px);
+  padding:clamp(13px,2.4vw,25px);display:flex;flex-direction:column;
+  gap:clamp(8px,1.35vh,14px);box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,2.1vw,22px);font-weight:800}
+.progress{height:clamp(10px,1.7vh,17px);background:#dedfe3;border-radius:99px;overflow:hidden;flex-shrink:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9b20,#ffca55);border-radius:99px;transition:width .3s}
+.question{
+  font-size:clamp(19px,3.2vw,34px);font-weight:900;line-height:1.35;
+  min-height:2.3em;display:flex;align-items:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,14px);flex-shrink:0}
+.answer{
+  min-height:clamp(48px,8.5vh,84px);border:3px solid #dce1eb;border-radius:clamp(13px,2vw,22px);
+  background:#f2f5fb;color:#1d293b;text-align:left;padding:8px clamp(10px,2vw,22px);
+  font-size:clamp(14px,2.3vw,23px);font-weight:750;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.answer:active{transform:scale(.98)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#d9f7e5;border-color:#20a65a;color:#126b37}
+.answer.wrong{background:#ffe0e0;border-color:#e24b4b;color:#a51e1e}
+.media{
+  flex:1;min-height:70px;border-radius:clamp(14px,2vw,24px);overflow:hidden;
+  background:linear-gradient(135deg,#302e68,#48256b);position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
+.media:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff22;border-radius:inherit}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.score{font-size:clamp(15px,2.4vw,23px);font-weight:850}
+.next{
+  min-height:clamp(48px,7.5vh,72px);border:0;border-radius:18px;
+  background:#a9a9a9;color:#fff;font-size:clamp(17px,2.8vw,26px);font-weight:900;
+  width:100%;cursor:not-allowed;flex-shrink:0;
+}
+.next.ready{background:linear-gradient(100deg,#ff9b20,#f6b83c);cursor:pointer;box-shadow:0 5px 14px #ffae3645}
+.result{display:none;text-align:center;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.result h2{font-size:clamp(25px,5vw,46px)}
+.result p{font-size:clamp(19px,3vw,28px);font-weight:800}
+.restart{border:0;border-radius:14px;padding:13px 30px;background:#ff9f26;color:#172033;font-size:20px;font-weight:900}
+@media (max-width:600px){
+  body{padding:6px}
+  .app{gap:7px}
+  .hero{flex-basis:clamp(105px,22vh,205px);border-radius:24px}
+  .quiz{padding:12px;gap:8px;border-radius:24px}
+  .question{min-height:2.25em}
+  .answer{min-height:clamp(46px,7.5vh,66px);border-width:2px}
+  .media{min-height:65px}
+  .next{min-height:48px}
+}
+@media (max-height:650px){
+  .hero{flex-basis:19vh}
+  .quiz{gap:6px;padding:10px}
+  .answer{min-height:42px}
+  .question{font-size:clamp(17px,2.7vw,25px);min-height:1.8em}
+  .media{min-height:55px}
+  .next{min-height:42px}
+}
+
+.hero{justify-content:flex-start;text-align:left;gap:clamp(14px,3vw,34px)}
+.hero h1{text-align:left}
+.portrait-wrap{height:100%;max-height:220px;aspect-ratio:1;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.portrait-wrap:before{content:"";position:absolute;inset:-7px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 10px #fff,0 0 20px #ff8a00;animation:photoRing 2.5s linear infinite}
+.portrait-wrap:after{content:"";position:absolute;inset:-12px;border-radius:35px;border:2px dashed #fff9;animation:photoSpin 9s linear infinite}
+.portrait{width:100%;height:100%;max-height:none;aspect-ratio:1;border:0;position:relative;z-index:1}
+@keyframes photoRing{0%,100%{box-shadow:0 0 8px #fff,0 0 15px #ff8a00}50%{box-shadow:0 0 18px #fff,0 0 32px #ff5a00}}
+@keyframes photoSpin{to{transform:rotate(360deg)}}
+.level-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow:auto;min-height:0;padding:3px}
+.level-btn{border:2px solid #d8deea;border-radius:14px;background:#f3f5fa;padding:10px 4px;font-weight:900;font-size:clamp(13px,2vw,19px);color:#273449}
+.level-btn.done{background:#d9f7e5;border-color:#1eaa58;color:#087b38}
+.level-btn:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.level-btn.locked{background:#e8ebf1;color:#7b8494;border-color:#d4d9e2}
+.unlock-note{font-size:clamp(12px,1.8vw,16px);font-weight:800;color:#a15b08;text-align:center}
+.level-btn.current{border-color:#ff9f26;box-shadow:0 0 0 3px #ffbd6540}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;font-weight:900;font-size:clamp(13px,2vw,21px)}
+.level-tag{color:#07833d;background:#dcf8e7;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.back-btn{border:0;background:#e9edf5;color:#273449;border-radius:10px;padding:7px 12px;font-weight:800}
+#levelScreen{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+#gameScreen{display:none;flex-direction:column;gap:clamp(8px,1.2vh,13px);min-height:0;flex:1}
+.level-heading{text-align:center;font-size:clamp(18px,3vw,28px);font-weight:900}
+.level-note{text-align:center;color:#64748b;font-size:clamp(12px,1.8vw,16px)}
+.quiz{gap:clamp(8px,1.2vh,13px)}
+@media(max-width:600px){.hero{gap:12px}.portrait-wrap{max-width:42%;height:100%}.level-menu{gap:7px}.level-btn{padding:9px 2px}}
+@media(max-height:650px){.hero{flex-basis:19vh}.level-menu{gap:6px}.level-btn{padding:6px 2px}}
+
+.media{flex:1;min-height:58px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#252d68,#54266d);isolation:isolate}
+.media:before,.media:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;z-index:-1;width:clamp(90px,20vw,180px);height:clamp(90px,20vw,180px);animation:orbitGlow 4s ease-in-out infinite}
+.media:before{left:7%;top:5%}.media:after{right:8%;bottom:-40%}
+.media-content{text-align:center;color:#fff;z-index:1;padding:8px}
+.media-title{font-size:clamp(17px,2.8vw,28px);font-weight:900;animation:softPulse 2s ease-in-out infinite}
+.media-subtitle{font-size:clamp(11px,1.5vw,15px);opacity:.85;margin-top:4px}
+.spark{position:absolute;color:#fff;opacity:.8;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.s1{left:22%;top:18%}.spark.s2{right:20%;top:18%;animation-delay:.7s}.spark.s3{right:10%;bottom:20%;animation-delay:1.2s}
+.equalizer{position:absolute;left:10%;right:10%;bottom:9%;height:20px;display:flex;align-items:center;justify-content:center;gap:5px}
+.equalizer i{display:block;width:5px;height:var(--h,12px);border-radius:20px;background:#f3c66b;animation:bars .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.equalizer i:nth-child(3n){--h:18px;--d:.2s}.equalizer i:nth-child(3n+1){--h:10px;--d:.4s}.equalizer i:nth-child(3n+2){--h:23px;--d:.1s}
+@keyframes bars{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1.15);opacity:1}}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.2);opacity:1}}
+@keyframes orbitGlow{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="portrait-wrap"><img class="portrait" src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/660eb333-5717-421c-91c3-0bb7059f846d.png" alt="ড° এ. পি. জে. আব্দুল কালাম"></div><h1>ড° এ. পি. জে. আব্দুল কালাম<br>কুইজ</h1></header>
+<section class="quiz">
+<div id="levelScreen"><div class="level-heading">কুইজৰ ১০টা লেভেল</div><div class="level-note">প্ৰতিটো লেভেলত ১০টা প্ৰশ্ন আছে। পৰৱৰ্তী লেভেল খুলিবলৈ ক্ৰমে ১, ২, ৩...টা শুদ্ধ উত্তৰ দিব লাগিব।</div><div class="unlock-note" id="unlockNote">লেভেল ১ খোলা আছে</div><div class="level-menu" id="levelMenu"></div>
+<div class="media"><div class="media-content"><div class="media-title">🚀 সপোনৰ পৰা সফলতালৈ 🚀</div><div class="media-subtitle">ড° এ. পি. জে. আব্দুল কালামৰ স্মৃতিত</div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="gameScreen">
+<div class="game-head"><button class="back-btn" id="backBtn">← লেভেল</button><span class="level-tag" id="levelLabel">1</span><span id="counter">প্ৰশ্ন 1 / 10</span></div>
+<div class="topline"><span>স্কোৰ: <b id="scoreTop">0</b></span><span id="totalProgress">মুঠ 0 / 100</span></div><div class="progress"><span id="progressBar"></span></div>
+<h2 class="question" id="question"></h2><div class="answers" id="answers"></div>
+<div class="media"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="media-content"><div class="media-title">🚀 সপোনৰ পৰা সফলতালৈ 🚀</div><div class="media-subtitle">ড° এ. পি. জে. আব্দুল কালামৰ স্মৃতিত</div></div><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bottom"><div class="score">মুঠ স্কোৰ: <span id="scoreBottom">0</span></div></div><button class="next" id="next" disabled>পৰৱৰ্তী প্ৰশ্ন</button>
+<div class="result" id="result"><h2 id="resultTitle">লেভেল সম্পূৰ্ণ!</h2><p id="finalScore"></p><p id="resultMessage"></p><button class="restart" id="retryLevel">পুনৰ চেষ্টা কৰক</button><button class="restart" id="toLevels">লেভেল বাছনি কৰক</button></div>
+</div></section></main>
+<script>
+const quiz = [
+{q:"ড° এ. পি. জে. আব্দুল কালামৰ সম্পূৰ্ণ নাম কি?",e:"🪪",a:"অৱুল পাকিৰ জয়নুলাব্দিন আব্দুল কালাম।",o:["অৱুল কালাম জয়প্ৰকাশ", "আব্দুল পাকিৰ জয়নুল হুছেইন", "জয়নুলাব্দিন ৰামেশ্বৰ কালাম"]},
+{q:"ড° এ. পি. জে. আব্দুল কালামৰ জন্ম কেতিয়া হৈছিল?",e:"🎂",a:"১৫ অক্টোবৰ ১৯৩১ চনত।",o:["২ অক্টোবৰ ১৮৬৯ চনত", "১৫ আগষ্ট ১৯৪৭ চনত", "২৬ জানুৱাৰী ১৯৩০ চনত"]},
+{q:"কালামৰ জন্মস্থান ক'ত?",e:"📍",a:"তামিলনাডুৰ ৰামেশ্বৰমত।",o:["কেৰালাৰ কোচিত", "দিল্লীত", "মুম্বাইত"]},
+{q:"কালামৰ পিতৃৰ নাম কি আছিল?",e:"👨‍👦",a:"জয়নুলাব্দিন মাৰাকায়াৰ।",o:["কৰমচাঁদ গান্ধী", "জৱাহৰলাল নেহৰু", "ৰামেশ্বৰম পিল্লাই"]},
+{q:"কালামৰ মাতৃৰ নাম কি আছিল?",e:"👩",a:"আশিয়াম্মা।",o:["পুতুলিবাই", "কমলা নেহৰু", "সৰোজিনী নাইডু"]},
+{q:"কালামৰ জন্ম কোনখন ৰাজ্যত হৈছিল?",e:"🗺️",a:"তামিলনাডুত।",o:["অসমত", "গুজৰাটত", "মহাৰাষ্ট্ৰত"]},
+{q:"কালামৰ পেছাগত পৰিচয় কি আছিল?",e:"🔬",a:"বৈমানিক অভিযন্তা আৰু বিজ্ঞানী।",o:["কেৱল চিকিৎসক", "আইনজীৱী", "কবি আৰু সংগীতজ্ঞ"]},
+{q:"কালামক সাধাৰণতে কি নামেৰে জনা যায়?",e:"🚀",a:"ভাৰতৰ মিছাইল মেন।",o:["ভাৰতৰ লৌহ পুৰুষ", "জাতিৰ পিতা", "সীমান্ত গান্ধী"]},
+{q:"কালাম ভাৰতৰ কিমান সংখ্যক ৰাষ্ট্ৰপতি আছিল?",e:"🇮🇳",a:"একাদশ ৰাষ্ট্ৰপতি।",o:["নৱম ৰাষ্ট্ৰপতি", "দশম ৰাষ্ট্ৰপতি", "দ্বাদশ ৰাষ্ট্ৰপতি"]},
+{q:"কালামে ৰাষ্ট্ৰপতি হিচাপে কেতিয়া কাৰ্যভাৰ গ্ৰহণ কৰিছিল?",e:"🏛️",a:"২৫ জুলাই ২০০২ চনত।",o:["১৫ আগষ্ট ১৯৯৭ চনত", "২৬ জানুৱাৰী ২০০০ চনত", "২৫ জুলাই ২০০৭ চনত"]},
+{q:"কালামৰ ৰাষ্ট্ৰপতিৰ কাৰ্যকাল কেতিয়া শেষ হৈছিল?",e:"📅",a:"২০০৭ চনত।",o:["২০০২ চনত", "২০০৫ চনত", "২০১২ চনত"]},
+{q:"কালামৰ আগৰ ৰাষ্ট্ৰপতি কোন আছিল?",e:"👤",a:"কে. আৰ. নাৰায়ণন।",o:["প্ৰতিভা পাটিল", "শংকৰ দয়াল শৰ্মা", "প্ৰণৱ মুখাৰ্জী"]},
+{q:"কালামৰ পিছত ভাৰতৰ ৰাষ্ট্ৰপতি কোন হৈছিল?",e:"👩‍⚖️",a:"প্ৰতিভা পাটিল।",o:["কে. আৰ. নাৰায়ণন", "প্ৰণৱ মুখাৰ্জী", "ৰামনাথ কোবিন্দ"]},
+{q:"কালামৰ জন্মদিন ১৫ অক্টোবৰ ভাৰতত কি দিৱস হিচাপে পালন কৰা হয়?",e:"🎓",a:"বিশ্ব ছাত্ৰ দিৱস।",o:["শিক্ষক দিৱস", "বিজ্ঞান দিৱস", "শিশু দিৱস"]},
+{q:"কালামে কোনখন বিশ্ববিদ্যালয়ৰ পৰা পদাৰ্থবিজ্ঞানত স্নাতক ডিগ্ৰী লাভ কৰিছিল?",e:"📚",a:"মাদ্ৰাজ বিশ্ববিদ্যালয়ৰ ছেইণ্ট জোচেফছ কলেজৰ পৰা।",o:["দিল্লী বিশ্ববিদ্যালয়ৰ পৰা", "কলকাতা বিশ্ববিদ্যালয়ৰ পৰা", "গুৱাহাটী বিশ্ববিদ্যালয়ৰ পৰা"]},
+{q:"কালামে কোন বিষয়ত স্নাতক ডিগ্ৰী লৈছিল?",e:"⚛️",a:"পদাৰ্থবিজ্ঞান।",o:["ৰসায়ন বিজ্ঞান", "ইতিহাস", "অৰ্থনীতি"]},
+{q:"কালামে বিমান/মহাকাশ অভিযান্ত্ৰিকী ক'ত অধ্যয়ন কৰিছিল?",e:"✈️",a:"মাদ্ৰাজ ইনষ্টিটিউট অৱ টেকন'লজিত।",o:["আই আই টি গুৱাহাটীত", "অক্সফৰ্ড বিশ্ববিদ্যালয়ত", "আলিগড় মুছলিম বিশ্ববিদ্যালয়ত"]},
+{q:"কালামৰ সপোনৰ প্ৰাৰম্ভিক লক্ষ্য কি আছিল?",e:"🌟",a:"বিমানচালক হোৱা।",o:["অভিনেতা হোৱা", "ক্ৰিকেটাৰ হোৱা", "ব্যৱসায়ী হোৱা"]},
+{q:"কালামে কোনটো প্ৰতিষ্ঠানত বিজ্ঞানী হিচাপে কৰ্মজীৱন আৰম্ভ কৰিছিল?",e:"🧪",a:"ডি আৰ ডি অ'ত।",o:["ইছৰ'ত", "ভাৰতীয় ৰিজাৰ্ভ বেংকত", "এইমছত"]},
+{q:"ডি আৰ ডি অ'ৰ সম্পূৰ্ণ ৰূপ কি?",e:"🏢",a:"Defence Research and Development Organisation।",o:["Department of Rail Development Office", "Digital Research Design Organisation", "Defence Railway Development Office"]},
+{q:"কালাম পিছলৈ কোন মহাকাশ সংস্থাৰ সৈতে জড়িত হৈছিল?",e:"🛰️",a:"ইছৰ' (ISRO)।",o:["নাছা", "ইউৰোপীয় মহাকাশ সংস্থা", "জাক্সা"]},
+{q:"ইছৰ'ৰ সম্পূৰ্ণ ৰূপ কি?",e:"🌌",a:"Indian Space Research Organisation।",o:["Indian Science Research Office", "International Space Rocket Organisation", "Indian Satellite Railway Organisation"]},
+{q:"ভাৰতৰ প্ৰথম উপগ্ৰহ উৎক্ষেপণ বাহন SLV-3 প্ৰকল্পৰ সৈতে কালাম জড়িত আছিলনে?",e:"🚀",a:"হয়, তেওঁ প্ৰকল্প পৰিচালক আছিল।",o:["নহয়, তেওঁ ক্ৰীড়া প্ৰশিক্ষক আছিল", "নহয়, তেওঁ চিকিৎসক আছিল", "তেওঁৰ কোনো সম্পৰ্ক নাছিল"]},
+{q:"SLV-3-এ কোনটো উপগ্ৰহ কক্ষপথত স্থাপন কৰিছিল?",e:"🛰️",a:"ৰোহিণী উপগ্ৰহ।",o:["আৰ্যভট্ট উপগ্ৰহ", "ইনছাট-১এ", "চন্দ্ৰযান-১"]},
+{q:"ৰোহিণী উপগ্ৰহ কিমান চনত উৎক্ষেপণ কৰা হৈছিল?",e:"📆",a:"১৯৮০ চনত।",o:["১৯৭৫ চনত", "১৯৮৫ চনত", "১৯৯০ চনত"]},
+{q:"ভাৰতৰ প্ৰথম উপগ্ৰহৰ নাম কি?",e:"🌍",a:"আৰ্যভট্ট।",o:["ৰোহিণী", "ইনছাট-১এ", "মঙ্গলযান"]},
+{q:"কালাম কোন ক্ষেত্ৰত বিশেষভাৱে অৱদানৰ বাবে জনাজাত?",e:"🧠",a:"ক্ষেপণাস্ত্ৰ আৰু মহাকাশ প্ৰযুক্তি।",o:["জলপৰিবহণ", "চলচ্চিত্ৰ নিৰ্মাণ", "কৃষি বাণিজ্য"]},
+{q:"অগ্নি ক্ষেপণাস্ত্ৰ কি ধৰণৰ?",e:"🔥",a:"বেলিষ্টিক ক্ষেপণাস্ত্ৰ।",o:["যাত্ৰীবাহী বিমান", "উপগ্ৰহ", "জলযান"]},
+{q:"পৃথ্বী কি?",e:"🛡️",a:"ভাৰতীয় ক্ষেপণাস্ত্ৰৰ এটা শৃংখলা।",o:["ভাৰতৰ প্ৰথম উপগ্ৰহ", "এখন যুদ্ধজাহাজ", "এটা কম্পিউটাৰ"]},
+{q:"সমন্বিত নিৰ্দেশিত ক্ষেপণাস্ত্ৰ উন্নয়ন কাৰ্যসূচী (IGMDP) কেতিয়া আৰম্ভ হৈছিল?",e:"📡",a:"১৯৮৩ চনত।",o:["১৯৭১ চনত", "১৯৯১ চনত", "২০০১ চনত"]},
+{q:"IGMDP-ৰ সৈতে কালামৰ ভূমিকা কি আছিল?",e:"👨‍🔬",a:"কাৰ্যসূচীটোৰ মুখ্য নেতৃত্ব দিছিল।",o:["কেৱল সংবাদদাতা আছিল", "ইয়াৰ বিৰোধিতা কৰিছিল", "কোনো ভূমিকা নাছিল"]},
+{q:"কালামক ভাৰতৰত্ন বঁটা কেতিয়া প্ৰদান কৰা হৈছিল?",e:"🏅",a:"১৯৯৭ চনত।",o:["১৯৮১ চনত", "১৯৯০ চনত", "২০০২ চনত"]},
+{q:"কালামক পদ্মভূষণ কেতিয়া দিয়া হৈছিল?",e:"🎖️",a:"১৯৮১ চনত।",o:["১৯৯০ চনত", "১৯৯৭ চনত", "২০০৭ চনত"]},
+{q:"কালামক পদ্মবিভূষণ কেতিয়া দিয়া হৈছিল?",e:"🏆",a:"১৯৯০ চনত।",o:["১৯৮১ চনত", "১৯৯৭ চনত", "২০০১ চনত"]},
+{q:"ভাৰতৰত্ন ভাৰতৰ কেনে ধৰণৰ বঁটা?",e:"🇮🇳",a:"সৰ্বোচ্চ অসামৰিক সন্মান।",o:["সৰ্বোচ্চ সামৰিক পদক", "ক্ৰীড়াৰ বঁটা", "সাহিত্যৰ বঁটা"]},
+{q:"কালামৰ আত্মজীৱনীৰ নাম কি?",e:"📖",a:"Wings of Fire।",o:["The Discovery of India", "My Experiments with Truth", "India Wins Freedom"]},
+{q:"Wings of Fire কিতাপখন কাৰ আত্মজীৱনী?",e:"📘",a:"ড° এ. পি. জে. আব্দুল কালামৰ।",o:["মহাত্মা গান্ধীৰ", "জৱাহৰলাল নেহৰুৰ", "চি. ভি. ৰমনৰ"]},
+{q:"Wings of Fire কিতাপখনৰ সহ-লেখক কোন?",e:"✍️",a:"অৰুণ তিৱাৰী।",o:["আৰ. কে. নাৰায়ণ", "খুশৱন্ত সিং", "বিক্ৰম ছাৰাভাই"]},
+{q:"কালামৰ বিখ্যাত গ্ৰন্থ Ignited Minds-ৰ মূল বিষয় কি?",e:"💡",a:"যুৱ প্ৰজন্মৰ সম্ভাৱনা আৰু ৰাষ্ট্ৰ গঠন।",o:["প্ৰাচীন ৰোমৰ ইতিহাস", "ক্ৰিকেটৰ কৌশল", "সাগৰীয় জীৱবিজ্ঞান"]},
+{q:"India 2020 কিতাপখনত কালামে কি বিষয় আলোচনা কৰিছিল?",e:"📗",a:"ভাৰতক উন্নত ৰাষ্ট্ৰ হিচাপে গঢ়াৰ দৃষ্টিভংগী।",o:["ভাৰতৰ প্ৰাচীন যুদ্ধ", "বিশ্বৰ সংগীত", "কৃষিৰ বতৰ বিজ্ঞান"]},
+{q:"কালামৰ গ্ৰন্থ Turning Points কি ধৰণৰ গ্ৰন্থ?",e:"🔖",a:"তেওঁৰ জীৱন আৰু অভিজ্ঞতাৰ বিষয়ে।",o:["এখন কল্পবিজ্ঞান উপন্যাস", "গণিতৰ পাঠ্যপুথি", "ভ্ৰমণ গাইড"]},
+{q:"কালামৰ কিতাপ My Journey-ৰ বিষয়বস্তু কি?",e:"📚",a:"জীৱনৰ অভিজ্ঞতা আৰু শিক্ষা।",o:["ভাৰতৰ সংবিধান", "মহাকাশৰ মানচিত্ৰ", "ক্ৰীড়া ইতিহাস"]},
+{q:"কালামে যুৱক-যুৱতীসকলক কি কৰিবলৈ উৎসাহিত কৰিছিল?",e:"🌠",a:"ডাঙৰ সপোন দেখিবলৈ আৰু কঠোৰ পৰিশ্ৰম কৰিবলৈ।",o:["পঢ়া-শুনা এৰিবলৈ", "বিফলতাক ভয় কৰিবলৈ", "প্ৰশ্ন নকৰিবলৈ"]},
+{q:"কালামৰ মতে সপোন কেতিয়া বাস্তৱ হয়?",e:"💭",a:"সপোনে চিন্তা আৰু কৰ্মলৈ আগবঢ়ালে।",o:["কেৱল শুই থাকিলে", "কেৱল ভাগ্যৰ ওপৰত নিৰ্ভৰ কৰিলে", "কাম নকৰিলে"]},
+{q:"কালামৰ বিখ্যাত উক্তি 'Dream, dream, dream' কিহৰ সৈতে জড়িত?",e:"✨",a:"সপোন দেখা আৰু লক্ষ্য স্থিৰ কৰা।",o:["খেল ধেমালি", "ধন সঞ্চয়", "ভ্ৰমণ"]},
+{q:"কালাম শিক্ষাৰ্থীসকলৰ সৈতে সময় কটাবলৈ কিয় ভাল পাইছিল?",e:"👩‍🎓",a:"তেওঁলোকক দেশৰ ভৱিষ্যৎ বুলি বিশ্বাস কৰিছিল।",o:["তেওঁলোকক কৰ্মচাৰী কৰিবলৈ", "তেওঁলোকক ৰাজনীতি শিকাবলৈ", "তেওঁলোকৰ পৰা বঁটা ল'বলৈ"]},
+{q:"কালামৰ প্ৰিয় পৰিচয়ৰ ভিতৰত কোনটো আছিল?",e:"🍎",a:"শিক্ষক।",o:["ৰজা", "ব্যৱসায়ী", "অভিনেতা"]},
+{q:"কালামৰ মৃত্যু কেতিয়া হৈছিল?",e:"🕯️",a:"২৭ জুলাই ২০১৫ চনত।",o:["১৫ অক্টোবৰ ২০১৫ চনত", "২৫ জুলাই ২০০৭ চনত", "২ জানুৱাৰী ২০১০ চনত"]},
+{q:"কালামৰ মৃত্যু ক'ত হৈছিল?",e:"📍",a:"শ্বিলঙত।",o:["ৰামেশ্বৰমত", "নতুন দিল্লীত", "চেন্নাইত"]},
+{q:"কালাম মৃত্যুৰ সময়ত কি কৰি আছিল?",e:"🎤",a:"আই আই এম শ্বিলঙত বক্তৃতা দি আছিল।",o:["ৰাষ্ট্ৰপতি ভৱনত ভাষণ দি আছিল", "ঘৰত কিতাপ লিখি আছিল", "ইছৰ'ত পৰীক্ষা কৰি আছিল"]},
+{q:"কালামৰ শেষ বক্তৃতাৰ বিষয় কি আছিল?",e:"🌏",a:"বাসযোগ্য পৃথিৱী সৃষ্টি কৰা।",o:["ভাৰতীয় সংগীত", "ক্ৰিকেটৰ ইতিহাস", "প্ৰাচীন স্থাপত্য"]},
+{q:"কালামৰ অন্ত্যেষ্টিক্ৰিয়া ক'ত সম্পন্ন হৈছিল?",e:"🕊️",a:"ৰামেশ্বৰমত।",o:["দিল্লীত", "মুম্বাইত", "শ্বিলঙত"]},
+{q:"কালামক ক'ত সমাধিস্থ কৰা হৈছিল?",e:"🌺",a:"পেই কৰুম্বু, ৰামেশ্বৰমত।",o:["ৰাষ্ট্ৰপতি ভৱনত", "ইণ্ডিয়া গেটত", "চেন্নাই বিমানবন্দৰত"]},
+{q:"কালামৰ স্মৃতিত ৰামেশ্বৰমত কোনটো স্মাৰক আছে?",e:"🏛️",a:"ড° এ. পি. জে. আব্দুল কালাম ৰাষ্ট্ৰীয় স্মাৰক।",o:["সাবৰমতী আশ্ৰম", "শান্তিনিকেতন", "বিজ্ঞান ভৱন"]},
+{q:"কালামৰ জীৱনৰ আৰম্ভণিতে পৰিয়ালৰ আৰ্থিক অৱস্থা কেনে আছিল?",e:"🏠",a:"সাধাৰণ আৰু সীমিত আৰ্থিক অৱস্থা।",o:["অতি ধনী ৰাজপৰিয়াল", "ৰাজনৈতিক পৰিয়াল", "বিদেশী উদ্যোগপতিৰ পৰিয়াল"]},
+{q:"শৈশৱত কালামে পৰিয়ালক সহায় কৰিবলৈ কি কাম কৰিছিল?",e:"🗞️",a:"সংবাদপত্ৰ বিতৰণত সহায় কৰিছিল।",o:["ৰেল চলাইছিল", "চিকিৎসালয় চলাইছিল", "বিমান উৰুৱাইছিল"]},
+{q:"কালামৰ শৈশৱৰ ঘৰ কোন দ্বীপ/চহৰত আছিল?",e:"🏡",a:"ৰামেশ্বৰমত।",o:["পোৰবন্দৰত", "শ্ৰীনগৰত", "পুনেত"]},
+{q:"কালামৰ শৈশৱৰ এজন শিক্ষক কোনে বিজ্ঞানৰ প্ৰতি আগ্ৰহ জগাইছিল?",e:"👨‍🏫",a:"শিৱসুব্ৰমনিয়া আয়াৰ।",o:["গোপালকৃষ্ণ গোখলে", "ৰবীন্দ্ৰনাথ ঠাকুৰ", "চি. ৰাজাগোপালাচাৰী"]},
+{q:"কালামৰ বিদ্যালয়ৰ এজন প্ৰভাৱশালী শিক্ষক কোন আছিল?",e:"📚",a:"আয়াদুৰাই ছলমন।",o:["মদনমোহন মালব্য", "বাল গংগাধৰ তিলক", "সুভাষ চন্দ্ৰ বসু"]},
+{q:"কালামে কোন শিক্ষানুষ্ঠানত উচ্চশিক্ষা গ্ৰহণ কৰিছিল?",e:"🎓",a:"মাদ্ৰাজ ইনষ্টিটিউট অৱ টেকন'লজি।",o:["নালন্দা বিশ্ববিদ্যালয়", "আই আই টি দিল্লী", "কলম্বিয়া বিশ্ববিদ্যালয়"]},
+{q:"কালামৰ বৈজ্ঞানিক কৰ্মজীৱনৰ এটা মুখ্য লক্ষ্য কি আছিল?",e:"⚙️",a:"দেশৰ প্ৰযুক্তিগত আত্মনিৰ্ভৰতা বৃদ্ধি।",o:["বিদেশী সামগ্ৰী আমদানি বৃদ্ধি", "ক্ৰীড়া দল গঠন", "চলচ্চিত্ৰ উদ্যোগ বৃদ্ধি"]},
+{q:"কালামক 'মিছাইল মেন' বুলি কিয় কোৱা হয়?",e:"🚀",a:"ভাৰতৰ ক্ষেপণাস্ত্ৰ কাৰ্যসূচীত গুৰুত্বপূৰ্ণ অৱদানৰ বাবে।",o:["তেওঁ যুদ্ধত সেনাপতি আছিল", "তেওঁ ক্ষেপণাস্ত্ৰৰ ব্যৱসায় কৰিছিল", "তেওঁ মহাকাশচাৰী আছিল"]},
+{q:"কালাম কোনখন ভাৰতীয় সংস্থাৰ প্ৰক্ষেপণ যান কাৰ্যসূচীৰ সৈতে জড়িত আছিল?",e:"🛰️",a:"ইছৰ'।",o:["ভাৰতীয় ৰেলৱে", "ভাৰতীয় ডাক বিভাগ", "এছ বি আই"]},
+{q:"কালামৰ কৰ্মজীৱনত বিক্ৰম ছাৰাভাইৰ সৈতে কোন ক্ষেত্ৰৰ সম্পৰ্ক আছিল?",e:"🔭",a:"ভাৰতীয় মহাকাশ গৱেষণা।",o:["ভাৰতীয় চলচ্চিত্ৰ", "ক্ৰিকেট", "সাহিত্য"]},
+{q:"বিক্ৰম ছাৰাভাইক সাধাৰণতে কি নামেৰে জনা যায়?",e:"🌌",a:"ভাৰতীয় মহাকাশ কাৰ্যসূচীৰ জনক।",o:["ভাৰতৰ মিছাইল মেন", "জাতিৰ পিতা", "ভাৰতৰ লৌহ পুৰুষ"]},
+{q:"কালামে কোনটো প্ৰযুক্তিগত প্ৰকল্পৰ বাবে বিশেষ খ্যাতি লাভ কৰিছিল?",e:"🛡️",a:"অগ্নি আৰু পৃথ্বী ক্ষেপণাস্ত্ৰ কাৰ্যসূচী।",o:["সেউজ বিপ্লৱ", "শ্বেত বিপ্লৱ", "মেট্ৰ' ৰেল"]},
+{q:"কালামৰ নেতৃত্বত ভাৰতৰ প্ৰতিৰক্ষা গৱেষণাৰ কোনটো লক্ষ্য আগবাঢ়িছিল?",e:"🔧",a:"দেশীয় ক্ষেপণাস্ত্ৰ প্ৰযুক্তিৰ বিকাশ।",o:["বিদেশী মুদ্ৰাৰ নিয়ন্ত্ৰণ", "ৰাষ্ট্ৰীয় উদ্যান নিৰ্মাণ", "নতুন ভাষা প্ৰৱৰ্তন"]},
+{q:"কালাম কোন চনত ভাৰতৰ ৰাষ্ট্ৰপতি নিৰ্বাচিত হৈছিল?",e:"🗳️",a:"২০০২ চনত।",o:["১৯৯৭ চনত", "২০০৭ চনত", "২০১২ চনত"]},
+{q:"কালামৰ ৰাষ্ট্ৰপতি পদৰ সময়ছোৱা কোনটো?",e:"📅",a:"২০০২ৰ পৰা ২০০৭ চনলৈ।",o:["১৯৯৭ৰ পৰা ২০০২ চনলৈ", "২০০৭ৰ পৰা ২০১২ চনলৈ", "২০১২ৰ পৰা ২০১৭ চনলৈ"]},
+{q:"কালামক জনসাধাৰণে মৰমেৰে কি বুলি মাতিছিল?",e:"❤️",a:"জনতাৰ ৰাষ্ট্ৰপতি।",o:["লৌহ পুৰুষ", "দেশবন্ধু", "লোকমান্য"]},
+{q:"কালাম ৰাষ্ট্ৰপতি হোৱাৰ আগতে কোন ক্ষেত্ৰত কাম কৰিছিল?",e:"🔬",a:"বিজ্ঞান আৰু প্ৰতিৰক্ষা গৱেষণা।",o:["আইন আৰু ন্যায়পালিকা", "কৃষি আৰু বেংকিং", "চলচ্চিত্ৰ আৰু নাট্য"]},
+{q:"কালামৰ ৰাষ্ট্ৰপতি ভৱনৰ সময়ত তেওঁ বিশেষকৈ কাক লগ পাবলৈ আগ্ৰহী আছিল?",e:"🤝",a:"শিক্ষাৰ্থী আৰু যুৱক-যুৱতী।",o:["কেৱল বিদেশী ৰজা", "কেৱল ব্যৱসায়ী", "কেৱল খেলুৱৈ"]},
+{q:"কালামৰ দৃষ্টিত উন্নত ভাৰত গঢ়াৰ মূল শক্তি কি?",e:"🇮🇳",a:"জ্ঞান, বিজ্ঞান আৰু যুৱ প্ৰজন্ম।",o:["কেৱল প্ৰাকৃতিক সম্পদ", "কেৱল বিদেশী সহায়", "কেৱল সামৰিক শক্তি"]},
+{q:"কালামে PURA ধাৰণাটো আগবঢ়াইছিল। PURA-ৰ মূল উদ্দেশ্য কি?",e:"🏘️",a:"গ্ৰামাঞ্চলত নগৰীয়া সুবিধা আৰু সংযোগ প্ৰদান।",o:["নতুন বিমানবন্দৰ নিৰ্মাণ", "সাগৰীয় বাণিজ্য বৃদ্ধি", "কেৱল নগৰ উন্নয়ন"]},
+{q:"PURA-ৰ সম্পূৰ্ণ ৰূপ কি?",e:"📘",a:"Providing Urban Amenities in Rural Areas।",o:["Public Universities and Research Association", "People United for Rural Agriculture", "Programme for Urban Railway Access"]},
+{q:"কালামৰ মতে দেশৰ উন্নয়নৰ বাবে কোনটো গুৰুত্বপূৰ্ণ?",e:"🌱",a:"গ্ৰাম আৰু নগৰৰ সমান উন্নয়ন।",o:["কেৱল ৰাজধানীৰ উন্নয়ন", "কেৱল উদ্যোগ বন্ধ কৰা", "শিক্ষা সীমিত কৰা"]},
+{q:"কালামে কোন ধৰণৰ শক্তিৰ বিকাশত ভাৰতক উৎসাহিত কৰিছিল?",e:"☀️",a:"পুনৰ্নৱীকৰণযোগ্য শক্তি।",o:["কেৱল কয়লা", "কেৱল ডিজেল", "কেৱল কাঠ"]},
+{q:"কালামৰ বিজ্ঞান আৰু প্ৰযুক্তিৰ প্ৰতি দৃষ্টিভংগী কেনে আছিল?",e:"🧬",a:"সমাজৰ কল্যাণৰ বাবে বিজ্ঞান ব্যৱহাৰ।",o:["বিজ্ঞান কেৱল যুদ্ধৰ বাবে", "বিজ্ঞানৰ প্ৰয়োজন নাই", "প্ৰযুক্তি এৰাই চলা"]},
+{q:"কালামৰ মতে শিক্ষাৰ উদ্দেশ্য কি?",e:"📖",a:"জ্ঞান, চৰিত্ৰ আৰু সৃষ্টিশীলতা বিকাশ।",o:["কেৱল পৰীক্ষাত নম্বৰ পোৱা", "কেৱল চাকৰি বিচৰা", "মুখস্থ কৰা"]},
+{q:"কালামে শিক্ষাৰ্থীক বিফলতাৰ বিষয়ে কি শিকাইছিল?",e:"💪",a:"বিফলতাৰ পৰা শিকি পুনৰ চেষ্টা কৰিব লাগে।",o:["বিফল হ'লে হাৰ মানিব লাগে", "ভুল লুকুৱাব লাগে", "চেষ্টা বন্ধ কৰিব লাগে"]},
+{q:"কালামৰ জীৱনৰ পৰা কোনটো গুণ বিশেষভাৱে শিকিব পাৰি?",e:"🌟",a:"সৰলতা আৰু অধ্যৱসায়।",o:["অহংকাৰ", "অলসতা", "অসহিষ্ণুতা"]},
+{q:"কালামৰ ধৰ্মীয়/সামাজিক দৃষ্টিভংগীৰ এটা বৈশিষ্ট্য কি আছিল?",e:"🤲",a:"সকলো ধৰ্মৰ প্ৰতি সন্মান।",o:["এটা ধৰ্মকহে সন্মান", "বিভাজনক উৎসাহ", "সহিষ্ণুতাৰ বিৰোধিতা"]},
+{q:"কালামৰ সংগীতৰ প্ৰতি আগ্ৰহ কি আছিল?",e:"🎶",a:"তেওঁ বীণা বজাইছিল।",o:["তেওঁ তবলা বজাব নাজানিছিল", "তেওঁ কেৱল ঢোল বজাইছিল", "তেওঁ সংগীতত আগ্ৰহী নাছিল"]},
+{q:"কালামৰ প্ৰিয় বাদ্যযন্ত্ৰ কোনটো আছিল?",e:"🎼",a:"বীণা।",o:["বাঁহী", "চেতাৰ", "ঢোল"]},
+{q:"কালামৰ জীৱনৰ মূল্যবোধৰ সৈতে কোনটো শব্দ অধিক খাপ খায়?",e:"🕊️",a:"সৰলতা।",o:["আড়ম্বৰ", "স্বাৰ্থপৰতা", "অহংকাৰ"]},
+{q:"কালামৰ জন্মস্থান ৰামেশ্বৰম কিহৰ বাবে বিখ্যাত?",e:"⛩️",a:"ধৰ্মীয় তীৰ্থস্থান আৰু দ্বীপ চহৰ হিচাপে।",o:["চাহ বাগিচাৰ বাবে", "মৰুভূমিৰ বাবে", "বৰফৰ পাহাৰৰ বাবে"]},
+{q:"কালামৰ নামৰ 'A. P. J.' আখৰকেইটা কিহৰ সংক্ষিপ্ত ৰূপ?",e:"🔤",a:"Avul Pakir Jainulabdeen।",o:["Abdul Peter Joseph", "Avul Prakash Jayaram", "Amin Pakir Javed"]},
+{q:"কালাম কোন দেশৰ ৰাষ্ট্ৰপতি আছিল?",e:"🇮🇳",a:"ভাৰতৰ।",o:["বাংলাদেশৰ", "শ্ৰীলংকাৰ", "নেপালৰ"]},
+{q:"কালামৰ জন্মৰ সময়ত ভাৰত কোন শাসনৰ অধীনত আছিল?",e:"📜",a:"ব্ৰিটিছ শাসনৰ অধীনত।",o:["স্বাধীন গণৰাজ্য আছিল", "ফৰাচী শাসনৰ অধীনত", "পৰ্তুগীজ শাসনৰ অধীনত"]},
+{q:"কালামে ভাৰতৰ কোনটো সংবিধানিক পদত কাৰ্যনিৰ্বাহ কৰিছিল?",e:"🏛️",a:"ৰাষ্ট্ৰপতি।",o:["প্ৰধানমন্ত্ৰী", "মুখ্য ন্যায়াধীশ", "লোকসভাৰ অধ্যক্ষ"]},
+{q:"ভাৰতৰ ৰাষ্ট্ৰপতিৰ কাৰ্যকাল সাধাৰণতে কিমান বছৰ?",e:"⏳",a:"৫ বছৰ।",o:["৪ বছৰ", "৬ বছৰ", "৭ বছৰ"]},
+{q:"কালামক ভাৰতৰত্ন বঁটা কোন বিষয়ৰ বাবে দিয়া হৈছিল?",e:"🏅",a:"বিজ্ঞান আৰু প্ৰতিৰক্ষাত অৱদানসহ ৰাষ্ট্ৰীয় সেৱাৰ বাবে।",o:["ক্ৰিকেটত অৱদানৰ বাবে", "চলচ্চিত্ৰত অভিনয়ৰ বাবে", "সাহিত্য অনুবাদৰ বাবে"]},
+{q:"কালামৰ নামত ভাৰতত কোন দিৱস/উদযাপন বিশেষভাৱে জড়িত?",e:"🎉",a:"বিশ্ব ছাত্ৰ দিৱস (১৫ অক্টোবৰ)।",o:["বিশ্ব পৰিৱেশ দিৱস", "ৰাষ্ট্ৰীয় বিজ্ঞান দিৱস", "শিক্ষক দিৱস"]},
+{q:"কালামৰ মৃত্যুৰ সময়ত তেওঁৰ বয়স প্ৰায় কিমান আছিল?",e:"🕯️",a:"৮৩ বছৰ।",o:["৭০ বছৰ", "৭৫ বছৰ", "৯০ বছৰ"]},
+{q:"কালামক কোন চনত পদ্মভূষণ প্ৰদান কৰা হৈছিল?",e:"🎖️",a:"১৯৮১ চনত।",o:["১৯৭১ চনত", "১৯৯১ চনত", "২০০১ চনত"]},
+{q:"কালামক কোন চনত পদ্মবিভূষণ প্ৰদান কৰা হৈছিল?",e:"🏆",a:"১৯৯০ চনত।",o:["১৯৮০ চনত", "২০০০ চনত", "২০০৫ চনত"]},
+{q:"কালামৰ আত্মজীৱনী Wings of Fire প্ৰথম প্ৰকাশৰ সময় কোনটো?",e:"📕",a:"১৯৯৯ চনত।",o:["১৯৮৯ চনত", "২০০৫ চনত", "২০১৫ চনত"]},
+{q:"কালামৰ 'The Life Tree' কি ধৰণৰ সৃষ্টি?",e:"🌳",a:"কবিতা/সাহিত্যিক ৰচনা।",o:["বৈজ্ঞানিক ক্ষেপণাস্ত্ৰ", "ৰাজনৈতিক দল", "চলচ্চিত্ৰ"]},
+{q:"কালামৰ 'You Are Born to Blossom' গ্ৰন্থখনৰ সহ-লেখক কোন?",e:"🌸",a:"অৰুণ তিৱাৰী।",o:["অমৰ্ত্য সেন", "ৰামচন্দ্ৰ গুহ", "এ. পি. জে. জয়নুল"]},
+{q:"কালামে ভাৰতৰ ভৱিষ্যৎ কোনসকলৰ হাতত বুলি কৈছিল?",e:"👨‍🎓",a:"যুৱ প্ৰজন্মৰ হাতত।",o:["কেৱল বৃদ্ধসকলৰ হাতত", "কেৱল বিদেশীসকলৰ হাতত", "কেৱল উদ্যোগপতিসকলৰ হাতত"]}
+]/* প্ৰতিটো প্ৰশ্নত সঠিক উত্তৰ আৰু তিনিটা বিকল্প মিহলাই দেখুওৱা হয়। */
+const questions = quiz.map((item, index) => {
+  const options = [...item.o, item.a];
+  // প্ৰশ্ন অনুসৰি স্থিৰভাৱে বিকল্পৰ ক্ৰম মিহলোৱা
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (index * 17 + i * 13 + 7) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q: item.q, o: options, a: options.indexOf(item.a) };
+});
+const LEVELS=10,PER_LEVEL=10,STORAGE_KEY="apjKalamQuizProgress_v1";
+let saved={completed:[],best:{},inProgress:null};try{saved={...saved,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch(e){}
+let level=0,questionIndex=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){}}
+function sound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;let tones,type,volume,duration,spacing;if(kind==="correct"){tones=[523.25,659.25,783.99,1046.5];type="sine";volume=.13;duration=.23;spacing=.13}else if(kind==="wrong"){tones=[220,165];type="triangle";volume=.07;duration=.23;spacing=.08}else{tones=[587.33,880];type="sine";volume=.045;duration=.12;spacing=.045}tones.forEach((f,i)=>{const t=now+i*spacing,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.02)});setTimeout(()=>ctx.close(),1200)}catch(e){}}
+// কোমল টেপ-সাউন্ড: পেজৰ যিকোনো ঠাইত ক্লিক/টেপ কৰিলে বাজিব
+ document.addEventListener("click",()=>sound("tap"),true);
+function isUnlocked(n){return n===0||saved.completed.includes(n-1)}
+function renderLevels(){
+  $("levelScreen").style.display="flex";$("gameScreen").style.display="none";
+  const menu=$("levelMenu");menu.innerHTML="";
+  for(let i=0;i<LEVELS;i++){
+    const done=saved.completed.includes(i),unlocked=isUnlocked(i);
+    const b=document.createElement("button");
+    b.className="level-btn"+(done?" done":"")+(i===level?" current":"")+(!unlocked?" locked":"");
+    b.textContent=done?"✓ "+(i+1):(!unlocked?"🔒 ":"")+(i+1);
+    b.disabled=!unlocked;
+    if(unlocked)b.onclick=()=>startLevel(i);
+    menu.appendChild(b);
+  }
+  const next=saved.completed.length>=LEVELS? "সকলো ১০টা লেভেল সম্পূৰ্ণ হৈছে!":`লেভেল ${Math.min(LEVELS,saved.completed.length+1)} খোলা আছে`;
+  $("unlockNote").textContent=next;
+}
+function startLevel(n){
+  if(!isUnlocked(n))return;
+  level=n;questionIndex=0;score=0;answered=false;
+  saved.inProgress={level:n,index:0,score:0};save();
+  $("levelScreen").style.display="none";$("gameScreen").style.display="flex";
+  $("result").style.display="none";$("question").style.display="flex";
+  $("answers").style.display="grid";$("next").style.display="block";
+  $("backBtn").style.display="inline-block";
+  document.querySelector("#gameScreen .media").style.display="flex";
+  document.querySelector("#gameScreen .bottom").style.display="flex";
+  renderQuestion();
+}
+function renderQuestion(){answered=false;const gi=level*10+questionIndex,item=questions[gi];$("levelLabel").textContent=String(level+1);$("counter").textContent=`প্ৰশ্ন ${questionIndex+1} / 10`;$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("totalProgress").textContent=`মুঠ ${gi+1} / 100`;$("progressBar").style.width=(questionIndex/10*100)+"%";$("question").textContent=item.q;$("answers").innerHTML="";item.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)});$("next").disabled=true;$("next").classList.remove("ready");$("next").textContent=questionIndex===9?"লেভেল সম্পূৰ্ণ কৰক":"পৰৱৰ্তী প্ৰশ্ন"}
+function choose(choice){if(answered)return;answered=true;const correct=questions[level*10+questionIndex].a;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});if(choice===correct){score++;sound("correct")}else sound("wrong");$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("next").disabled=false;$("next").classList.add("ready");saved.inProgress={level,index:questionIndex,score};save()}
+$("next").onclick=()=>{if(!answered)return;if(questionIndex<9){questionIndex++;saved.inProgress={level,index:questionIndex,score};save();renderQuestion()}else completeLevel()};
+function completeLevel(){
+  const required=level+1;
+  const passed=score>=required;
+  saved.best[level]=Math.max(saved.best[level]||0,score);
+  if(passed&&!saved.completed.includes(level))saved.completed.push(level);
+  saved.inProgress=null;save();
+  $("progressBar").style.width="100%";
+  $("question").style.display="none";$("answers").style.display="none";
+  document.querySelector("#gameScreen .media").style.display="none";
+  document.querySelector("#gameScreen .bottom").style.display="none";
+  $("next").style.display="none";$("backBtn").style.display="none";
+  $("result").style.display="flex";
+  $("finalScore").textContent=`আপোনাৰ স্কোৰ: ${score} / 10`;
+  $("resultTitle").textContent=passed?"লেভেল সম্পূৰ্ণ!":"চেলেঞ্জ সম্পূৰ্ণ নহ'ল";
+  if(passed){
+    $("resultMessage").textContent=level===LEVELS-1
+      ?"অভিনন্দন! আপুনি সকলো ১০টা লেভেল জয় কৰিছে।"
+      :`আপুনি ${required}টা বা তাতকৈ অধিক শুদ্ধ উত্তৰ দিছে। এতিয়া লেভেল ${level+2} আনলক হৈছে।`;
+    $("retryLevel").style.display="none";
+  }else{
+    $("resultMessage").textContent=`এই লেভেল খুলিবলৈ কমেও ${required}টা শুদ্ধ উত্তৰ লাগিব। পুনৰ চেষ্টা কৰক!`;
+    $("retryLevel").style.display="inline-block";
+  }
+}
+$("backBtn").onclick=()=>{saved.inProgress=null;save();renderLevels()};
+$("retryLevel").onclick=()=>startLevel(level);
+$("toLevels").onclick=renderLevels;
+renderLevels();
+</script></body></html>

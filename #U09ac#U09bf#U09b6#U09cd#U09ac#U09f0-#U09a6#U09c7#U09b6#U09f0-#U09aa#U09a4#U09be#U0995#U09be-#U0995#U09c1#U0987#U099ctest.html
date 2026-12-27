@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>বিশ্বৰ দেশৰ পতাকা কুইজ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans Bengali","Noto Sans Assamese","Arial",sans-serif;
+  color:#172033;
+  background:radial-gradient(circle at 15% 10%,#52677c 0,#182b42 48%,#0d1728 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.5vw,18px);
+}
+.app{
+  width:min(100%,1050px);height:100%;max-height:950px;
+  display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);
+}
+.hero{
+  flex:0 0 clamp(112px,25vh,260px);min-height:0;
+  border-radius:clamp(18px,3vw,34px);
+  background:linear-gradient(110deg,#ff9d21,#ffd16a 55%,#ff9d21);
+  box-shadow:0 7px 24px #ffb33d55,inset 0 0 0 2px #ffffff55;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #fff7;border-radius:50%;width:150px;height:150px}
+.hero:before{left:-65px;top:-80px}.hero:after{right:-70px;bottom:-100px}
+.hero h1{
+  font-size:clamp(27px,5vw,55px);font-weight:900;line-height:1.35;
+  color:#182033;text-shadow:0 2px 0 #fff8,0 4px 10px #6c3b1740;
+  position:relative;z-index:1;
+}
+.quiz{
+  flex:1;min-height:0;background:#fff;border-radius:clamp(20px,3vw,34px);
+  padding:clamp(13px,2.4vw,25px);display:flex;flex-direction:column;
+  gap:clamp(8px,1.35vh,14px);box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,2.1vw,22px);font-weight:800}
+.progress{height:clamp(10px,1.7vh,17px);background:#dedfe3;border-radius:99px;overflow:hidden;flex-shrink:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9b20,#ffca55);border-radius:99px;transition:width .3s}
+.question{
+  font-size:clamp(19px,3.2vw,34px);font-weight:900;line-height:1.35;
+  min-height:2.3em;display:flex;align-items:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,14px);flex-shrink:0}
+.answer{
+  min-height:clamp(48px,8.5vh,84px);border:3px solid #dce1eb;border-radius:clamp(13px,2vw,22px);
+  background:#f2f5fb;color:#1d293b;text-align:left;padding:8px clamp(10px,2vw,22px);
+  font-size:clamp(14px,2.3vw,23px);font-weight:750;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.answer:active{transform:scale(.98)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#d9f7e5;border-color:#20a65a;color:#126b37}
+.answer.wrong{background:#ffe0e0;border-color:#e24b4b;color:#a51e1e}
+.media{
+  flex:1;min-height:70px;border-radius:clamp(14px,2vw,24px);overflow:hidden;
+  background:linear-gradient(135deg,#302e68,#48256b);position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
+.flag-display{font-size:clamp(76px,18vw,170px);line-height:1.1;text-align:center;filter:drop-shadow(0 8px 12px #0005);z-index:2}
+.flag-caption{font-size:clamp(12px,2vw,18px);color:#fff;font-weight:800;text-align:center;margin-top:6px}
+.media:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff22;border-radius:inherit}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.score{font-size:clamp(15px,2.4vw,23px);font-weight:850}
+.next{
+  min-height:clamp(48px,7.5vh,72px);border:0;border-radius:18px;
+  background:#a9a9a9;color:#fff;font-size:clamp(17px,2.8vw,26px);font-weight:900;
+  width:100%;cursor:not-allowed;flex-shrink:0;
+}
+.next.ready{background:linear-gradient(100deg,#ff9b20,#f6b83c);cursor:pointer;box-shadow:0 5px 14px #ffae3645}
+.result{display:none;text-align:center;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.result h2{font-size:clamp(25px,5vw,46px)}
+.result p{font-size:clamp(19px,3vw,28px);font-weight:800}
+.restart{border:0;border-radius:14px;padding:13px 30px;background:#ff9f26;color:#172033;font-size:20px;font-weight:900}
+@media (max-width:600px){
+  body{padding:6px}
+  .app{gap:7px}
+  .hero{flex-basis:clamp(105px,22vh,205px);border-radius:24px}
+  .quiz{padding:12px;gap:8px;border-radius:24px}
+  .question{min-height:2.25em}
+  .answer{min-height:clamp(46px,7.5vh,66px);border-width:2px}
+  .media{min-height:65px}
+  .next{min-height:48px}
+}
+@media (max-height:650px){
+  .hero{flex-basis:19vh}
+  .quiz{gap:6px;padding:10px}
+  .answer{min-height:42px}
+  .question{font-size:clamp(17px,2.7vw,25px);min-height:1.8em}
+  .media{min-height:55px}
+  .next{min-height:42px}
+}
+
+.hero{justify-content:flex-start;text-align:left;gap:clamp(14px,3vw,34px)}
+.hero h1{text-align:left}
+.portrait-wrap{height:100%;max-height:220px;aspect-ratio:1;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.portrait-wrap:before{content:"";position:absolute;inset:-7px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 10px #fff,0 0 20px #ff8a00;animation:photoRing 2.5s linear infinite}
+.portrait-wrap:after{content:"";position:absolute;inset:-12px;border-radius:35px;border:2px dashed #fff9;animation:photoSpin 9s linear infinite}
+.portrait{width:100%;height:100%;max-height:none;aspect-ratio:1;border:0;position:relative;z-index:1}
+@keyframes photoRing{0%,100%{box-shadow:0 0 8px #fff,0 0 15px #ff8a00}50%{box-shadow:0 0 18px #fff,0 0 32px #ff5a00}}
+@keyframes photoSpin{to{transform:rotate(360deg)}}
+.level-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow:auto;min-height:0;padding:3px}
+.level-btn{border:2px solid #d8deea;border-radius:14px;background:#f3f5fa;padding:10px 4px;font-weight:900;font-size:clamp(13px,2vw,19px);color:#273449}
+.level-btn.done{background:#d9f7e5;border-color:#1eaa58;color:#087b38}
+.level-btn:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.level-btn.locked{background:#e8ebf1;color:#7b8494;border-color:#d4d9e2}
+.unlock-note{font-size:clamp(12px,1.8vw,16px);font-weight:800;color:#a15b08;text-align:center}
+.level-btn.current{border-color:#ff9f26;box-shadow:0 0 0 3px #ffbd6540}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;font-weight:900;font-size:clamp(13px,2vw,21px)}
+.level-tag{color:#07833d;background:#dcf8e7;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.back-btn{border:0;background:#e9edf5;color:#273449;border-radius:10px;padding:7px 12px;font-weight:800}
+#levelScreen{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+#gameScreen{display:none;flex-direction:column;gap:clamp(8px,1.2vh,13px);min-height:0;flex:1}
+.level-heading{text-align:center;font-size:clamp(18px,3vw,28px);font-weight:900}
+.level-note{text-align:center;color:#64748b;font-size:clamp(12px,1.8vw,16px)}
+.quiz{gap:clamp(8px,1.2vh,13px)}
+@media(max-width:600px){.hero{gap:12px}.portrait-wrap{max-width:42%;height:100%}.level-menu{gap:7px}.level-btn{padding:9px 2px}}
+@media(max-height:650px){.hero{flex-basis:19vh}.level-menu{gap:6px}.level-btn{padding:6px 2px}}
+.question-area{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,28px);min-height:clamp(110px,22vh,210px);padding:8px 12px;border-radius:clamp(14px,2vw,22px);background:#f7f8fc;border:2px solid #e4e8f0;flex-shrink:0}
+.question-area .flag-display{font-size:clamp(76px,17vw,150px);line-height:1.1;filter:drop-shadow(0 6px 8px #0002);flex:0 0 auto}
+.question-area .question{flex:1;min-height:0;justify-content:flex-start}
+@media(max-width:600px){.question-area{gap:10px;min-height:clamp(100px,19vh,155px);padding:7px}.question-area .flag-display{font-size:clamp(62px,17vw,105px)}.question-area .question{font-size:clamp(17px,4.5vw,25px)}}
+@media(max-height:650px){.question-area{min-height:90px}.question-area .flag-display{font-size:clamp(60px,13vh,100px)}}
+
+.media{flex:1;min-height:58px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#252d68,#54266d);isolation:isolate}
+.media:before,.media:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;z-index:-1;width:clamp(90px,20vw,180px);height:clamp(90px,20vw,180px);animation:orbitGlow 4s ease-in-out infinite}
+.media:before{left:7%;top:5%}.media:after{right:8%;bottom:-40%}
+.media-content{text-align:center;color:#fff;z-index:1;padding:8px}
+.media-title{font-size:clamp(17px,2.8vw,28px);font-weight:900;animation:softPulse 2s ease-in-out infinite}
+.media-subtitle{font-size:clamp(11px,1.5vw,15px);opacity:.85;margin-top:4px}
+.spark{position:absolute;color:#fff;opacity:.8;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.s1{left:22%;top:18%}.spark.s2{right:20%;top:18%;animation-delay:.7s}.spark.s3{right:10%;bottom:20%;animation-delay:1.2s}
+.equalizer{position:absolute;left:10%;right:10%;bottom:9%;height:20px;display:flex;align-items:center;justify-content:center;gap:5px}
+.equalizer i{display:block;width:5px;height:var(--h,12px);border-radius:20px;background:#f3c66b;animation:bars .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.equalizer i:nth-child(3n){--h:18px;--d:.2s}.equalizer i:nth-child(3n+1){--h:10px;--d:.4s}.equalizer i:nth-child(3n+2){--h:23px;--d:.1s}
+@keyframes bars{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1.15);opacity:1}}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.2);opacity:1}}
+@keyframes orbitGlow{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="portrait-wrap"><img class="portrait" src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/7f88715d-7d94-4759-b4a3-a6075a96ff5a.png" alt="বিশ্বৰ দেশৰ পতাকা"></div><h1>বিশ্বৰ দেশৰ<br>পতাকা কুইজ</h1></header>
+<section class="quiz">
+<div id="levelScreen"><div class="level-heading">কুইজৰ ১০টা লেভেল</div><div class="level-note">প্ৰথম ৯টা লেভেলত ২০টা আৰু শেষৰ লেভেলত ১৫টা প্ৰশ্ন আছে। পৰৱৰ্তী লেভেল খুলিবলৈ ক্ৰমে ১, ২, ৩...টা শুদ্ধ উত্তৰ দিব লাগিব।</div><div class="unlock-note" id="unlockNote">লেভেল ১ খোলা আছে</div><div class="level-menu" id="levelMenu"></div>
+<div class="media"><div class="media-content"><div class="media-title">🌍 বিশ্বৰ দেশৰ পতাকা কুইজ 🌍</div><div class="media-subtitle">১৯৫খন দেশৰ পতাকা চিনাক্ত কৰক</div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="gameScreen">
+<div class="game-head"><button class="back-btn" id="backBtn">← লেভেল</button><span class="level-tag" id="levelLabel">1</span><span id="counter">প্ৰশ্ন 1 / 10</span></div>
+<div class="topline"><span>স্কোৰ: <b id="scoreTop">0</b></span><span id="totalProgress">মুঠ 0 / 100</span></div><div class="progress"><span id="progressBar"></span></div>
+<div class="question-area"><div class="flag-display" id="flagDisplay">🌍</div><h2 class="question" id="question"></h2></div><div class="answers" id="answers"></div>
+<div class="bottom"><div class="score">মুঠ স্কোৰ: <span id="scoreBottom">0</span></div></div><button class="next" id="next" disabled>পৰৱৰ্তী প্ৰশ্ন</button>
+<div class="result" id="result"><h2 id="resultTitle">লেভেল সম্পূৰ্ণ!</h2><p id="finalScore"></p><p id="resultMessage"></p><button class="restart" id="retryLevel">পুনৰ চেষ্টা কৰক</button><button class="restart" id="toLevels">লেভেল বাছনি কৰক</button></div>
+</div></section></main>
+<script>
+const quiz = [{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇦🇫","a":"আফগানিস্তান","o":["বেলিজ","গেবন","মংগোলিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇦🇱","a":"আলবেনিয়া","o":["বেনিন","গাম্বিয়া","মণ্টেনেগ্ৰো"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇩🇿","a":"আলজেৰিয়া","o":["ভূটান","জৰ্জিয়া","মৰক্কো"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇦🇩","a":"এণ্ডোৰা","o":["বলিভিয়া","জাৰ্মানী","মোজাম্বিক"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇦🇴","a":"এংগোলা","o":["বছনিয়া আৰু হাৰ্জেগোভিনা","ঘানা","ম্যানমাৰ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇦🇬","a":"এণ্টিগুৱা আৰু বাৰ্বুডা","o":["বটছোৱানা","গ্ৰীচ","নামিবিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇦🇷","a":"আৰ্জেণ্টিনা","o":["ব্ৰাজিল","গ্ৰেনাডা","নাউৰু"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇦🇲","a":"আৰ্মেনিয়া","o":["ব্ৰুনেই","গুৱাটেমালা","নেপাল"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇦🇺","a":"অষ্ট্ৰেলিয়া","o":["বুলগেৰিয়া","গিনি","নেদাৰলেণ্ডছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇦🇹","a":"অষ্ট্ৰিয়া","o":["বুৰ্কিনা ফাছো","গিনি-বিছাউ","নিউজিলেণ্ড"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇦🇿","a":"আজাৰবাইজান","o":["বুৰুণ্ডি","গায়ানা","নিকাৰাগুৱা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇸","a":"বাহামাছ","o":["কেপ ভাৰ্ডে","হাইটি","নাইজাৰ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇭","a":"বাহৰেইন","o":["কম্বোডিয়া","হণ্ডুৰাছ","নাইজেৰিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇩","a":"বাংলাদেশ","o":["কেমেৰুণ","হাংগেৰী","উত্তৰ কোৰিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇧","a":"বাৰ্বাডোছ","o":["কানাডা","আইচলেণ্ড","উত্তৰ মেচিডোনিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇾","a":"বেলাৰুছ","o":["মধ্য আফ্ৰিকান গণৰাজ্য","ভাৰত","নৰৱে"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇪","a":"বেলজিয়াম","o":["চাড","ইণ্ডোনেছিয়া","ওমান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇿","a":"বেলিজ","o":["চিলি","ইৰান","পাকিস্তান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇯","a":"বেনিন","o":["চীন","ইৰাক","পালাউ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇹","a":"ভূটান","o":["কলম্বিয়া","আয়াৰলেণ্ড","পেলেষ্টাইন"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇴","a":"বলিভিয়া","o":["কোমোৰোছ","ইজৰাইল","পানামা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇦","a":"বছনিয়া আৰু হাৰ্জেগোভিনা","o":["কঙ্গো গণৰাজ্য","ইটালী","পাপুৱা নিউ গিনি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇼","a":"বটছোৱানা","o":["কোষ্টা ৰিকা","জামাইকা","পেৰাগুৱে"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇷","a":"ব্ৰাজিল","o":["কোট ডি’ভোৱাৰ","জাপান","পেৰু"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇳","a":"ব্ৰুনেই","o":["ক্ৰোৱেছিয়া","জৰ্ডান","ফিলিপাইনছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇬","a":"বুলগেৰিয়া","o":["কিউবা","কাজাখস্তান","পোলেণ্ড"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇫","a":"বুৰ্কিনা ফাছো","o":["চাইপ্ৰাছ","কেনিয়া","পৰ্তুগাল"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇧🇮","a":"বুৰুণ্ডি","o":["চেকিয়া","কিৰিবাটি","কাটাৰ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇻","a":"কেপ ভাৰ্ডে","o":["গণতান্ত্ৰিক কঙ্গো গণৰাজ্য","কুৱেইট","ৰোমানিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇰🇭","a":"কম্বোডিয়া","o":["ডেনমাৰ্ক","কিৰ্গিজস্তান","ৰাছিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇲","a":"কেমেৰুণ","o":["জিবুতি","লাওছ","ৰুৱাণ্ডা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇦","a":"কানাডা","o":["ডমিনিকা","লাটভিয়া","ছেইণ্ট কিটছ আৰু নেভিছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇫","a":"মধ্য আফ্ৰিকান গণৰাজ্য","o":["ডমিনিকান গণৰাজ্য","লেবানন","ছেইণ্ট লুচিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇹🇩","a":"চাড","o":["ইকুৱেডৰ","লেছোথো","ছেইণ্ট ভিনচেণ্ট আৰু গ্ৰেনাডিনছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇱","a":"চিলি","o":["ইজিপ্ত","লাইবেৰিয়া","ছামোৱা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇳","a":"চীন","o":["এল ছালভাডৰ","লিবিয়া","ছান মেৰিনো"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇴","a":"কলম্বিয়া","o":["ইকুৱেটৰিয়েল গিনি","লিখটেনষ্টাইন","ছাও টোমে আৰু প্ৰিন্সিপে"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇰🇲","a":"কোমোৰোছ","o":["ইৰিত্ৰিয়া","লিথুৱানিয়া","ছৌদি আৰব"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇬","a":"কঙ্গো গণৰাজ্য","o":["এষ্টোনিয়া","লাক্সেমবাৰ্গ","ছেনেগাল"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇷","a":"কোষ্টা ৰিকা","o":["ইছৱাটিনি","মাদাগাস্কাৰ","ছাৰ্বিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇮","a":"কোট ডি’ভোৱাৰ","o":["ইথিওপিয়া","মালাৱি","ছিচেলছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇭🇷","a":"ক্ৰোৱেছিয়া","o":["ফিজি","মালয়েছিয়া","ছিয়েৰা লিয়ন"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇺","a":"কিউবা","o":["ফিনলেণ্ড","মালদ্বীপ","ছিংগাপুৰ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇾","a":"চাইপ্ৰাছ","o":["ফ্ৰান্স","মালি","শ্লোভাকিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇿","a":"চেকিয়া","o":["গেবন","মাল্টা","শ্লোভেনিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇩","a":"গণতান্ত্ৰিক কঙ্গো গণৰাজ্য","o":["গাম্বিয়া","মাৰ্শ্বাল দ্বীপপুঞ্জ","ছলমন দ্বীপপুঞ্জ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇩🇰","a":"ডেনমাৰ্ক","o":["জৰ্জিয়া","মৰিটানিয়া","ছোমালিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇩🇯","a":"জিবুতি","o":["জাৰ্মানী","মৰিচাছ","দক্ষিণ আফ্ৰিকা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇩🇲","a":"ডমিনিকা","o":["ঘানা","মেক্সিকো","দক্ষিণ কোৰিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇩🇴","a":"ডমিনিকান গণৰাজ্য","o":["গ্ৰীচ","মাইক্ৰোনেছিয়া","দক্ষিণ ছুডান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇪🇨","a":"ইকুৱেডৰ","o":["গ্ৰেনাডা","মলডোভা","স্পেইন"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇪🇬","a":"ইজিপ্ত","o":["গুৱাটেমালা","মোনাকো","শ্ৰীলংকা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇻","a":"এল ছালভাডৰ","o":["গিনি","মংগোলিয়া","ছুডান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇬🇶","a":"ইকুৱেটৰিয়েল গিনি","o":["গিনি-বিছাউ","মণ্টেনেগ্ৰো","ছুৰিনাম"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇪🇷","a":"ইৰিত্ৰিয়া","o":["গায়ানা","মৰক্কো","ছুইডেন"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇪🇪","a":"এষ্টোনিয়া","o":["হাইটি","মোজাম্বিক","ছুইজাৰলেণ্ড"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇿","a":"ইছৱাটিনি","o":["হণ্ডুৰাছ","ম্যানমাৰ","ছিৰিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇪🇹","a":"ইথিওপিয়া","o":["হাংগেৰী","নামিবিয়া","তাজিকিস্তান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇫🇯","a":"ফিজি","o":["আইচলেণ্ড","নাউৰু","তাঞ্জানিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇫🇮","a":"ফিনলেণ্ড","o":["ভাৰত","নেপাল","থাইলেণ্ড"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇫🇷","a":"ফ্ৰান্স","o":["ইণ্ডোনেছিয়া","নেদাৰলেণ্ডছ","পূব টিমোৰ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇬🇦","a":"গেবন","o":["ইৰান","নিউজিলেণ্ড","টোগো"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇬🇲","a":"গাম্বিয়া","o":["ইৰাক","নিকাৰাগুৱা","টংগা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇬🇪","a":"জৰ্জিয়া","o":["আয়াৰলেণ্ড","নাইজাৰ","ট্ৰিনিডাড আৰু টোবাগো"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇩🇪","a":"জাৰ্মানী","o":["ইজৰাইল","নাইজেৰিয়া","টিউনিছিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇬🇭","a":"ঘানা","o":["ইটালী","উত্তৰ কোৰিয়া","তুৰস্ক"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇬🇷","a":"গ্ৰীচ","o":["জামাইকা","উত্তৰ মেচিডোনিয়া","তুৰ্কমেনিস্তান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇬🇩","a":"গ্ৰেনাডা","o":["জাপান","নৰৱে","টুভালু"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇬🇹","a":"গুৱাটেমালা","o":["জৰ্ডান","ওমান","উগাণ্ডা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇬🇳","a":"গিনি","o":["কাজাখস্তান","পাকিস্তান","ইউক্ৰেইন"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇬🇼","a":"গিনি-বিছাউ","o":["কেনিয়া","পালাউ","সংযুক্ত আৰব আমিৰাত"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇬🇾","a":"গায়ানা","o":["কিৰিবাটি","পেলেষ্টাইন","যুক্তৰাজ্য"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇭🇹","a":"হাইটি","o":["কুৱেইট","পানামা","আমেৰিকা যুক্তৰাষ্ট্ৰ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇭🇳","a":"হণ্ডুৰাছ","o":["কিৰ্গিজস্তান","পাপুৱা নিউ গিনি","উৰুগুৱে"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇭🇺","a":"হাংগেৰী","o":["লাওছ","পেৰাগুৱে","উজবেকিস্তান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇮🇸","a":"আইচলেণ্ড","o":["লাটভিয়া","পেৰু","ভানুৱাটু"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇮🇳","a":"ভাৰত","o":["লেবানন","ফিলিপাইনছ","ভেটিকান চিটি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇮🇩","a":"ইণ্ডোনেছিয়া","o":["লেছোথো","পোলেণ্ড","ভেনিজুৱেলা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇮🇷","a":"ইৰান","o":["লাইবেৰিয়া","পৰ্তুগাল","ভিয়েটনাম"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇮🇶","a":"ইৰাক","o":["লিবিয়া","কাটাৰ","য়েমেন"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇮🇪","a":"আয়াৰলেণ্ড","o":["লিখটেনষ্টাইন","ৰোমানিয়া","জাম্বিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇮🇱","a":"ইজৰাইল","o":["লিথুৱানিয়া","ৰাছিয়া","জিম্বাবৱে"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇮🇹","a":"ইটালী","o":["লাক্সেমবাৰ্গ","ৰুৱাণ্ডা","আফগানিস্তান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇯🇲","a":"জামাইকা","o":["মাদাগাস্কাৰ","ছেইণ্ট কিটছ আৰু নেভিছ","আলবেনিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇯🇵","a":"জাপান","o":["মালাৱি","ছেইণ্ট লুচিয়া","আলজেৰিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇯🇴","a":"জৰ্ডান","o":["মালয়েছিয়া","ছেইণ্ট ভিনচেণ্ট আৰু গ্ৰেনাডিনছ","এণ্ডোৰা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇰🇿","a":"কাজাখস্তান","o":["মালদ্বীপ","ছামোৱা","এংগোলা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇰🇪","a":"কেনিয়া","o":["মালি","ছান মেৰিনো","এণ্টিগুৱা আৰু বাৰ্বুডা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇰🇮","a":"কিৰিবাটি","o":["মাল্টা","ছাও টোমে আৰু প্ৰিন্সিপে","আৰ্জেণ্টিনা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇰🇼","a":"কুৱেইট","o":["মাৰ্শ্বাল দ্বীপপুঞ্জ","ছৌদি আৰব","আৰ্মেনিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇰🇬","a":"কিৰ্গিজস্তান","o":["মৰিটানিয়া","ছেনেগাল","অষ্ট্ৰেলিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇱🇦","a":"লাওছ","o":["মৰিচাছ","ছাৰ্বিয়া","অষ্ট্ৰিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇱🇻","a":"লাটভিয়া","o":["মেক্সিকো","ছিচেলছ","আজাৰবাইজান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇱🇧","a":"লেবানন","o":["মাইক্ৰোনেছিয়া","ছিয়েৰা লিয়ন","বাহামাছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇱🇸","a":"লেছোথো","o":["মলডোভা","ছিংগাপুৰ","বাহৰেইন"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇱🇷","a":"লাইবেৰিয়া","o":["মোনাকো","শ্লোভাকিয়া","বাংলাদেশ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇱🇾","a":"লিবিয়া","o":["মংগোলিয়া","শ্লোভেনিয়া","বাৰ্বাডোছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇱🇮","a":"লিখটেনষ্টাইন","o":["মণ্টেনেগ্ৰো","ছলমন দ্বীপপুঞ্জ","বেলাৰুছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇱🇹","a":"লিথুৱানিয়া","o":["মৰক্কো","ছোমালিয়া","বেলজিয়াম"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇱🇺","a":"লাক্সেমবাৰ্গ","o":["মোজাম্বিক","দক্ষিণ আফ্ৰিকা","বেলিজ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇬","a":"মাদাগাস্কাৰ","o":["ম্যানমাৰ","দক্ষিণ কোৰিয়া","বেনিন"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇼","a":"মালাৱি","o":["নামিবিয়া","দক্ষিণ ছুডান","ভূটান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇾","a":"মালয়েছিয়া","o":["নাউৰু","স্পেইন","বলিভিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇻","a":"মালদ্বীপ","o":["নেপাল","শ্ৰীলংকা","বছনিয়া আৰু হাৰ্জেগোভিনা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇱","a":"মালি","o":["নেদাৰলেণ্ডছ","ছুডান","বটছোৱানা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇹","a":"মাল্টা","o":["নিউজিলেণ্ড","ছুৰিনাম","ব্ৰাজিল"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇭","a":"মাৰ্শ্বাল দ্বীপপুঞ্জ","o":["নিকাৰাগুৱা","ছুইডেন","ব্ৰুনেই"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇷","a":"মৰিটানিয়া","o":["নাইজাৰ","ছুইজাৰলেণ্ড","বুলগেৰিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇺","a":"মৰিচাছ","o":["নাইজেৰিয়া","ছিৰিয়া","বুৰ্কিনা ফাছো"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇽","a":"মেক্সিকো","o":["উত্তৰ কোৰিয়া","তাজিকিস্তান","বুৰুণ্ডি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇫🇲","a":"মাইক্ৰোনেছিয়া","o":["উত্তৰ মেচিডোনিয়া","তাঞ্জানিয়া","কেপ ভাৰ্ডে"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇩","a":"মলডোভা","o":["নৰৱে","থাইলেণ্ড","কম্বোডিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇨","a":"মোনাকো","o":["ওমান","পূব টিমোৰ","কেমেৰুণ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇳","a":"মংগোলিয়া","o":["পাকিস্তান","টোগো","কানাডা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇪","a":"মণ্টেনেগ্ৰো","o":["পালাউ","টংগা","মধ্য আফ্ৰিকান গণৰাজ্য"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇦","a":"মৰক্কো","o":["পেলেষ্টাইন","ট্ৰিনিডাড আৰু টোবাগো","চাড"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇿","a":"মোজাম্বিক","o":["পানামা","টিউনিছিয়া","চিলি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇲","a":"ম্যানমাৰ","o":["পাপুৱা নিউ গিনি","তুৰস্ক","চীন"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇳🇦","a":"নামিবিয়া","o":["পেৰাগুৱে","তুৰ্কমেনিস্তান","কলম্বিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇳🇷","a":"নাউৰু","o":["পেৰু","টুভালু","কোমোৰোছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇳🇵","a":"নেপাল","o":["ফিলিপাইনছ","উগাণ্ডা","কঙ্গো গণৰাজ্য"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇳🇱","a":"নেদাৰলেণ্ডছ","o":["পোলেণ্ড","ইউক্ৰেইন","কোষ্টা ৰিকা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇳🇿","a":"নিউজিলেণ্ড","o":["পৰ্তুগাল","সংযুক্ত আৰব আমিৰাত","কোট ডি’ভোৱাৰ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇳🇮","a":"নিকাৰাগুৱা","o":["কাটাৰ","যুক্তৰাজ্য","ক্ৰোৱেছিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇳🇪","a":"নাইজাৰ","o":["ৰোমানিয়া","আমেৰিকা যুক্তৰাষ্ট্ৰ","কিউবা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇳🇬","a":"নাইজেৰিয়া","o":["ৰাছিয়া","উৰুগুৱে","চাইপ্ৰাছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇰🇵","a":"উত্তৰ কোৰিয়া","o":["ৰুৱাণ্ডা","উজবেকিস্তান","চেকিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇲🇰","a":"উত্তৰ মেচিডোনিয়া","o":["ছেইণ্ট কিটছ আৰু নেভিছ","ভানুৱাটু","গণতান্ত্ৰিক কঙ্গো গণৰাজ্য"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇳🇴","a":"নৰৱে","o":["ছেইণ্ট লুচিয়া","ভেটিকান চিটি","ডেনমাৰ্ক"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇴🇲","a":"ওমান","o":["ছেইণ্ট ভিনচেণ্ট আৰু গ্ৰেনাডিনছ","ভেনিজুৱেলা","জিবুতি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇵🇰","a":"পাকিস্তান","o":["ছামোৱা","ভিয়েটনাম","ডমিনিকা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇵🇼","a":"পালাউ","o":["ছান মেৰিনো","য়েমেন","ডমিনিকান গণৰাজ্য"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇵🇸","a":"পেলেষ্টাইন","o":["ছাও টোমে আৰু প্ৰিন্সিপে","জাম্বিয়া","ইকুৱেডৰ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇵🇦","a":"পানামা","o":["ছৌদি আৰব","জিম্বাবৱে","ইজিপ্ত"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇵🇬","a":"পাপুৱা নিউ গিনি","o":["ছেনেগাল","আফগানিস্তান","এল ছালভাডৰ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇵🇾","a":"পেৰাগুৱে","o":["ছাৰ্বিয়া","আলবেনিয়া","ইকুৱেটৰিয়েল গিনি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇵🇪","a":"পেৰু","o":["ছিচেলছ","আলজেৰিয়া","ইৰিত্ৰিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇵🇭","a":"ফিলিপাইনছ","o":["ছিয়েৰা লিয়ন","এণ্ডোৰা","এষ্টোনিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇵🇱","a":"পোলেণ্ড","o":["ছিংগাপুৰ","এংগোলা","ইছৱাটিনি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇵🇹","a":"পৰ্তুগাল","o":["শ্লোভাকিয়া","এণ্টিগুৱা আৰু বাৰ্বুডা","ইথিওপিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇶🇦","a":"কাটাৰ","o":["শ্লোভেনিয়া","আৰ্জেণ্টিনা","ফিজি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇷🇴","a":"ৰোমানিয়া","o":["ছলমন দ্বীপপুঞ্জ","আৰ্মেনিয়া","ফিনলেণ্ড"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇷🇺","a":"ৰাছিয়া","o":["ছোমালিয়া","অষ্ট্ৰেলিয়া","ফ্ৰান্স"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇷🇼","a":"ৰুৱাণ্ডা","o":["দক্ষিণ আফ্ৰিকা","অষ্ট্ৰিয়া","গেবন"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇰🇳","a":"ছেইণ্ট কিটছ আৰু নেভিছ","o":["দক্ষিণ কোৰিয়া","আজাৰবাইজান","গাম্বিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇱🇨","a":"ছেইণ্ট লুচিয়া","o":["দক্ষিণ ছুডান","বাহামাছ","জৰ্জিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇻🇨","a":"ছেইণ্ট ভিনচেণ্ট আৰু গ্ৰেনাডিনছ","o":["স্পেইন","বাহৰেইন","জাৰ্মানী"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇼🇸","a":"ছামোৱা","o":["শ্ৰীলংকা","বাংলাদেশ","ঘানা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇲","a":"ছান মেৰিনো","o":["ছুডান","বাৰ্বাডোছ","গ্ৰীচ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇹","a":"ছাও টোমে আৰু প্ৰিন্সিপে","o":["ছুৰিনাম","বেলাৰুছ","গ্ৰেনাডা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇦","a":"ছৌদি আৰব","o":["ছুইডেন","বেলজিয়াম","গুৱাটেমালা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇳","a":"ছেনেগাল","o":["ছুইজাৰলেণ্ড","বেলিজ","গিনি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇷🇸","a":"ছাৰ্বিয়া","o":["ছিৰিয়া","বেনিন","গিনি-বিছাউ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇨","a":"ছিচেলছ","o":["তাজিকিস্তান","ভূটান","গায়ানা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇱","a":"ছিয়েৰা লিয়ন","o":["তাঞ্জানিয়া","বলিভিয়া","হাইটি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇬","a":"ছিংগাপুৰ","o":["থাইলেণ্ড","বছনিয়া আৰু হাৰ্জেগোভিনা","হণ্ডুৰাছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇰","a":"শ্লোভাকিয়া","o":["পূব টিমোৰ","বটছোৱানা","হাংগেৰী"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇮","a":"শ্লোভেনিয়া","o":["টোগো","ব্ৰাজিল","আইচলেণ্ড"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇧","a":"ছলমন দ্বীপপুঞ্জ","o":["টংগা","ব্ৰুনেই","ভাৰত"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇴","a":"ছোমালিয়া","o":["ট্ৰিনিডাড আৰু টোবাগো","বুলগেৰিয়া","ইণ্ডোনেছিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇿🇦","a":"দক্ষিণ আফ্ৰিকা","o":["টিউনিছিয়া","বুৰ্কিনা ফাছো","ইৰান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇰🇷","a":"দক্ষিণ কোৰিয়া","o":["তুৰস্ক","বুৰুণ্ডি","ইৰাক"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇸","a":"দক্ষিণ ছুডান","o":["তুৰ্কমেনিস্তান","কেপ ভাৰ্ডে","আয়াৰলেণ্ড"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇪🇸","a":"স্পেইন","o":["টুভালু","কম্বোডিয়া","ইজৰাইল"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇱🇰","a":"শ্ৰীলংকা","o":["উগাণ্ডা","কেমেৰুণ","ইটালী"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇩","a":"ছুডান","o":["ইউক্ৰেইন","কানাডা","জামাইকা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇷","a":"ছুৰিনাম","o":["সংযুক্ত আৰব আমিৰাত","মধ্য আফ্ৰিকান গণৰাজ্য","জাপান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇪","a":"ছুইডেন","o":["যুক্তৰাজ্য","চাড","জৰ্ডান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇨🇭","a":"ছুইজাৰলেণ্ড","o":["আমেৰিকা যুক্তৰাষ্ট্ৰ","চিলি","কাজাখস্তান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇸🇾","a":"ছিৰিয়া","o":["উৰুগুৱে","চীন","কেনিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇹🇯","a":"তাজিকিস্তান","o":["উজবেকিস্তান","কলম্বিয়া","কিৰিবাটি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇹🇿","a":"তাঞ্জানিয়া","o":["ভানুৱাটু","কোমোৰোছ","কুৱেইট"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇹🇭","a":"থাইলেণ্ড","o":["ভেটিকান চিটি","কঙ্গো গণৰাজ্য","কিৰ্গিজস্তান"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇹🇱","a":"পূব টিমোৰ","o":["ভেনিজুৱেলা","কোষ্টা ৰিকা","লাওছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇹🇬","a":"টোগো","o":["ভিয়েটনাম","কোট ডি’ভোৱাৰ","লাটভিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇹🇴","a":"টংগা","o":["য়েমেন","ক্ৰোৱেছিয়া","লেবানন"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇹🇹","a":"ট্ৰিনিডাড আৰু টোবাগো","o":["জাম্বিয়া","কিউবা","লেছোথো"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇹🇳","a":"টিউনিছিয়া","o":["জিম্বাবৱে","চাইপ্ৰাছ","লাইবেৰিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇹🇷","a":"তুৰস্ক","o":["আফগানিস্তান","চেকিয়া","লিবিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇹🇲","a":"তুৰ্কমেনিস্তান","o":["আলবেনিয়া","গণতান্ত্ৰিক কঙ্গো গণৰাজ্য","লিখটেনষ্টাইন"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇹🇻","a":"টুভালু","o":["আলজেৰিয়া","ডেনমাৰ্ক","লিথুৱানিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇺🇬","a":"উগাণ্ডা","o":["এণ্ডোৰা","জিবুতি","লাক্সেমবাৰ্গ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇺🇦","a":"ইউক্ৰেইন","o":["এংগোলা","ডমিনিকা","মাদাগাস্কাৰ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇦🇪","a":"সংযুক্ত আৰব আমিৰাত","o":["এণ্টিগুৱা আৰু বাৰ্বুডা","ডমিনিকান গণৰাজ্য","মালাৱি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇬🇧","a":"যুক্তৰাজ্য","o":["আৰ্জেণ্টিনা","ইকুৱেডৰ","মালয়েছিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇺🇸","a":"আমেৰিকা যুক্তৰাষ্ট্ৰ","o":["আৰ্মেনিয়া","ইজিপ্ত","মালদ্বীপ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇺🇾","a":"উৰুগুৱে","o":["অষ্ট্ৰেলিয়া","এল ছালভাডৰ","মালি"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇺🇿","a":"উজবেকিস্তান","o":["অষ্ট্ৰিয়া","ইকুৱেটৰিয়েল গিনি","মাল্টা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇻🇺","a":"ভানুৱাটু","o":["আজাৰবাইজান","ইৰিত্ৰিয়া","মাৰ্শ্বাল দ্বীপপুঞ্জ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇻🇦","a":"ভেটিকান চিটি","o":["বাহামাছ","এষ্টোনিয়া","মৰিটানিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇻🇪","a":"ভেনিজুৱেলা","o":["বাহৰেইন","ইছৱাটিনি","মৰিচাছ"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇻🇳","a":"ভিয়েটনাম","o":["বাংলাদেশ","ইথিওপিয়া","মেক্সিকো"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇾🇪","a":"য়েমেন","o":["বাৰ্বাডোছ","ফিজি","মাইক্ৰোনেছিয়া"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇿🇲","a":"জাম্বিয়া","o":["বেলাৰুছ","ফিনলেণ্ড","মলডোভা"]},{"q":"এইখন কোন দেশৰ পতাকা?","flag":"🇿🇼","a":"জিম্বাবৱে","o":["বেলজিয়াম","ফ্ৰান্স","মোনাকো"]}];
+/* প্ৰতিটো প্ৰশ্নত সঠিক উত্তৰ আৰু তিনিটা বিকল্প মিহলাই দেখুওৱা হয়। */
+const questions = quiz.map((item, index) => {
+  const options = [...item.o, item.a];
+  // প্ৰশ্ন অনুসৰি স্থিৰভাৱে বিকল্পৰ ক্ৰম মিহলোৱা
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (index * 17 + i * 13 + 7) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q: item.q, flag: item.flag, o: options, a: options.indexOf(item.a) };
+});
+const LEVELS=10,PER_LEVEL=20,TOTAL=questions.length,STORAGE_KEY="worldFlagsQuizProgress_v1";
+function levelStart(n){return n*20}
+function levelSize(n){return Math.min(20,TOTAL-levelStart(n))}
+let saved={completed:[],best:{},inProgress:null};try{saved={...saved,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch(e){}
+let level=0,questionIndex=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){}}
+function sound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;let tones,type,volume,duration,spacing;if(kind==="correct"){tones=[523.25,659.25,783.99,1046.5];type="sine";volume=.13;duration=.23;spacing=.13}else if(kind==="wrong"){tones=[220,165];type="triangle";volume=.07;duration=.23;spacing=.08}else{tones=[587.33,880];type="sine";volume=.045;duration=.12;spacing=.045}tones.forEach((f,i)=>{const t=now+i*spacing,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.02)});setTimeout(()=>ctx.close(),1200)}catch(e){}}
+// কোমল টেপ-সাউন্ড: পেজৰ যিকোনো ঠাইত ক্লিক/টেপ কৰিলে বাজিব
+ document.addEventListener("click",()=>sound("tap"),true);
+function isUnlocked(n){return n===0||saved.completed.includes(n-1)}
+function renderLevels(){
+  $("levelScreen").style.display="flex";$("gameScreen").style.display="none";
+  const menu=$("levelMenu");menu.innerHTML="";
+  for(let i=0;i<LEVELS;i++){
+    const done=saved.completed.includes(i),unlocked=isUnlocked(i);
+    const b=document.createElement("button");
+    b.className="level-btn"+(done?" done":"")+(i===level?" current":"")+(!unlocked?" locked":"");
+    b.textContent=done?"✓ "+(i+1):(!unlocked?"🔒 ":"")+(i+1);
+    b.disabled=!unlocked;
+    if(unlocked)b.onclick=()=>startLevel(i);
+    menu.appendChild(b);
+  }
+  const next=saved.completed.length>=LEVELS? "সকলো ১০টা লেভেল সম্পূৰ্ণ হৈছে!":`লেভেল ${Math.min(LEVELS,saved.completed.length+1)} খোলা আছে`;
+  $("unlockNote").textContent=next;
+}
+function startLevel(n){
+  if(!isUnlocked(n))return;
+  level=n;questionIndex=0;score=0;answered=false;
+  saved.inProgress={level:n,index:0,score:0};save();
+  $("levelScreen").style.display="none";$("gameScreen").style.display="flex";
+  $("result").style.display="none";$("question").style.display="flex";
+  $("answers").style.display="grid";$("next").style.display="block";
+  $("backBtn").style.display="inline-block";
+  document.querySelector("#gameScreen .bottom").style.display="flex";
+  renderQuestion();
+}
+function renderQuestion(){answered=false;const gi=levelStart(level)+questionIndex,item=questions[gi],size=levelSize(level);$("levelLabel").textContent=String(level+1);$("counter").textContent=`প্ৰশ্ন ${questionIndex+1} / ${size}`;$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("totalProgress").textContent=`মুঠ ${gi+1} / ${TOTAL}`;$("progressBar").style.width=(questionIndex/size*100)+"%";$("question").textContent=item.q;$("flagDisplay").textContent=item.flag;$("answers").innerHTML="";item.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)});$("next").disabled=true;$("next").classList.remove("ready");$("next").textContent=questionIndex===size-1?"লেভেল সম্পূৰ্ণ কৰক":"পৰৱৰ্তী প্ৰশ্ন"}
+function choose(choice){if(answered)return;answered=true;const correct=questions[levelStart(level)+questionIndex].a;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});if(choice===correct){score++;sound("correct")}else sound("wrong");$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("next").disabled=false;$("next").classList.add("ready");saved.inProgress={level,index:questionIndex,score};save()}
+$("next").onclick=()=>{if(!answered)return;if(questionIndex<levelSize(level)-1){questionIndex++;saved.inProgress={level,index:questionIndex,score};save();renderQuestion()}else completeLevel()};
+function completeLevel(){
+  const required=level+1;
+  const passed=score>=required;
+  saved.best[level]=Math.max(saved.best[level]||0,score);
+  if(passed&&!saved.completed.includes(level))saved.completed.push(level);
+  saved.inProgress=null;save();
+  $("progressBar").style.width="100%";
+  $("question").style.display="none";$("answers").style.display="none";
+  document.querySelector("#gameScreen .bottom").style.display="none";
+  $("next").style.display="none";$("backBtn").style.display="none";
+  $("result").style.display="flex";
+  $("finalScore").textContent=`আপোনাৰ স্কোৰ: ${score} / ${levelSize(level)}`;
+  $("resultTitle").textContent=passed?"লেভেল সম্পূৰ্ণ!":"চেলেঞ্জ সম্পূৰ্ণ নহ'ল";
+  if(passed){
+    $("resultMessage").textContent=level===LEVELS-1
+      ?"অভিনন্দন! আপুনি সকলো ১০টা লেভেল জয় কৰিছে।"
+      :`আপুনি ${required}টা বা তাতকৈ অধিক শুদ্ধ উত্তৰ দিছে। এতিয়া লেভেল ${level+2} আনলক হৈছে।`;
+    $("retryLevel").style.display="none";
+  }else{
+    $("resultMessage").textContent=`এই লেভেল খুলিবলৈ কমেও ${required}টা শুদ্ধ উত্তৰ লাগিব। পুনৰ চেষ্টা কৰক!`;
+    $("retryLevel").style.display="inline-block";
+  }
+}
+$("backBtn").onclick=()=>{saved.inProgress=null;save();renderLevels()};
+$("retryLevel").onclick=()=>startLevel(level);
+$("toLevels").onclick=renderLevels;
+renderLevels();
+</script></body></html>

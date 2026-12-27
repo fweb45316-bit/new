@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>কলাগুৰু বিষ্ণু প্ৰসাদ ৰাভা কুইজ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans Bengali","Noto Sans Assamese","Arial",sans-serif;
+  color:#172033;
+  background:radial-gradient(circle at 15% 10%,#52677c 0,#182b42 48%,#0d1728 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.5vw,18px);
+}
+.app{
+  width:min(100%,1050px);height:100%;max-height:950px;
+  display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);
+}
+.hero{
+  flex:0 0 clamp(112px,25vh,260px);min-height:0;
+  border-radius:clamp(18px,3vw,34px);
+  background:linear-gradient(110deg,#ff9d21,#ffd16a 55%,#ff9d21);
+  box-shadow:0 7px 24px #ffb33d55,inset 0 0 0 2px #ffffff55;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #fff7;border-radius:50%;width:150px;height:150px}
+.hero:before{left:-65px;top:-80px}.hero:after{right:-70px;bottom:-100px}
+.hero h1{
+  font-size:clamp(27px,5vw,55px);font-weight:900;line-height:1.35;
+  color:#182033;text-shadow:0 2px 0 #fff8,0 4px 10px #6c3b1740;
+  position:relative;z-index:1;
+}
+.quiz{
+  flex:1;min-height:0;background:#fff;border-radius:clamp(20px,3vw,34px);
+  padding:clamp(13px,2.4vw,25px);display:flex;flex-direction:column;
+  gap:clamp(8px,1.35vh,14px);box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,2.1vw,22px);font-weight:800}
+.progress{height:clamp(10px,1.7vh,17px);background:#dedfe3;border-radius:99px;overflow:hidden;flex-shrink:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9b20,#ffca55);border-radius:99px;transition:width .3s}
+.question{
+  font-size:clamp(19px,3.2vw,34px);font-weight:900;line-height:1.35;
+  min-height:2.3em;display:flex;align-items:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,14px);flex-shrink:0}
+.answer{
+  min-height:clamp(48px,8.5vh,84px);border:3px solid #dce1eb;border-radius:clamp(13px,2vw,22px);
+  background:#f2f5fb;color:#1d293b;text-align:left;padding:8px clamp(10px,2vw,22px);
+  font-size:clamp(14px,2.3vw,23px);font-weight:750;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.answer:active{transform:scale(.98)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#d9f7e5;border-color:#20a65a;color:#126b37}
+.answer.wrong{background:#ffe0e0;border-color:#e24b4b;color:#a51e1e}
+.media{
+  flex:1;min-height:70px;border-radius:clamp(14px,2vw,24px);overflow:hidden;
+  background:linear-gradient(135deg,#302e68,#48256b);position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
+.media:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff22;border-radius:inherit}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.score{font-size:clamp(15px,2.4vw,23px);font-weight:850}
+.next{
+  min-height:clamp(48px,7.5vh,72px);border:0;border-radius:18px;
+  background:#a9a9a9;color:#fff;font-size:clamp(17px,2.8vw,26px);font-weight:900;
+  width:100%;cursor:not-allowed;flex-shrink:0;
+}
+.next.ready{background:linear-gradient(100deg,#ff9b20,#f6b83c);cursor:pointer;box-shadow:0 5px 14px #ffae3645}
+.result{display:none;text-align:center;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.result h2{font-size:clamp(25px,5vw,46px)}
+.result p{font-size:clamp(19px,3vw,28px);font-weight:800}
+.restart{border:0;border-radius:14px;padding:13px 30px;background:#ff9f26;color:#172033;font-size:20px;font-weight:900}
+@media (max-width:600px){
+  body{padding:6px}
+  .app{gap:7px}
+  .hero{flex-basis:clamp(105px,22vh,205px);border-radius:24px}
+  .quiz{padding:12px;gap:8px;border-radius:24px}
+  .question{min-height:2.25em}
+  .answer{min-height:clamp(46px,7.5vh,66px);border-width:2px}
+  .media{min-height:65px}
+  .next{min-height:48px}
+}
+@media (max-height:650px){
+  .hero{flex-basis:19vh}
+  .quiz{gap:6px;padding:10px}
+  .answer{min-height:42px}
+  .question{font-size:clamp(17px,2.7vw,25px);min-height:1.8em}
+  .media{min-height:55px}
+  .next{min-height:42px}
+}
+
+.hero{justify-content:flex-start;text-align:left;gap:clamp(14px,3vw,34px)}
+.hero h1{text-align:left}
+.portrait-wrap{height:100%;max-height:220px;aspect-ratio:1;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.portrait-wrap:before{content:"";position:absolute;inset:-7px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 10px #fff,0 0 20px #ff8a00;animation:photoRing 2.5s linear infinite}
+.portrait-wrap:after{content:"";position:absolute;inset:-12px;border-radius:35px;border:2px dashed #fff9;animation:photoSpin 9s linear infinite}
+.portrait{width:100%;height:100%;max-height:none;aspect-ratio:1;border:0;position:relative;z-index:1}
+@keyframes photoRing{0%,100%{box-shadow:0 0 8px #fff,0 0 15px #ff8a00}50%{box-shadow:0 0 18px #fff,0 0 32px #ff5a00}}
+@keyframes photoSpin{to{transform:rotate(360deg)}}
+.level-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow:auto;min-height:0;padding:3px}
+.level-btn{border:2px solid #d8deea;border-radius:14px;background:#f3f5fa;padding:10px 4px;font-weight:900;font-size:clamp(13px,2vw,19px);color:#273449}
+.level-btn.done{background:#d9f7e5;border-color:#1eaa58;color:#087b38}
+.level-btn:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.level-btn.locked{background:#e8ebf1;color:#7b8494;border-color:#d4d9e2}
+.unlock-note{font-size:clamp(12px,1.8vw,16px);font-weight:800;color:#a15b08;text-align:center}
+.level-btn.current{border-color:#ff9f26;box-shadow:0 0 0 3px #ffbd6540}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;font-weight:900;font-size:clamp(13px,2vw,21px)}
+.level-tag{color:#07833d;background:#dcf8e7;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.back-btn{border:0;background:#e9edf5;color:#273449;border-radius:10px;padding:7px 12px;font-weight:800}
+#levelScreen{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+#gameScreen{display:none;flex-direction:column;gap:clamp(8px,1.2vh,13px);min-height:0;flex:1}
+.level-heading{text-align:center;font-size:clamp(18px,3vw,28px);font-weight:900}
+.level-note{text-align:center;color:#64748b;font-size:clamp(12px,1.8vw,16px)}
+.quiz{gap:clamp(8px,1.2vh,13px)}
+@media(max-width:600px){.hero{gap:12px}.portrait-wrap{max-width:42%;height:100%}.level-menu{gap:7px}.level-btn{padding:9px 2px}}
+@media(max-height:650px){.hero{flex-basis:19vh}.level-menu{gap:6px}.level-btn{padding:6px 2px}}
+
+.media{flex:1;min-height:58px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#252d68,#54266d);isolation:isolate}
+.media:before,.media:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;z-index:-1;width:clamp(90px,20vw,180px);height:clamp(90px,20vw,180px);animation:orbitGlow 4s ease-in-out infinite}
+.media:before{left:7%;top:5%}.media:after{right:8%;bottom:-40%}
+.media-content{text-align:center;color:#fff;z-index:1;padding:8px}
+.media-title{font-size:clamp(17px,2.8vw,28px);font-weight:900;animation:softPulse 2s ease-in-out infinite}
+.media-subtitle{font-size:clamp(11px,1.5vw,15px);opacity:.85;margin-top:4px}
+.spark{position:absolute;color:#fff;opacity:.8;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.s1{left:22%;top:18%}.spark.s2{right:20%;top:18%;animation-delay:.7s}.spark.s3{right:10%;bottom:20%;animation-delay:1.2s}
+.equalizer{position:absolute;left:10%;right:10%;bottom:9%;height:20px;display:flex;align-items:center;justify-content:center;gap:5px}
+.equalizer i{display:block;width:5px;height:var(--h,12px);border-radius:20px;background:#f3c66b;animation:bars .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.equalizer i:nth-child(3n){--h:18px;--d:.2s}.equalizer i:nth-child(3n+1){--h:10px;--d:.4s}.equalizer i:nth-child(3n+2){--h:23px;--d:.1s}
+@keyframes bars{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1.15);opacity:1}}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.2);opacity:1}}
+@keyframes orbitGlow{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="portrait-wrap"><img class="portrait" src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/8949c06d-50d5-43a7-a87e-d99f49ae4e7c.png" alt="কলাগুৰু বিষ্ণু প্ৰসাদ ৰাভা"></div><h1>কলাগুৰু বিষ্ণু প্ৰসাদ ৰাভা<br>কুইজ</h1></header>
+<section class="quiz">
+<div id="levelScreen"><div class="level-heading">কুইজৰ ১০টা লেভেল</div><div class="level-note">প্ৰতিটো লেভেলত ১০টা প্ৰশ্ন আছে। পৰৱৰ্তী লেভেল খুলিবলৈ ক্ৰমে ১, ২, ৩...টা শুদ্ধ উত্তৰ দিব লাগিব।</div><div class="unlock-note" id="unlockNote">লেভেল ১ খোলা আছে</div><div class="level-menu" id="levelMenu"></div>
+<div class="media"><div class="media-content"><div class="media-title">🎭 কলা, সংস্কৃতি আৰু সংগ্ৰাম 🎭</div><div class="media-subtitle">কলাগুৰু বিষ্ণু প্ৰসাদ ৰাভাৰ স্মৃতিত</div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="gameScreen">
+<div class="game-head"><button class="back-btn" id="backBtn">← লেভেল</button><span class="level-tag" id="levelLabel">1</span><span id="counter">প্ৰশ্ন 1 / 10</span></div>
+<div class="topline"><span>স্কোৰ: <b id="scoreTop">0</b></span><span id="totalProgress">মুঠ 0 / 100</span></div><div class="progress"><span id="progressBar"></span></div>
+<h2 class="question" id="question"></h2><div class="answers" id="answers"></div>
+<div class="media"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="media-content"><div class="media-title">🎭 কলা, সংস্কৃতি আৰু সংগ্ৰাম 🎭</div><div class="media-subtitle">কলাগুৰু বিষ্ণু প্ৰসাদ ৰাভাৰ স্মৃতিত</div></div><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bottom"><div class="score">মুঠ স্কোৰ: <span id="scoreBottom">0</span></div></div><button class="next" id="next" disabled>পৰৱৰ্তী প্ৰশ্ন</button>
+<div class="result" id="result"><h2 id="resultTitle">লেভেল সম্পূৰ্ণ!</h2><p id="finalScore"></p><p id="resultMessage"></p><button class="restart" id="retryLevel">পুনৰ চেষ্টা কৰক</button><button class="restart" id="toLevels">লেভেল বাছনি কৰক</button></div>
+</div></section></main>
+<script>
+const quiz = [
+{q:"বিষ্ণু প্ৰসাদ ৰাভাৰ জন্ম কেতিয়া হৈছিল?",e:"🎂",a:"৩১ জানুৱাৰী, ১৯০৯ চনত।",o:["২০ জুন, ১৯৬৯ চনত।", "১৫ আগষ্ট, ১৯১০ চনত।", "২ অক্টোবৰ, ১৮৬৯ চনত।"]},
+{q:"বিষ্ণু প্ৰসাদ ৰাভাৰ জন্মস্থান ক'ত?",e:"📍",a:"ঢাকা (তেতিয়াৰ ব্ৰিটিছ ভাৰতত)।",o:["তেজপুৰত।", "গুৱাহাটীত।", "যোৰহাটত।"]},
+{q:"বিষ্ণু প্ৰসাদ ৰাভাৰ মৃত্যু কেতিয়া হৈছিল?",e:"🕯️",a:"২০ জুন, ১৯৬৯ চনত।",o:["৩১ জানুৱাৰী, ১৯০৯ চনত।", "১৫ আগষ্ট, ১৯৪৭ চনত।", "২৬ জানুৱাৰী, ১৯৫০ চনত।"]},
+{q:"বিষ্ণু প্ৰসাদ ৰাভাৰ মৃত্যুৰ স্থান ক'ত?",e:"📍",a:"তেজপুৰ, অসম।",o:["ঢাকা।", "কলকাতা।", "শ্বিলং।"]},
+{q:"বিষ্ণু প্ৰসাদ ৰাভাক কি উপাধিৰে জনা যায়?",e:"🏅",a:"কলাগুৰু।",o:["ৰাষ্ট্ৰগুৰু।", "দেশবন্ধু।", "লোকনায়ক।"]},
+{q:"বিষ্ণু প্ৰসাদ ৰাভা কোন ৰাজ্যৰ সাংস্কৃতিক ব্যক্তিত্ব?",e:"🌿",a:"অসমৰ।",o:["কেৰালাৰ।", "পঞ্জাবৰ।", "গুজৰাটৰ।"]},
+{q:"বিষ্ণু প্ৰসাদ ৰাভা কোন কোন ক্ষেত্ৰত প্ৰতিভাশালী আছিল?",e:"🎭",a:"সংগীত, নৃত্য, সাহিত্য, নাটক আৰু চিত্ৰকলাত।",o:["কেৱল গণিত আৰু বিজ্ঞানত।", "কেৱল ক্ৰিকেট আৰু ফুটবলত।", "কেৱল ব্যৱসায় আৰু কৃষিত।"]},
+{q:"বিষ্ণু প্ৰসাদ ৰাভা এগৰাকী কি আছিল?",e:"🇮🇳",a:"মুক্তি যুঁজাৰু।",o:["মোগল সম্ৰাট।", "ব্ৰিটিছ বিষয়া।", "বিদেশী পৰ্যটক।"]},
+{q:"বিষ্ণু প্ৰসাদ ৰাভাৰ পিতৃৰ নাম কি আছিল?",e:"👨",a:"গোপাল চন্দ্ৰ ৰাভা।",o:["জয়নুলাব্দিন।", "কৰমচাঁদ গান্ধী।", "মতিলাল নেহৰু।"]},
+{q:"বিষ্ণু প্ৰসাদ ৰাভাৰ মাতৃৰ নাম কি বুলি উল্লেখ কৰা হয়?",e:"👩",a:"গেথী (গেথীবালা) ৰাভা।",o:["পুতুলিবাই।", "কমলা নেহৰু।", "আশিয়াম্মা।"]},
+{q:"বিষ্ণু ৰাভাই প্ৰাথমিক শিক্ষা ক'ত আৰম্ভ কৰিছিল?",e:"📚",a:"ঢাকাত।",o:["দিল্লীত।", "মুম্বাইত।", "চেন্নাইত।"]},
+{q:"ৰাভাৰ পৰিয়াল পিছলৈ অসমৰ কোন ঠাইলৈ আহিছিল?",e:"🏡",a:"তেজপুৰলৈ।",o:["ডিব্ৰুগড়লৈ।", "শিলচৰলৈ।", "ধুবুৰীলৈ।"]},
+{q:"ৰাভাই কোন বিদ্যালয়ত পঢ়িছিল বুলি জীৱনীসমূহত উল্লেখ আছে?",e:"🏫",a:"তেজপুৰ চৰকাৰী উচ্চতৰ মাধ্যমিক বিদ্যালয়ত।",o:["কটন কলেজিয়েট স্কুলত।", "ডন বস্কো স্কুলত।", "দিল্লী পাব্লিক স্কুলত।"]},
+{q:"উচ্চ শিক্ষাৰ বাবে ৰাভা কোন চহৰলৈ গৈছিল?",e:"🎓",a:"কলকাতালৈ।",o:["মাদ্ৰাজলৈ।", "লক্ষ্ণৌলৈ।", "জয়পুৰলৈ।"]},
+{q:"ৰাভাই আই.এছ.চি. কোনখন মহাবিদ্যালয়ৰ পৰা সম্পূৰ্ণ কৰিছিল বুলি উল্লেখ আছে?",e:"📖",a:"চেণ্ট পলছ কেথেড্ৰেল মিছন কলেজৰ পৰা।",o:["প্ৰেচিডেন্সি কলেজৰ পৰা।", "কটন কলেজৰ পৰা।", "বনাৰস হিন্দু বিশ্ববিদ্যালয়ৰ পৰা।"]},
+{q:"ৰাভাই বি.এছ.চি. অধ্যয়ন কৰা কলকাতাৰ কলেজখনৰ নাম কি?",e:"🏛️",a:"ৰিপন কলেজ (বৰ্তমান সুৰেন্দ্ৰনাথ কলেজ)।",o:["চেণ্ট ষ্টিফেনছ কলেজ।", "স্কটিছ চাৰ্চ কলেজ।", "আশুতোষ কলেজ।"]},
+{q:"ৰাভাৰ সৃষ্ট গীতসমূহ সামূহিকভাৱে কি নামেৰে জনা যায়?",e:"🎵",a:"ৰাভা সংগীত।",o:["জ্যোতি সংগীত।", "বিহু নাম।", "বৰগীত।"]},
+{q:"ৰাভা সংগীতৰ স্ৰষ্টা কোন?",e:"🎼",a:"বিষ্ণু প্ৰসাদ ৰাভা।",o:["জ্যোতিপ্ৰসাদ আগৰৱালা।", "ভূপেন হাজৰিকা।", "লক্ষ্মীনাথ বেজবৰুৱা।"]},
+{q:"ৰাভাই কোনটো কলাৰ জৰিয়তে বিশেষ খ্যাতি লাভ কৰিছিল?",e:"💃",a:"নৃত্যকলাৰ জৰিয়তে।",o:["কেৱল ভাস্কৰ্যৰ জৰিয়তে।", "কেৱল স্থাপত্যৰ জৰিয়তে।", "কেৱল আলোকচিত্ৰৰ জৰিয়তে।"]},
+{q:"ৰাভাৰ বিখ্যাত নৃত্য প্ৰদৰ্শনৰ সৈতে কোনটো নাম জড়িত?",e:"🕺",a:"তাণ্ডৱ নৃত্য।",o:["কথক নৃত্য।", "গৰবা নৃত্য।", "ভাংৰা নৃত্য।"]},
+{q:"‘কলাগুৰু’ উপাধি প্ৰদানৰ সৈতে কোন ব্যক্তিৰ নাম জড়িত?",e:"🏅",a:"ড° সৰ্বপল্লী ৰাধাকৃষ্ণণ।",o:["মহাত্মা গান্ধী।", "ৰবীন্দ্ৰনাথ ঠাকুৰ।", "জৱাহৰলাল নেহৰু।"]},
+{q:"ৰাভাক ‘কলাগুৰু’ উপাধি প্ৰদানৰ কথা কোন চনত উল্লেখ কৰা হয়?",e:"📅",a:"১৯৩৯ চনত।",o:["১৯০৯ চনত।", "১৯৪৭ চনত।", "১৯৬৯ চনত।"]},
+{q:"ৰাভাৰ নৃত্য প্ৰদৰ্শনৰ সৈতে কোনখন বিশ্ববিদ্যালয়ৰ নাম জড়িত?",e:"🏛️",a:"বনাৰস হিন্দু বিশ্ববিদ্যালয়।",o:["গুৱাহাটী বিশ্ববিদ্যালয়।", "কলকাতা বিশ্ববিদ্যালয়।", "দিল্লী বিশ্ববিদ্যালয়।"]},
+{q:"ৰাভাই কোন কোন মাধ্যমত কাম কৰিছিল?",e:"🎨",a:"গীত, নৃত্য, নাটক, ছবি আৰু সাহিত্যত।",o:["কেৱল চিকিৎসা আৰু অভিযান্ত্ৰিকীত।", "কেৱল বেংকিং আৰু বাণিজ্যত।", "কেৱল ক্ৰীড়া প্ৰশিক্ষণত।"]},
+{q:"বিষ্ণু ৰাভা কোন ভাষাৰ সাহিত্য-সংস্কৃতিৰ সৈতে বিশেষভাৱে জড়িত?",e:"📚",a:"অসমীয়া ভাষা আৰু সংস্কৃতিৰ সৈতে।",o:["তামিল ভাষা আৰু সংস্কৃতিৰ সৈতে।", "মাৰাঠী ভাষা আৰু সংস্কৃতিৰ সৈতে।", "পাঞ্জাবী ভাষা আৰু সংস্কৃতিৰ সৈতে।"]},
+{q:"ৰাভাৰ সাহিত্যিক পৰিচয়ৰ ভিতৰত কোনটো সঠিক?",e:"✍️",a:"কবি আৰু লেখক।",o:["কেৱল জ্যোতিৰ্বিজ্ঞানী।", "কেৱল চিকিৎসক।", "কেৱল আইনজীৱী।"]},
+{q:"ৰাভাৰ নাট্যজগতৰ সৈতে জড়িত পৰিচয় কি?",e:"🎭",a:"নাট্যকাৰ আৰু অভিনেতা।",o:["কেৱল মঞ্চ নিৰ্মাতা।", "কেৱল দৰ্শক।", "কেৱল আলোক পৰিচালক।"]},
+{q:"ৰাভাৰ সংগীতৰ ক্ষেত্ৰত ভূমিকা কি আছিল?",e:"🎹",a:"গীতিকাৰ আৰু সুৰকাৰ।",o:["কেৱল বাদ্যযন্ত্ৰ নিৰ্মাতা।", "কেৱল সংগীত সমালোচক।", "কেৱল ৰেডিঅ' ঘোষক।"]},
+{q:"ৰাভাৰ চিত্ৰকলাৰ ক্ষেত্ৰত পৰিচয় কি?",e:"🖌️",a:"চিত্ৰকৰ।",o:["কেৱল ফটোগ্ৰাফাৰ।", "কেৱল ভাস্কৰ।", "কেৱল গ্ৰাফিক ডিজাইনাৰ।"]},
+{q:"বিষ্ণু ৰাভাই পৰিচালনা কৰা অসমীয়া ছবিখনৰ নাম কি?",e:"🎬",a:"ছিৰাজ।",o:["জয়মতী।", "ইন্দ্ৰমালতী।", "পিয়লি ফুকন।"]},
+{q:"‘ছিৰাজ’ ছবিখন কোন চনত মুক্তি পাইছিল?",e:"🎞️",a:"১৯৪৮ চনত।",o:["১৯৩৫ চনত।", "১৯৫৬ চনত।", "১৯৬৯ চনত।"]},
+{q:"‘ছিৰাজ’ ছবিখনৰ পৰিচালনাৰ সৈতে কোনজনৰ নাম জড়িত?",e:"🎥",a:"বিষ্ণু প্ৰসাদ ৰাভা।",o:["ভূপেন হাজৰিকা।", "প্ৰমথেশ বৰুৱা।", "জ্যোতিপ্ৰসাদ আগৰৱালা।"]},
+{q:"ৰাভাই কোনখন অসমীয়া ছবিত অভিনয় কৰিছিল বুলি উল্লেখ আছে?",e:"🍿",a:"এৰা বাটৰ সুৰ।",o:["জয়মতী।", "চামেলি মেমচাব।", "হালধীয়া চৰায়ে বাওধান খায়।"]},
+{q:"‘এৰা বাটৰ সুৰ’ ছবিখন কোন চনৰ?",e:"📅",a:"১৯৫৬ চনৰ।",o:["১৯৪৮ চনৰ।", "১৯৩৯ চনৰ।", "১৯৬৭ চনৰ।"]},
+{q:"ৰাভাই কোনখন ছবিৰ কলা-কুশলীসকলক নৃত্যৰ প্ৰশিক্ষণ দিয়াত সহায় কৰিছিল?",e:"🎬",a:"জয়মতী।",o:["ছিৰাজ।", "এৰা বাটৰ সুৰ।", "চামেলি মেমচাব।"]},
+{q:"‘জয়মতী’ ছবিখনৰ পৰিচালক কোন আছিল?",e:"🎥",a:"জ্যোতিপ্ৰসাদ আগৰৱালা।",o:["বিষ্ণু প্ৰসাদ ৰাভা।", "ভূপেন হাজৰিকা।", "ফণী শৰ্মা।"]},
+{q:"জ্যোতিপ্ৰসাদ আগৰৱালাৰ কোনখন নাটকৰ সংগীত পৰিচালনাৰ সৈতে ৰাভা জড়িত আছিল?",e:"🎭",a:"কাৰেঙৰ লিগিৰী।",o:["লভিতা।", "নিমাতী কইনা।", "বেউলা।"]},
+{q:"‘কাৰেঙৰ লিগিৰী’ নাটকৰ কোনটো চৰিত্ৰত ৰাভাই অভিনয় কৰিছিল বুলি উল্লেখ আছে?",e:"🎭",a:"সুদৰ্শন।",o:["জয়মতী।", "লাচিত।", "গদাপাণি।"]},
+{q:"ৰাভাৰ সাহিত্যিক ৰচনাৰ ভিতৰত কোনখনৰ নাম পোৱা যায়?",e:"📕",a:"বানো কোবাং।",o:["মিৰি জীয়ৰী।", "পদুম কুঁৱৰী।", "বুঢ়ী আইৰ সাধু।"]},
+{q:"‘অতীত অসম’ কাৰ ৰচনা?",e:"📜",a:"বিষ্ণু প্ৰসাদ ৰাভাৰ।",o:["হেমচন্দ্ৰ বৰুৱাৰ।", "লক্ষ্মীনাথ বেজবৰুৱাৰ।", "চন্দ্ৰকুমাৰ আগৰৱালাৰ।"]},
+{q:"‘মিচিং কনেং’ কাৰ ৰচনা হিচাপে উল্লেখ কৰা হয়?",e:"📗",a:"বিষ্ণু প্ৰসাদ ৰাভাৰ।",o:["জ্যোতিপ্ৰসাদ আগৰৱালাৰ।", "হেমচন্দ্ৰ গোস্বামীৰ।", "বীৰেন্দ্ৰ কুমাৰ ভট্টাচাৰ্যৰ।"]},
+{q:"‘অসমীয়া কৃষ্টিৰ সমূহ আভাস’ নামৰ ৰচনাখনৰ সৈতে কোনজন জড়িত?",e:"📖",a:"বিষ্ণু প্ৰসাদ ৰাভা।",o:["মাধৱদেৱ।", "শংকৰদেৱ।", "ভট্টদেৱ।"]},
+{q:"ৰাভাৰ ৰচনাৰ এটা বৈশিষ্ট্য কি আছিল?",e:"🧠",a:"অসমীয়া সংস্কৃতি আৰু সমাজৰ প্ৰতি গভীৰ আগ্ৰহ।",o:["কেৱল বিদেশী যুদ্ধৰ বৰ্ণনা।", "কেৱল বাণিজ্যিক বিজ্ঞাপন।", "কেৱল বিজ্ঞানৰ সূত্ৰ।"]},
+{q:"ৰাভাই নিজৰ শিল্পকলাক কি উদ্দেশ্যত ব্যৱহাৰ কৰিছিল?",e:"✊",a:"জনসাধাৰণক সজাগ আৰু অনুপ্ৰাণিত কৰিবলৈ।",o:["কেৱল ধন উপাৰ্জন কৰিবলৈ।", "কেৱল ৰাজদৰবাৰত মনোৰঞ্জন কৰিবলৈ।", "কেৱল বিদেশ ভ্ৰমণৰ বাবে।"]},
+{q:"বিষ্ণু ৰাভাৰ ৰাজনৈতিক জীৱনৰ এটা গুৰুত্বপূৰ্ণ দিশ কি?",e:"⚖️",a:"শোষিত আৰু সাধাৰণ মানুহৰ অধিকাৰৰ পক্ষে মাত মাতিছিল।",o:["ৰাজতন্ত্ৰ পুনৰ প্ৰতিষ্ঠা কৰিব বিচাৰিছিল।", "ব্ৰিটিছ শাসন সমৰ্থন কৰিছিল।", "ৰাজনীতিৰ পৰা সদায় আঁতৰি আছিল।"]},
+{q:"ৰাভা কোনটো আন্দোলনৰ সৈতে সক্ৰিয়ভাৱে জড়িত আছিল?",e:"🇮🇳",a:"ভাৰতৰ স্বাধীনতা আন্দোলন।",o:["চিপকো আন্দোলন।", "নীল বিদ্ৰোহৰ আৰম্ভণি।", "স্বদেশী আন্দোলনৰ বিৰোধিতা।"]},
+{q:"বিষ্ণু ৰাভাৰ গীতত প্ৰায়ে কোনটো ভাব প্ৰকাশ পাইছিল?",e:"❤️",a:"দেশপ্ৰেম আৰু সামাজিক সচেতনতা।",o:["কেৱল বিলাসী জীৱনৰ প্ৰশংসা।", "কেৱল হাস্য-ব্যংগ।", "কেৱল কল্পবিজ্ঞান।"]},
+{q:"ৰাভাই কোন শ্ৰেণীৰ মানুহৰ কল্যাণৰ কথা ভাবিছিল?",e:"🤝",a:"দুখীয়া, শ্ৰমিক আৰু কৃষকৰ।",o:["কেৱল ধনী ব্যৱসায়ীৰ।", "কেৱল শাসকসকলৰ।", "কেৱল বিদেশী সৈনিকৰ।"]},
+{q:"ৰাভাৰ সমাজ-চিন্তাৰ কেন্দ্ৰত কি আছিল?",e:"🌍",a:"সমতা আৰু শোষণমুক্ত সমাজৰ আদৰ্শ।",o:["জন্মভিত্তিক বৈষম্য।", "সাম্ৰাজ্যবাদৰ সমৰ্থন।", "কেৱল ব্যক্তিগত সম্পদ।"]},
+{q:"বিষ্ণু ৰাভাৰ জীৱনক কোন শব্দৰে বৰ্ণনা কৰাটো উপযুক্ত?",e:"🌟",a:"বহুমুখী প্ৰতিভা আৰু সংগ্ৰামৰ জীৱন।",o:["কেৱল ৰাজকীয় জীৱন।", "কেৱল ব্যৱসায়িক জীৱন।", "কেৱল সামৰিক জীৱন।"]},
+{q:"ৰাভাৰ জন্মদিন কোন মাহত পৰে?",e:"🗓️",a:"জানুৱাৰী মাহত।",o:["জুন মাহত।", "আগষ্ট মাহত।", "অক্টোবৰ মাহত।"]},
+{q:"ৰাভাৰ মৃত্যু দিৱস কোন মাহত পালন কৰা হয়?",e:"🕯️",a:"জুন মাহত।",o:["জানুৱাৰী মাহত।", "মাৰ্চ মাহত।", "ডিচেম্বৰ মাহত।"]},
+{q:"বিষ্ণু ৰাভা দিৱস কোন তাৰিখে পালন কৰা হয়?",e:"📅",a:"২০ জুনত।",o:["৩১ জানুৱাৰীত।", "১৫ আগষ্টত।", "২ অক্টোবৰত।"]},
+{q:"বিষ্ণু ৰাভা দিৱস কিয় পালন কৰা হয়?",e:"🙏",a:"তেওঁৰ স্মৃতি আৰু অৱদানক সন্মান জনাবলৈ।",o:["তেওঁৰ জন্মস্থান সলনি কৰিবলৈ।", "এটা নতুন ভাষা উদ্ভাৱন কৰিবলৈ।", "এটা ক্ৰীড়া প্ৰতিযোগিতা আৰম্ভ কৰিবলৈ।"]},
+{q:"বিষ্ণু ৰাভা দিৱসত সাধাৰণতে কি কৰা হয়?",e:"🎶",a:"স্মৃতিচাৰণ, সাংস্কৃতিক অনুষ্ঠান আৰু গীত-নৃত্যৰ আয়োজন।",o:["কেৱল ক্ৰীড়া প্ৰতিযোগিতা।", "কেৱল বিজ্ঞান প্ৰদৰ্শনী।", "কেৱল ব্যৱসায় মেলা।"]},
+{q:"ৰাভাৰ জীৱনৰ সৈতে কোনখন অসমৰ চহৰৰ নাম বিশেষভাৱে জড়িত?",e:"🏙️",a:"তেজপুৰ।",o:["যোৰহাট।", "শিৱসাগৰ।", "কৰিমগঞ্জ।"]},
+{q:"ৰাভাৰ জীৱনৰ আৰম্ভণিৰ সময়ত ঢাকা কোন শাসনৰ অধীনত আছিল?",e:"📜",a:"ব্ৰিটিছ ভাৰতৰ অধীনত।",o:["স্বাধীন বাংলাদেশৰ অধীনত।", "মোগল সাম্ৰাজ্যৰ অধীনত।", "ফৰাচী শাসনৰ অধীনত।"]},
+{q:"ৰাভাৰ জন্মৰ সময়ত বৰ্তমানৰ বাংলাদেশৰ ঢাকা কোন ঐতিহাসিক অঞ্চলৰ অংশ আছিল?",e:"🗺️",a:"বংগ প্ৰেচিডেন্সি।",o:["মাদ্ৰাজ প্ৰেচিডেন্সি।", "বোম্বে প্ৰেচিডেন্সি।", "পঞ্জাব প্ৰেচিডেন্সি।"]},
+{q:"ৰাভাৰ পিতৃ গোপাল চন্দ্ৰ ৰাভাৰ পেছাৰ সৈতে কোনটো ক্ষেত্ৰ জড়িত আছিল?",e:"👮",a:"আৰক্ষী/সামৰিক প্ৰশাসনিক সেৱা।",o:["চিকিৎসা সেৱা।", "কৃষি গৱেষণা।", "ৰেল চালনা।"]},
+{q:"ৰাভাৰ শৈশৱৰ শিক্ষা আৰু সংগীত-নৃত্যৰ শিক্ষা কোন চহৰত আৰম্ভ হৈছিল?",e:"🎼",a:"ঢাকাত।",o:["গুৱাহাটীত।", "তেজপুৰতহে।", "শ্বিলঙত।"]},
+{q:"বিষ্ণু ৰাভা কেৱল সংগীতজ্ঞই আছিল নে?",e:"❓",a:"নহয়, তেওঁ বহু ক্ষেত্ৰত প্ৰতিভাশালী আছিল।",o:["হয়, কেৱল সংগীতজ্ঞ আছিল।", "হয়, কেৱল গায়ক আছিল।", "হয়, কেৱল অভিনেতা আছিল।"]},
+{q:"ৰাভাৰ শিল্পীসত্তাৰ সৈতে কোনটো বিষয় একেলগে জড়িত আছিল?",e:"🎨",a:"সামাজিক আৰু ৰাজনৈতিক সচেতনতা।",o:["কেৱল ব্যক্তিগত বিলাসিতা।", "কেৱল ক্ৰীড়া প্ৰশিক্ষণ।", "কেৱল ব্যৱসায়িক বিজ্ঞাপন।"]},
+{q:"ৰাভাৰ গীতসমূহে অসমীয়া সংস্কৃতিক কেনেদৰে সমৃদ্ধ কৰিছে?",e:"🎵",a:"নিজস্ব সুৰ-শব্দ আৰু জনজীৱনৰ ভাব প্ৰকাশ কৰি।",o:["বিদেশী ভাষা সম্পূৰ্ণ আঁতৰাই।", "কেৱল বাদ্যযন্ত্ৰৰ নাম দি।", "কেৱল ৰাজদৰবাৰৰ বৰ্ণনা কৰি।"]},
+{q:"‘ৰাভা সংগীত’ নামটো কিহৰ সৈতে সম্পৰ্কিত?",e:"🎶",a:"বিষ্ণু প্ৰসাদ ৰাভাৰ ৰচিত আৰু সুৰাৰোপিত গীতসমূহৰ সৈতে।",o:["বিহুৰ বাদ্যযন্ত্ৰৰ সৈতে।", "শংকৰদেৱৰ বৰগীতৰ সৈতে।", "লোকনৃত্যৰ পোছাকৰ সৈতে।"]},
+{q:"বিষ্ণু ৰাভাৰ সাংস্কৃতিক অৱদান কোন ৰাজ্যত বিশেষভাৱে স্মৰণ কৰা হয়?",e:"🌺",a:"অসমত।",o:["গোৱাত।", "হাৰিয়ানাত।", "মেঘালয়তহে।"]},
+{q:"বিষ্ণু ৰাভাক অসমৰ কি বুলি সন্মান কৰা হয়?",e:"🏆",a:"এগৰাকী মহান সাংস্কৃতিক ব্যক্তিত্ব হিচাপে।",o:["এগৰাকী ক্ৰিকেট বিশ্বচেম্পিয়ন হিচাপে।", "এগৰাকী মহাকাশচাৰী হিচাপে।", "এগৰাকী ঔদ্যোগিকপতি হিচাপে।"]},
+{q:"ৰাভাৰ নাটক আৰু অভিনয়ৰ কামে কোন ক্ষেত্ৰক সমৃদ্ধ কৰিছিল?",e:"🎭",a:"অসমীয়া মঞ্চ আৰু চলচ্চিত্ৰ জগতক।",o:["কেৱল ক্ৰীড়া জগতক।", "কেৱল চিকিৎসা জগতক।", "কেৱল বেংকিং জগতক।"]},
+{q:"ৰাভাৰ চলচ্চিত্ৰ পৰিচালনাৰ উল্লেখযোগ্য উদাহৰণ কোনখন?",e:"🎬",a:"ছিৰাজ।",o:["জয়মতী।", "মণিৰাম দেৱান।", "চামেলি মেমচাব।"]},
+{q:"বিষ্ণু ৰাভাৰ জীৱনৰ সময়সীমা কোনটো?",e:"⏳",a:"১৯০৯–১৯৬৯।",o:["১৮৬৯–১৯৪৮।", "১৮৮৯–১৯৬৪।", "১৯১৫–২০০০।"]},
+{q:"বিষ্ণু ৰাভাৰ জন্ম আৰু মৃত্যু বছৰৰ মাজৰ ব্যৱধান প্ৰায় কিমান?",e:"🔢",a:"৬০ বছৰ।",o:["৪০ বছৰ।", "৭৫ বছৰ।", "৯০ বছৰ।"]},
+{q:"বিষ্ণু ৰাভাৰ জন্ম তাৰিখৰ সঠিক ৰূপ কোনটো?",e:"📆",a:"৩১-০১-১৯০৯।",o:["২০-০৬-১৯০৯।", "৩১-০১-১৯৬৯।", "২০-০৬-১৯৬৯।"]},
+{q:"বিষ্ণু ৰাভাৰ মৃত্যু তাৰিখৰ সঠিক ৰূপ কোনটো?",e:"📆",a:"২০-০৬-১৯৬৯।",o:["৩১-০১-১৯৬৯।", "২০-০৬-১৯০৯।", "১৫-০৮-১৯৪৭।"]},
+{q:"বিষ্ণু ৰাভাৰ জীৱনী পঢ়িলে কোনটো গুণ বিশেষভাৱে দেখা যায়?",e:"💡",a:"বহুমুখী সৃষ্টিশীলতা।",o:["একমাত্ৰ বিষয়ত সীমাবদ্ধতা।", "শিক্ষাৰ প্ৰতি অনীহা।", "সমাজৰ পৰা বিচ্ছিন্নতা।"]},
+{q:"ৰাভাই সাহিত্য আৰু সংগীতক কিহৰ মাধ্যম হিচাপে ব্যৱহাৰ কৰিছিল?",e:"📣",a:"জনসাধাৰণৰ মাজত ভাব আৰু সজাগতা বিয়পাবলৈ।",o:["কেৱল ব্যক্তিগত চিঠি লিখিবলৈ।", "কেৱল বিজ্ঞাপন কৰিবলৈ।", "কেৱল বিদেশী ভাষা শিকাবলৈ।"]},
+{q:"ৰাভাৰ সাংস্কৃতিক চিন্তাত অসমৰ কোনটো দিশ গুৰুত্বপূৰ্ণ আছিল?",e:"🌱",a:"বিভিন্ন জনগোষ্ঠীৰ সংস্কৃতি আৰু ঐক্য।",o:["এটা জনগোষ্ঠীৰ আধিপত্য।", "সংস্কৃতিৰ বিলোপ।", "কেৱল বিদেশী ৰীতি-নীতি।"]},
+{q:"ৰাভাৰ জীৱন-দৰ্শনৰ সৈতে কোনটো মূল্যবোধ মিল খায়?",e:"⚖️",a:"মানৱতা আৰু সামাজিক ন্যায়।",o:["শোষণ আৰু বৈষম্য।", "সাম্ৰাজ্যবাদ।", "অসহিষ্ণুতা।"]},
+{q:"বিষ্ণু ৰাভাৰ নামৰ সৈতে ‘কলাগুৰু’ শব্দটো কিয় ব্যৱহাৰ কৰা হয়?",e:"🎨",a:"বিভিন্ন কলাক্ষেত্ৰত অসাধাৰণ অৱদানৰ বাবে।",o:["তেওঁ শিক্ষকতা কৰা বিদ্যালয়ৰ নামৰ বাবে।", "তেওঁৰ জন্মস্থানৰ নামৰ বাবে।", "তেওঁৰ ৰাজনৈতিক দলৰ নামৰ বাবে।"]},
+{q:"ৰাভাৰ নৃত্য প্ৰতিভাৰ স্বীকৃতি কোন ঘটনাৰ পিছত বিশেষভাৱে চৰ্চিত হয়?",e:"💃",a:"তাণ্ডৱ নৃত্যৰ প্ৰদৰ্শনৰ পিছত।",o:["ক্ৰিকেট খেলৰ পিছত।", "বিজ্ঞান বক্তৃতাৰ পিছত।", "ৰাজনৈতিক নিৰ্বাচনৰ পিছত।"]},
+{q:"ৰাভাৰ সৈতে কোনজন অসমীয়া সাংস্কৃতিক ব্যক্তিত্বৰ সহযোগিতাৰ উল্লেখ পোৱা যায়?",e:"🤝",a:"জ্যোতিপ্ৰসাদ আগৰৱালা।",o:["শ্ৰীমন্ত শংকৰদেৱৰ সমসাময়িক।", "মাধৱদেৱৰ সমসাময়িক।", "ভাস্কৰবৰ্মা।"]},
+{q:"ৰাভাই ‘কাৰেঙৰ লিগিৰী’ৰ সৈতে কেনেদৰে জড়িত আছিল?",e:"🎼",a:"সংগীত পৰিচালনা আৰু অভিনয়ৰ সৈতে।",o:["কেৱল প্ৰকাশক হিচাপে।", "কেৱল দৰ্শক হিচাপে।", "কেৱল মঞ্চ সজ্জাকাৰ হিচাপে।"]},
+{q:"বিষ্ণু ৰাভাৰ কৰ্মজীৱনত কোনটো সংমিশ্ৰণ দেখা যায়?",e:"🌟",a:"শিল্প আৰু সমাজসেৱামূলক চিন্তা।",o:["ব্যৱসায় আৰু সাম্ৰাজ্য বিস্তাৰ।", "ক্ৰীড়া আৰু চিকিৎসা।", "বিজ্ঞান আৰু মহাকাশ অভিযান।"]},
+{q:"ৰাভাই স্বাধীনতা আন্দোলনত যোগ দিয়াৰ মূল প্ৰেৰণা কি আছিল?",e:"🇮🇳",a:"দেশপ্ৰেম আৰু ঔপনিৱেশিক শাসনৰ বিৰোধিতা।",o:["ব্ৰিটিছ চৰকাৰৰ পদ লাভ।", "বিদেশ ভ্ৰমণৰ সুযোগ।", "ব্যৱসায়িক লাভ।"]},
+{q:"ৰাভাৰ ৰাজনৈতিক চিন্তাধাৰাত কোনটো বিষয় গুৰুত্বপূৰ্ণ আছিল?",e:"✊",a:"শোষণমুক্ত সমাজৰ আকাংক্ষা।",o:["ৰাজকীয় বিশেষাধিকাৰ।", "উপনিবেশবাদৰ প্ৰসাৰ।", "সামাজিক বৈষম্য বৃদ্ধি।"]},
+{q:"বিষ্ণু ৰাভাৰ জীৱনক অসমৰ কোন দিৱসৰ সৈতে স্মৰণ কৰা হয়?",e:"🌺",a:"বিষ্ণু ৰাভা দিৱস।",o:["শিল্পী দিৱস।", "শিশু দিৱস।", "শিক্ষক দিৱস।"]},
+{q:"বিষ্ণু ৰাভা দিৱসৰ আন এটা পৰিচয় কি?",e:"🗓️",a:"ৰাভাৰ মৃত্যু দিৱসৰ স্মৃতিত পালন কৰা দিৱস।",o:["ৰাভাৰ জন্মদিনৰ পূৰ্বদিন।", "অসমৰ প্ৰতিষ্ঠা দিৱস।", "ভাৰতৰ গণৰাজ্য দিৱস।"]},
+{q:"বিষ্ণু ৰাভাৰ জন্মৰ সময়ত ভাৰত কেনে অৱস্থাত আছিল?",e:"📜",a:"ব্ৰিটিছ শাসনৰ অধীনত।",o:["সম্পূৰ্ণ স্বাধীন গণৰাজ্য।", "ফৰাচী উপনিবেশ।", "পৰ্তুগীজ সাম্ৰাজ্য।"]},
+{q:"বিষ্ণু ৰাভাৰ শিক্ষাৰ সৈতে কোনখন বিশ্ববিদ্যালয়ৰ নাম জড়িত?",e:"🎓",a:"কলকাতা বিশ্ববিদ্যালয়।",o:["গুৱাহাটী বিশ্ববিদ্যালয়।", "পঞ্জাব বিশ্ববিদ্যালয়।", "মাদ্ৰাজ বিশ্ববিদ্যালয়।"]},
+{q:"ৰাভাৰ অধ্যয়নৰ এটা বিষয় কি আছিল?",e:"🔬",a:"বিজ্ঞানৰ স্নাতক (বি.এছ.চি.)।",o:["আইনৰ ডক্টৰেট।", "চিকিৎসা বিজ্ঞানৰ এম.ডি.।", "কৃষি বিজ্ঞানৰ পি.এইচ.ডি.।"]},
+{q:"বিষ্ণু ৰাভাই কোনটো সাহিত্যিক ধাৰাত অৱদান আগবঢ়াইছিল?",e:"✍️",a:"অসমীয়া সাহিত্য।",o:["উৰ্দু গজল সাহিত্যতহে।", "তেলুগু মহাকাব্যতহে।", "ফৰাচী নাট্যসাহিত্যতহে।"]},
+{q:"বিষ্ণু ৰাভাৰ ৰচনাৰ বিষয়বস্তুৰ ভিতৰত কি আছিল?",e:"📚",a:"অসমীয়া কৃষ্টি আৰু সমাজ-জীৱন।",o:["কেৱল জ্যোতিৰ্বিজ্ঞান।", "কেৱল সামুদ্ৰিক বাণিজ্য।", "কেৱল বিদেশী ৰাজনীতি।"]},
+{q:"ৰাভাৰ অৱদান কোন প্ৰজন্মৰ বাবে অনুপ্ৰেৰণাৰ উৎস?",e:"🌈",a:"পৰৱৰ্তী প্ৰজন্মৰ শিল্পী আৰু সমাজকৰ্মীৰ বাবে।",o:["কেৱল তেওঁৰ সমসাময়িকসকলৰ বাবে।", "কেৱল বিদেশী শাসকৰ বাবে।", "কেৱল ব্যৱসায়ীসকলৰ বাবে।"]},
+{q:"বিষ্ণু ৰাভাৰ জীৱন-কৰ্মৰ পৰা কি শিক্ষা পোৱা যায়?",e:"💬",a:"শিল্পৰ জৰিয়তে সমাজৰ কল্যাণৰ বাবে কাম কৰিব পাৰি।",o:["শিল্পৰ সমাজৰ সৈতে কোনো সম্পৰ্ক নাই।", "কেৱল ধনেই জীৱনৰ লক্ষ্য।", "শিক্ষা আৰু সংস্কৃতি অপ্রয়োজনীয়।"]},
+{q:"ৰাভাৰ দৰে বহুমুখী শিল্পীক স্মৰণ কৰাৰ এটা উপায় কি?",e:"🙏",a:"তেওঁৰ সৃষ্টি আৰু আদৰ্শ অধ্যয়ন কৰা।",o:["তেওঁৰ ৰচনা নষ্ট কৰা।", "তেওঁৰ অৱদান অস্বীকাৰ কৰা।", "তেওঁৰ গীত নিষিদ্ধ কৰা।"]},
+{q:"বিষ্ণু প্ৰসাদ ৰাভাৰ নামৰ ইংৰাজী বানান কোনটো অধিক প্ৰচলিত?",e:"🔤",a:"Bishnu Prasad Rabha।",o:["Bishnu Prasad Gandhi।", "Bishnu Prasad Nehru।", "Bishnu Prasad Kalam।"]},
+{q:"বিষ্ণু ৰাভাৰ জন্মদিন আৰু মৃত্যু দিৱসৰ মাজত কোনটো সঠিক মিল?",e:"🗓️",a:"জন্ম ৩১ জানুৱাৰী; মৃত্যু ২০ জুন।",o:["জন্ম ২০ জুন; মৃত্যু ৩১ জানুৱাৰী।", "জন্ম ১৫ আগষ্ট; মৃত্যু ২৬ জানুৱাৰী।", "জন্ম ২ অক্টোবৰ; মৃত্যু ১৪ নৱেম্বৰ।"]},
+{q:"অসমৰ সাংস্কৃতিক ইতিহাসত বিষ্ণু ৰাভাৰ স্থান কেনে?",e:"🏆",a:"অতি গুৰুত্বপূৰ্ণ আৰু স্মৰণীয়।",o:["সম্পূৰ্ণ অজ্ঞাত।", "কেৱল ক্ৰীড়া ইতিহাসত সীমিত।", "কেৱল বিজ্ঞান ইতিহাসত সীমিত।"]},
+{q:"বিষ্ণু ৰাভাৰ জীৱনৰ সৈতে কোনটো বাক্য সঠিকভাৱে খাপ খায়?",e:"🌟",a:"শিল্পী, সাহিত্যিক, সংগীতজ্ঞ আৰু মুক্তি যুঁজাৰু।",o:["কেৱল ৰাজা আৰু সম্ৰাট।", "কেৱল বিজ্ঞানী আৰু মহাকাশচাৰী।", "কেৱল ব্যৱসায়ী আৰু উদ্যোগপতি।"]},
+{q:"বিষ্ণু ৰাভাৰ সৃষ্টিশীল কামৰ এটা লক্ষ্য কি আছিল?",e:"🤝",a:"মানুহৰ মাজত সচেতনতা আৰু ঐক্য গঢ়ি তোলা।",o:["মানুহৰ মাজত বিভেদ বৃদ্ধি কৰা।", "সংস্কৃতিৰ বিকাশ বন্ধ কৰা।", "শিক্ষাৰ প্ৰচাৰ বন্ধ কৰা।"]},
+{q:"বিষ্ণু ৰাভাৰ সংগীত, নৃত্য আৰু সাহিত্যৰ অৱদান কোন ক্ষেত্ৰৰ অংশ?",e:"🎭",a:"অসমৰ সাংস্কৃতিক ঐতিহ্যৰ।",o:["কেৱল আধুনিক উদ্যোগৰ।", "কেৱল সামৰিক ইতিহাসৰ।", "কেৱল ক্ৰীড়া প্ৰতিযোগিতাৰ।"]},
+{q:"ৰাভাৰ স্মৃতি ৰক্ষাৰ বাবে কোনটো কাম অৰ্থপূৰ্ণ?",e:"📚",a:"তেওঁৰ জীৱন আৰু সৃষ্টিৰ বিষয়ে নতুন প্ৰজন্মক জনোৱা।",o:["তেওঁৰ নাম ইতিহাসৰ পৰা আঁতৰোৱা।", "তেওঁৰ গীত-নাটক উপেক্ষা কৰা।", "তেওঁৰ স্মৃতি দিৱস বন্ধ কৰা।"]}
+];
+/* প্ৰতিটো প্ৰশ্নত সঠিক উত্তৰ আৰু তিনিটা বিকল্প মিহলাই দেখুওৱা হয়। */
+const questions = quiz.map((item, index) => {
+  const options = [...item.o, item.a];
+  // প্ৰশ্ন অনুসৰি স্থিৰভাৱে বিকল্পৰ ক্ৰম মিহলোৱা
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (index * 17 + i * 13 + 7) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q: item.q, o: options, a: options.indexOf(item.a) };
+});
+const LEVELS=10,PER_LEVEL=10,STORAGE_KEY="bishnuRabhaQuizProgress_v1";
+let saved={completed:[],best:{},inProgress:null};try{saved={...saved,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch(e){}
+let level=0,questionIndex=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){}}
+function sound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;let tones,type,volume,duration,spacing;if(kind==="correct"){tones=[523.25,659.25,783.99,1046.5];type="sine";volume=.13;duration=.23;spacing=.13}else if(kind==="wrong"){tones=[220,165];type="triangle";volume=.07;duration=.23;spacing=.08}else{tones=[587.33,880];type="sine";volume=.045;duration=.12;spacing=.045}tones.forEach((f,i)=>{const t=now+i*spacing,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.02)});setTimeout(()=>ctx.close(),1200)}catch(e){}}
+// কোমল টেপ-সাউন্ড: পেজৰ যিকোনো ঠাইত ক্লিক/টেপ কৰিলে বাজিব
+ document.addEventListener("click",()=>sound("tap"),true);
+function isUnlocked(n){return n===0||saved.completed.includes(n-1)}
+function renderLevels(){
+  $("levelScreen").style.display="flex";$("gameScreen").style.display="none";
+  const menu=$("levelMenu");menu.innerHTML="";
+  for(let i=0;i<LEVELS;i++){
+    const done=saved.completed.includes(i),unlocked=isUnlocked(i);
+    const b=document.createElement("button");
+    b.className="level-btn"+(done?" done":"")+(i===level?" current":"")+(!unlocked?" locked":"");
+    b.textContent=done?"✓ "+(i+1):(!unlocked?"🔒 ":"")+(i+1);
+    b.disabled=!unlocked;
+    if(unlocked)b.onclick=()=>startLevel(i);
+    menu.appendChild(b);
+  }
+  const next=saved.completed.length>=LEVELS? "সকলো ১০টা লেভেল সম্পূৰ্ণ হৈছে!":`লেভেল ${Math.min(LEVELS,saved.completed.length+1)} খোলা আছে`;
+  $("unlockNote").textContent=next;
+}
+function startLevel(n){
+  if(!isUnlocked(n))return;
+  level=n;questionIndex=0;score=0;answered=false;
+  saved.inProgress={level:n,index:0,score:0};save();
+  $("levelScreen").style.display="none";$("gameScreen").style.display="flex";
+  $("result").style.display="none";$("question").style.display="flex";
+  $("answers").style.display="grid";$("next").style.display="block";
+  $("backBtn").style.display="inline-block";
+  document.querySelector("#gameScreen .media").style.display="flex";
+  document.querySelector("#gameScreen .bottom").style.display="flex";
+  renderQuestion();
+}
+function renderQuestion(){answered=false;const gi=level*10+questionIndex,item=questions[gi];$("levelLabel").textContent=String(level+1);$("counter").textContent=`প্ৰশ্ন ${questionIndex+1} / 10`;$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("totalProgress").textContent=`মুঠ ${gi+1} / 100`;$("progressBar").style.width=(questionIndex/10*100)+"%";$("question").textContent=item.q;$("answers").innerHTML="";item.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)});$("next").disabled=true;$("next").classList.remove("ready");$("next").textContent=questionIndex===9?"লেভেল সম্পূৰ্ণ কৰক":"পৰৱৰ্তী প্ৰশ্ন"}
+function choose(choice){if(answered)return;answered=true;const correct=questions[level*10+questionIndex].a;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});if(choice===correct){score++;sound("correct")}else sound("wrong");$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("next").disabled=false;$("next").classList.add("ready");saved.inProgress={level,index:questionIndex,score};save()}
+$("next").onclick=()=>{if(!answered)return;if(questionIndex<9){questionIndex++;saved.inProgress={level,index:questionIndex,score};save();renderQuestion()}else completeLevel()};
+function completeLevel(){
+  const required=level+1;
+  const passed=score>=required;
+  saved.best[level]=Math.max(saved.best[level]||0,score);
+  if(passed&&!saved.completed.includes(level))saved.completed.push(level);
+  saved.inProgress=null;save();
+  $("progressBar").style.width="100%";
+  $("question").style.display="none";$("answers").style.display="none";
+  document.querySelector("#gameScreen .media").style.display="none";
+  document.querySelector("#gameScreen .bottom").style.display="none";
+  $("next").style.display="none";$("backBtn").style.display="none";
+  $("result").style.display="flex";
+  $("finalScore").textContent=`আপোনাৰ স্কোৰ: ${score} / 10`;
+  $("resultTitle").textContent=passed?"লেভেল সম্পূৰ্ণ!":"চেলেঞ্জ সম্পূৰ্ণ নহ'ল";
+  if(passed){
+    $("resultMessage").textContent=level===LEVELS-1
+      ?"অভিনন্দন! আপুনি সকলো ১০টা লেভেল জয় কৰিছে।"
+      :`আপুনি ${required}টা বা তাতকৈ অধিক শুদ্ধ উত্তৰ দিছে। এতিয়া লেভেল ${level+2} আনলক হৈছে।`;
+    $("retryLevel").style.display="none";
+  }else{
+    $("resultMessage").textContent=`এই লেভেল খুলিবলৈ কমেও ${required}টা শুদ্ধ উত্তৰ লাগিব। পুনৰ চেষ্টা কৰক!`;
+    $("retryLevel").style.display="inline-block";
+  }
+}
+$("backBtn").onclick=()=>{saved.inProgress=null;save();renderLevels()};
+$("retryLevel").onclick=()=>startLevel(level);
+$("toLevels").onclick=renderLevels;
+renderLevels();
+</script></body></html>

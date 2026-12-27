@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ভাৰতৰ প্ৰথম কুইজ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans Bengali","Noto Sans Assamese","Arial",sans-serif;
+  color:#172033;
+  background:radial-gradient(circle at 15% 10%,#52677c 0,#182b42 48%,#0d1728 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.5vw,18px);
+}
+.app{
+  width:min(100%,1050px);height:100%;max-height:950px;
+  display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);
+}
+.hero{
+  flex:0 0 clamp(112px,25vh,260px);min-height:0;
+  border-radius:clamp(18px,3vw,34px);
+  background:linear-gradient(110deg,#ff9d21,#ffd16a 55%,#ff9d21);
+  box-shadow:0 7px 24px #ffb33d55,inset 0 0 0 2px #ffffff55;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #fff7;border-radius:50%;width:150px;height:150px}
+.hero:before{left:-65px;top:-80px}.hero:after{right:-70px;bottom:-100px}
+.hero h1{
+  font-size:clamp(27px,5vw,55px);font-weight:900;line-height:1.35;
+  color:#182033;text-shadow:0 2px 0 #fff8,0 4px 10px #6c3b1740;
+  position:relative;z-index:1;
+}
+.quiz{
+  flex:1;min-height:0;background:#fff;border-radius:clamp(20px,3vw,34px);
+  padding:clamp(13px,2.4vw,25px);display:flex;flex-direction:column;
+  gap:clamp(8px,1.35vh,14px);box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,2.1vw,22px);font-weight:800}
+.progress{height:clamp(10px,1.7vh,17px);background:#dedfe3;border-radius:99px;overflow:hidden;flex-shrink:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9b20,#ffca55);border-radius:99px;transition:width .3s}
+.question{
+  font-size:clamp(19px,3.2vw,34px);font-weight:900;line-height:1.35;
+  min-height:2.3em;display:flex;align-items:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,14px);flex-shrink:0}
+.answer{
+  min-height:clamp(48px,8.5vh,84px);border:3px solid #dce1eb;border-radius:clamp(13px,2vw,22px);
+  background:#f2f5fb;color:#1d293b;text-align:left;padding:8px clamp(10px,2vw,22px);
+  font-size:clamp(14px,2.3vw,23px);font-weight:750;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.answer:active{transform:scale(.98)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#d9f7e5;border-color:#20a65a;color:#126b37}
+.answer.wrong{background:#ffe0e0;border-color:#e24b4b;color:#a51e1e}
+.media{
+  flex:1;min-height:70px;border-radius:clamp(14px,2vw,24px);overflow:hidden;
+  background:linear-gradient(135deg,#302e68,#48256b);position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
+.media:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff22;border-radius:inherit}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.score{font-size:clamp(15px,2.4vw,23px);font-weight:850}
+.next{
+  min-height:clamp(48px,7.5vh,72px);border:0;border-radius:18px;
+  background:#a9a9a9;color:#fff;font-size:clamp(17px,2.8vw,26px);font-weight:900;
+  width:100%;cursor:not-allowed;flex-shrink:0;
+}
+.next.ready{background:linear-gradient(100deg,#ff9b20,#f6b83c);cursor:pointer;box-shadow:0 5px 14px #ffae3645}
+.result{display:none;text-align:center;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.result h2{font-size:clamp(25px,5vw,46px)}
+.result p{font-size:clamp(19px,3vw,28px);font-weight:800}
+.restart{border:0;border-radius:14px;padding:13px 30px;background:#ff9f26;color:#172033;font-size:20px;font-weight:900}
+@media (max-width:600px){
+  body{padding:6px}
+  .app{gap:7px}
+  .hero{flex-basis:clamp(105px,22vh,205px);border-radius:24px}
+  .quiz{padding:12px;gap:8px;border-radius:24px}
+  .question{min-height:2.25em}
+  .answer{min-height:clamp(46px,7.5vh,66px);border-width:2px}
+  .media{min-height:65px}
+  .next{min-height:48px}
+}
+@media (max-height:650px){
+  .hero{flex-basis:19vh}
+  .quiz{gap:6px;padding:10px}
+  .answer{min-height:42px}
+  .question{font-size:clamp(17px,2.7vw,25px);min-height:1.8em}
+  .media{min-height:55px}
+  .next{min-height:42px}
+}
+
+.hero{justify-content:flex-start;text-align:left;gap:clamp(14px,3vw,34px)}
+.hero h1{text-align:left}
+.portrait-wrap{height:100%;max-height:220px;aspect-ratio:1;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.portrait-wrap:before{content:"";position:absolute;inset:-7px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 10px #fff,0 0 20px #ff8a00;animation:photoRing 2.5s linear infinite}
+.portrait-wrap:after{content:"";position:absolute;inset:-12px;border-radius:35px;border:2px dashed #fff9;animation:photoSpin 9s linear infinite}
+.portrait{width:100%;height:100%;max-height:none;aspect-ratio:1;border:0;position:relative;z-index:1}
+@keyframes photoRing{0%,100%{box-shadow:0 0 8px #fff,0 0 15px #ff8a00}50%{box-shadow:0 0 18px #fff,0 0 32px #ff5a00}}
+@keyframes photoSpin{to{transform:rotate(360deg)}}
+.level-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow:auto;min-height:0;padding:3px}
+.level-btn{border:2px solid #d8deea;border-radius:14px;background:#f3f5fa;padding:10px 4px;font-weight:900;font-size:clamp(13px,2vw,19px);color:#273449}
+.level-btn.done{background:#d9f7e5;border-color:#1eaa58;color:#087b38}
+.level-btn:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.level-btn.locked{background:#e8ebf1;color:#7b8494;border-color:#d4d9e2}
+.unlock-note{font-size:clamp(12px,1.8vw,16px);font-weight:800;color:#a15b08;text-align:center}
+.level-btn.current{border-color:#ff9f26;box-shadow:0 0 0 3px #ffbd6540}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;font-weight:900;font-size:clamp(13px,2vw,21px)}
+.level-tag{color:#07833d;background:#dcf8e7;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.back-btn{border:0;background:#e9edf5;color:#273449;border-radius:10px;padding:7px 12px;font-weight:800}
+#levelScreen{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+#gameScreen{display:none;flex-direction:column;gap:clamp(8px,1.2vh,13px);min-height:0;flex:1}
+.level-heading{text-align:center;font-size:clamp(18px,3vw,28px);font-weight:900}
+.level-note{text-align:center;color:#64748b;font-size:clamp(12px,1.8vw,16px)}
+.quiz{gap:clamp(8px,1.2vh,13px)}
+@media(max-width:600px){.hero{gap:12px}.portrait-wrap{max-width:42%;height:100%}.level-menu{gap:7px}.level-btn{padding:9px 2px}}
+@media(max-height:650px){.hero{flex-basis:19vh}.level-menu{gap:6px}.level-btn{padding:6px 2px}}
+
+.media{flex:1;min-height:58px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#252d68,#54266d);isolation:isolate}
+.media:before,.media:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;z-index:-1;width:clamp(90px,20vw,180px);height:clamp(90px,20vw,180px);animation:orbitGlow 4s ease-in-out infinite}
+.media:before{left:7%;top:5%}.media:after{right:8%;bottom:-40%}
+.media-content{text-align:center;color:#fff;z-index:1;padding:8px}
+.media-title{font-size:clamp(17px,2.8vw,28px);font-weight:900;animation:softPulse 2s ease-in-out infinite}
+.media-subtitle{font-size:clamp(11px,1.5vw,15px);opacity:.85;margin-top:4px}
+.spark{position:absolute;color:#fff;opacity:.8;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.s1{left:22%;top:18%}.spark.s2{right:20%;top:18%;animation-delay:.7s}.spark.s3{right:10%;bottom:20%;animation-delay:1.2s}
+.equalizer{position:absolute;left:10%;right:10%;bottom:9%;height:20px;display:flex;align-items:center;justify-content:center;gap:5px}
+.equalizer i{display:block;width:5px;height:var(--h,12px);border-radius:20px;background:#f3c66b;animation:bars .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.equalizer i:nth-child(3n){--h:18px;--d:.2s}.equalizer i:nth-child(3n+1){--h:10px;--d:.4s}.equalizer i:nth-child(3n+2){--h:23px;--d:.1s}
+@keyframes bars{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1.15);opacity:1}}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.2);opacity:1}}
+@keyframes orbitGlow{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="portrait-wrap"><img class="portrait" src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/e373f4a7-7990-4a86-86b0-c2f97f072a7d.png" alt="ভাৰতৰ প্ৰথম কুইজ"></div><h1>ভাৰতৰ প্ৰথম<br>কুইজ</h1></header>
+<section class="quiz">
+<div id="levelScreen"><div class="level-heading">কুইজৰ ১০টা লেভেল</div><div class="level-note">প্ৰতিটো লেভেলত ১০টা প্ৰশ্ন আছে। পৰৱৰ্তী লেভেল খুলিবলৈ ক্ৰমে ১, ২, ৩...টা শুদ্ধ উত্তৰ দিব লাগিব।</div><div class="unlock-note" id="unlockNote">লেভেল ১ খোলা আছে</div><div class="level-menu" id="levelMenu"></div>
+<div class="media"><div class="media-content"><div class="media-title">🇮🇳 ভাৰতৰ প্ৰথমসমূহ 🇮🇳</div><div class="media-subtitle">ভাৰতৰ ইতিহাস আৰু কৃতিত্ব</div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="gameScreen">
+<div class="game-head"><button class="back-btn" id="backBtn">← লেভেল</button><span class="level-tag" id="levelLabel">1</span><span id="counter">প্ৰশ্ন 1 / 10</span></div>
+<div class="topline"><span>স্কোৰ: <b id="scoreTop">0</b></span><span id="totalProgress">মুঠ 0 / 100</span></div><div class="progress"><span id="progressBar"></span></div>
+<h2 class="question" id="question"></h2><div class="answers" id="answers"></div>
+<div class="media"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="media-content"><div class="media-title">🇮🇳 ভাৰতৰ প্ৰথমসমূহ 🇮🇳</div><div class="media-subtitle">ভাৰতৰ ইতিহাস আৰু কৃতিত্ব</div></div><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bottom"><div class="score">মুঠ স্কোৰ: <span id="scoreBottom">0</span></div></div><button class="next" id="next" disabled>পৰৱৰ্তী প্ৰশ্ন</button>
+<div class="result" id="result"><h2 id="resultTitle">লেভেল সম্পূৰ্ণ!</h2><p id="finalScore"></p><p id="resultMessage"></p><button class="restart" id="retryLevel">পুনৰ চেষ্টা কৰক</button><button class="restart" id="toLevels">লেভেল বাছনি কৰক</button></div>
+</div></section></main>
+<script>
+const quiz = [
+{
+"q": "স্বাধীন ভাৰতৰ প্ৰথম প্ৰধানমন্ত্ৰী কোন আছিল?",
+"e": "🇮🇳",
+"a": "জৱাহৰলাল নেহৰু",
+"o": [
+"লাল বাহাদুৰ শাস্ত্ৰী",
+"সৰ্দাৰ বল্লভভাই পেটেল",
+"ৰাজেন্দ্ৰ প্ৰসাদ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ৰাষ্ট্ৰপতি কোন আছিল?",
+"e": "🇮🇳",
+"a": "ড° ৰাজেন্দ্ৰ প্ৰসাদ",
+"o": [
+"ড° সৰ্বপল্লী ৰাধাকৃষ্ণণ",
+"জৱাহৰলাল নেহৰু",
+"জাকিৰ হুছেইন"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম উপ-ৰাষ্ট্ৰপতি কোন আছিল?",
+"e": "🇮🇳",
+"a": "ড° সৰ্বপল্লী ৰাধাকৃষ্ণণ",
+"o": [
+"ড° ৰাজেন্দ্ৰ প্ৰসাদ",
+"ভি. ভি. গিৰি",
+"জাকিৰ হুছেইন"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা প্ৰধানমন্ত্ৰী কোন আছিল?",
+"e": "🇮🇳",
+"a": "ইন্দিৰা গান্ধী",
+"o": [
+"সৰোজিনী নাইডু",
+"প্ৰতিভা পাটিল",
+"সুষমা স্বৰাজ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা ৰাষ্ট্ৰপতি কোন আছিল?",
+"e": "🇮🇳",
+"a": "প্ৰতিভা পাটিল",
+"o": [
+"ইন্দিৰা গান্ধী",
+"দ্ৰৌপদী মুৰ্মু",
+"সৰোজিনী নাইডু"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা ৰাজ্যপাল কোন আছিল?",
+"e": "🇮🇳",
+"a": "সৰোজিনী নাইডু",
+"o": [
+"বিজয়া লক্ষ্মী পণ্ডিত",
+"পদ্মজা নাইডু",
+"সুচেতা কৃপলানী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা মুখ্যমন্ত্ৰী কোন আছিল?",
+"e": "🇮🇳",
+"a": "সুচেতা কৃপলানী",
+"o": [
+"জয়ললিতা",
+"মমতা বেনাৰ্জী",
+"শীলা দীক্ষিত"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মুখ্য ন্যায়াধীশ কোন আছিল?",
+"e": "🇮🇳",
+"a": "এইচ. জে. কানিয়া",
+"o": [
+"পি. বি. গজেন্দ্ৰগড়কাৰ",
+"এম. হিদায়তুল্লাহ",
+"ৱাই. ভি. চন্দ্ৰচূড়"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মুখ্য নিৰ্বাচন আয়ুক্ত কোন আছিল?",
+"e": "🇮🇳",
+"a": "সুকুমাৰ সেন",
+"o": [
+"টি. এন. শেষন",
+"এছ. পি. সেন বর্মা",
+"কে. ভি. কে. সুন্দৰম"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম লোকসভাৰ অধ্যক্ষ কোন আছিল?",
+"e": "🇮🇳",
+"a": "জি. ভি. মাভলংকৰ",
+"o": [
+"হুকুম সিং",
+"নীলম সঞ্জীৱ ৰেড্ডী",
+"বালৰাম জাখৰ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ভাৰতীয় গৱৰ্ণৰ জেনেৰেল কোন আছিল?",
+"e": "🇮🇳",
+"a": "চক্ৰৱৰ্তী ৰাজাগোপালাচাৰী",
+"o": [
+"লৰ্ড মাউণ্টবেটেন",
+"ৱাৰেন হেষ্টিংছ",
+"লৰ্ড কৰ্জন"
+]
+},
+{
+"q": "স্বাধীন ভাৰতৰ প্ৰথম গৱৰ্ণৰ জেনেৰেল কোন আছিল?",
+"e": "🇮🇳",
+"a": "লৰ্ড মাউণ্টবেটেন",
+"o": [
+"চক্ৰৱৰ্তী ৰাজাগোপালাচাৰী",
+"লৰ্ড ৱাভেল",
+"লৰ্ড ৰিপন"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম বিত্তমন্ত্ৰী কোন আছিল?",
+"e": "🇮🇳",
+"a": "আৰ. কে. শণ্মুখম চেট্টী",
+"o": [
+"মোৰাৰজী দেশাই",
+"চিন্তামণি দেশমুখ",
+"যশৱন্তৰাও চৱন"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম শিক্ষামন্ত্ৰী কোন আছিল?",
+"e": "🇮🇳",
+"a": "মৌলানা আবুল কালাম আজাদ",
+"o": [
+"ড° সৰ্বপল্লী ৰাধাকৃষ্ণণ",
+"জৱাহৰলাল নেহৰু",
+"বি. আৰ. আম্বেদকাৰ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম গৃহমন্ত্ৰী কোন আছিল?",
+"e": "🇮🇳",
+"a": "সৰ্দাৰ বল্লভভাই পেটেল",
+"o": [
+"জৱাহৰলাল নেহৰু",
+"গোবিন্দ বল্লভ পন্ত",
+"লাল বাহাদুৰ শাস্ত্ৰী"
+]
+},
+{
+"q": "ভাৰতৰ সংবিধান সভাৰ প্ৰথম সভাপতি কোন আছিল?",
+"e": "🇮🇳",
+"a": "ড° সচ্চিদানন্দ সিনহা",
+"o": [
+"ড° ৰাজেন্দ্ৰ প্ৰসাদ",
+"বি. আৰ. আম্বেদকাৰ",
+"জৱাহৰলাল নেহৰু"
+]
+},
+{
+"q": "ভাৰতৰ সংবিধান খচৰা সমিতিৰ সভাপতি কোন আছিল?",
+"e": "🇮🇳",
+"a": "ড° বি. আৰ. আম্বেদকাৰ",
+"o": [
+"ড° ৰাজেন্দ্ৰ প্ৰসাদ",
+"কে. এম. মুন্সী",
+"জৱাহৰলাল নেহৰু"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা আই. পি. এছ. বিষয়া কোন আছিল?",
+"e": "🇮🇳",
+"a": "কিৰণ বেদী",
+"o": [
+"অন্না ৰাজম মালহোত্ৰা",
+"মীৰা বৰৱাংকৰ",
+"কাঞ্চন চৌধুৰী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা আই. এ. এছ. বিষয়া কোন আছিল?",
+"e": "🇮🇳",
+"a": "অন্না ৰাজম মালহোত্ৰা",
+"o": [
+"কিৰণ বেদী",
+"আৰতি সাহা",
+"প্ৰতিভা পাটিল"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা মহাকাশচাৰী কোন আছিল?",
+"e": "🇮🇳",
+"a": "কল্পনা চাওলা",
+"o": [
+"সুনীতা উইলিয়ামছ",
+"টেছী থমাছ",
+"ৰিতু কৰিধাল"
+]
+},
+{
+"q": "মহাকাশলৈ যোৱা প্ৰথম ভাৰতীয় কোন আছিল?",
+"e": "🇮🇳",
+"a": "ৰাকেশ শৰ্মা",
+"o": [
+"বিক্ৰম সাৰাভাই",
+"কল্পনা চাওলা",
+"সতীশ ধাৱন"
+]
+},
+{
+"q": "মাউণ্ট এভাৰেষ্ট আৰোহণ কৰা প্ৰথম ভাৰতীয় মহিলা কোন আছিল?",
+"e": "🇮🇳",
+"a": "বচেন্দ্ৰী পাল",
+"o": [
+"সন্তোষ যাদৱ",
+"অৰুণিমা সিনহা",
+"প্ৰেমলতা আগৰৱাল"
+]
+},
+{
+"q": "মাউণ্ট এভাৰেষ্ট আৰোহণ কৰা প্ৰথম ভাৰতীয় পুৰুষ কোন আছিল?",
+"e": "🇮🇳",
+"a": "অৱতাৰ সিং চীমা",
+"o": [
+"তেনজিং নৰগে",
+"নৱাং গম্বু",
+"এম. এছ. কোহলী"
+]
+},
+{
+"q": "অলিম্পিকত ব্যক্তিগত ইভেণ্টত পদক লাভ কৰা প্ৰথম ভাৰতীয় কোন?",
+"e": "🇮🇳",
+"a": "কে. ডি. যাদৱ",
+"o": [
+"মিলখা সিং",
+"ধ্যান চান্দ",
+"অভিনৱ বিন্দ্ৰা"
+]
+},
+{
+"q": "অলিম্পিকত স্বৰ্ণ পদক লাভ কৰা প্ৰথম ভাৰতীয় মহিলা কোন?",
+"e": "🇮🇳",
+"a": "কোনো ভাৰতীয় মহিলাই এতিয়াও অলিম্পিকত স্বৰ্ণ জিকা নাই",
+"o": [
+"পি. ভি. সিন্ধু",
+"মীৰাবাঈ চানু",
+"সাইনা নেহৱাল"
+]
+},
+{
+"q": "অলিম্পিকত ব্যক্তিগত স্বৰ্ণ পদক লাভ কৰা প্ৰথম ভাৰতীয় কোন?",
+"e": "🇮🇳",
+"a": "অভিনৱ বিন্দ্ৰা",
+"o": [
+"নীলেশ কুমাৰ",
+"ৰাজ্যৱৰ্ধন সিং ৰাথোৰ",
+"লিয়েণ্ডাৰ পেছ"
+]
+},
+{
+"q": "টেষ্ট ক্ৰিকেটত ভাৰতৰ প্ৰথম অধিনায়ক কোন আছিল?",
+"e": "🇮🇳",
+"a": "চি. কে. নাইডু",
+"o": [
+"লালা অমৰনাথ",
+"বিজয় হাজাৰে",
+"পাটৌদীৰ নবাব"
+]
+},
+{
+"q": "এদিনীয়া ক্ৰিকেটত ভাৰতৰ প্ৰথম অধিনায়ক কোন আছিল?",
+"e": "🇮🇳",
+"a": "অজিত ৱাডেকাৰ",
+"o": [
+"কপিল দেৱ",
+"সুনীল গাভাস্কাৰ",
+"এম. এছ. ধোনী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম টেষ্ট ক্ৰিকেট বিজয় কেতিয়া হৈছিল?",
+"e": "🇮🇳",
+"a": "১৯৫২ চনত",
+"o": [
+"১৯৪৮ চনত",
+"১৯৫৬ চনত",
+"১৯৬১ চনত"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা আই. চি. চি. আম্পায়াৰ কোন?",
+"e": "🇮🇳",
+"a": "জি. এছ. লক্ষ্মী",
+"o": [
+"মিতালী ৰাজ",
+"ঝুলন গোস্বামী",
+"অঞ্জলি পেণ্ডকাৰ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম নোবেল বঁটা বিজয়ী কোন?",
+"e": "🇮🇳",
+"a": "ৰবীন্দ্ৰনাথ ঠাকুৰ",
+"o": [
+"চি. ভি. ৰমন",
+"মাদাৰ টেৰেছা",
+"অমৰ্ত্য সেন"
+]
+},
+{
+"q": "বিজ্ঞানত নোবেল বঁটা লাভ কৰা প্ৰথম ভাৰতীয় কোন?",
+"e": "🇮🇳",
+"a": "চি. ভি. ৰমন",
+"o": [
+"হৰগোবিন্দ খোৰানা",
+"সুব্ৰহ্মণ্যন চন্দ্ৰশেখৰ",
+"ভেংকটৰমণ ৰামকৃষ্ণণ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ভাৰতৰত্ন বঁটা লাভ কৰা মহিলা কোন?",
+"e": "🇮🇳",
+"a": "ইন্দিৰা গান্ধী",
+"o": [
+"মাদাৰ টেৰেছা",
+"এম. এছ. সুব্বুলক্ষ্মী",
+"লতা মংগেশকৰ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম দাদাচাহেব ফালকে বঁটা বিজয়ী কোন?",
+"e": "🇮🇳",
+"a": "দেৱিকা ৰাণী",
+"o": [
+"পৃথ্বীৰাজ কাপুৰ",
+"সত্যজিৎ ৰায়",
+"লতা মংগেশকৰ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ৰাষ্ট্ৰীয় চলচ্চিত্ৰ বঁটাৰ শ্ৰেষ্ঠ ছবি কোনখন?",
+"e": "🇮🇳",
+"a": "শ্যামচী আই",
+"o": [
+"পথেৰ পাঁচালী",
+"মাদাৰ ইণ্ডিয়া",
+"দো বিঘা জমিন"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম পূৰ্ণদৈৰ্ঘ্যৰ চলচ্চিত্ৰ কোনখন?",
+"e": "🇮🇳",
+"a": "ৰাজা হৰিশ্চন্দ্ৰ",
+"o": [
+"আলম আৰা",
+"কিষাণ কন্যা",
+"পথেৰ পাঁচালী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম সবাক চলচ্চিত্ৰ কোনখন?",
+"e": "🇮🇳",
+"a": "আলম আৰা",
+"o": [
+"ৰাজা হৰিশ্চন্দ্ৰ",
+"দেৱদাস",
+"আছুতোষ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ৰঙীন চলচ্চিত্ৰ কোনখন বুলি সাধাৰণতে গণ্য কৰা হয়?",
+"e": "🇮🇳",
+"a": "কিষাণ কন্যা",
+"o": [
+"আলম আৰা",
+"মাদাৰ ইণ্ডিয়া",
+"ঝাঁসীৰ ৰাণী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা চিকিৎসক কোন আছিল?",
+"e": "🇮🇳",
+"a": "আনন্দীবাঈ যোশী",
+"o": [
+"কাদম্বিনী গাংগুলী",
+"মুথুলক্ষ্মী ৰেড্ডী",
+"ৰুক্মাবাঈ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা অভিযন্তা কোন আছিল?",
+"e": "🇮🇳",
+"a": "ললিতা",
+"o": [
+"টেছী থমাছ",
+"এ. ললিতা",
+"কল্পনা চাওলা"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা পাইলট কোন আছিল?",
+"e": "🇮🇳",
+"a": "প্ৰেম মাথুৰ",
+"o": [
+"দুৰ্বা বেনাৰ্জী",
+"সৰলা ঠাকৰাল",
+"বচেন্দ্ৰী পাল"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা বাণিজ্যিক পাইলট কোন আছিল?",
+"e": "🇮🇳",
+"a": "দুৰ্বা বেনাৰ্জী",
+"o": [
+"সৰলা ঠাকৰাল",
+"প্ৰেম মাথুৰ",
+"কিৰণ বেদী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা ৰে'ল চালক কোন আছিল?",
+"e": "🇮🇳",
+"a": "সুৰেখা যাদৱ",
+"o": [
+"প্ৰেম মাথুৰ",
+"অন্না ৰাজম",
+"কিৰণ বেদী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মেট্ৰ' ৰে'ল সেৱা কোন চহৰত আৰম্ভ হৈছিল?",
+"e": "🇮🇳",
+"a": "কলকাতা",
+"o": [
+"দিল্লী",
+"মুম্বাই",
+"চেন্নাই"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ৰে'লগাড়ী কোন দুটা স্থানৰ মাজত চলিছিল?",
+"e": "🇮🇳",
+"a": "মুম্বাইৰ বোৰী বন্দৰ আৰু থানে",
+"o": [
+"কলকাতা আৰু হাওৰা",
+"দিল্লী আৰু আগ্ৰা",
+"চেন্নাই আৰু আৰকট"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম পাৰমাণৱিক পৰীক্ষাৰ স্থান ক'ত আছিল?",
+"e": "🇮🇳",
+"a": "পোখৰাণ, ৰাজস্থান",
+"o": [
+"শ্ৰীহৰিকোটা, অন্ধ্ৰপ্ৰদেশ",
+"তাৰাপুৰ, মহাৰাষ্ট্ৰ",
+"কালপাক্কম, তামিলনাডু"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম উপগ্ৰহৰ নাম কি?",
+"e": "🇮🇳",
+"a": "আৰ্যভট্ট",
+"o": [
+"ভাস্কৰ",
+"ৰোহিণী",
+"ইনছাট-১এ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম চন্দ্ৰ অভিযানৰ নাম কি?",
+"e": "🇮🇳",
+"a": "চন্দ্ৰযান-১",
+"o": [
+"মংগলযান",
+"চন্দ্ৰযান-২",
+"আদিত্য-এল১"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মংগল অভিযানৰ নাম কি?",
+"e": "🇮🇳",
+"a": "মংগলযান",
+"o": [
+"চন্দ্ৰযান-১",
+"আদিত্য-এল১",
+"গগনযান"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম পাৰমাণৱিক বিদ্যুৎ কেন্দ্ৰ ক'ত স্থাপন কৰা হৈছিল?",
+"e": "🇮🇳",
+"a": "তাৰাপুৰ, মহাৰাষ্ট্ৰ",
+"o": [
+"কাক্ৰাপাৰ, গুজৰাট",
+"কাইগা, কৰ্ণাটক",
+"ৰাৱতভাটা, ৰাজস্থান"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম জলবিদ্যুৎ কেন্দ্ৰ ক'ত স্থাপন কৰা হৈছিল?",
+"e": "🇮🇳",
+"a": "শিৱসমুদ্ৰ, কৰ্ণাটক",
+"o": [
+"ভাক্ৰা, পঞ্জাব",
+"টেহৰি, উত্তৰাখণ্ড",
+"হীৰাকুদ, ওড়িশা"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ৰাষ্ট্ৰীয় উদ্যান কোনখন?",
+"e": "🇮🇳",
+"a": "জিম কৰবেট ৰাষ্ট্ৰীয় উদ্যান",
+"o": [
+"কাজিৰঙা ৰাষ্ট্ৰীয় উদ্যান",
+"গিৰ ৰাষ্ট্ৰীয় উদ্যান",
+"কানহা ৰাষ্ট্ৰীয় উদ্যান"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম বায়'স্ফিয়াৰ সংৰক্ষিত অঞ্চল কোনটো?",
+"e": "🇮🇳",
+"a": "নীলগিৰি",
+"o": [
+"সুন্দৰবন",
+"নন্দাদেৱী",
+"মানস"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম বিশ্ব ঐতিহ্য স্থানসমূহৰ ভিতৰত এটা কোনটো?",
+"e": "🇮🇳",
+"a": "আগ্ৰাৰ দুৰ্গ",
+"o": [
+"ইণ্ডিয়া গেট",
+"গেটৱে অৱ ইণ্ডিয়া",
+"ৰাষ্ট্ৰপতি ভৱন"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ৰাষ্ট্ৰীয় উদ্যানৰ পুৰণি নাম কি আছিল?",
+"e": "🇮🇳",
+"a": "হেইলী ৰাষ্ট্ৰীয় উদ্যান",
+"o": [
+"মানস ৰাষ্ট্ৰীয় উদ্যান",
+"ভাৰত ৰাষ্ট্ৰীয় উদ্যান",
+"কৰবেট বাঘ উদ্যান"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা বিশ্ববিদ্যালয় কোনখন?",
+"e": "🇮🇳",
+"a": "শ্ৰীমতী নাথীবাই দামোদৰ ঠাকৰছে মহিলা বিশ্ববিদ্যালয়",
+"o": [
+"কলকাতা বিশ্ববিদ্যালয়",
+"দিল্লী বিশ্ববিদ্যালয়",
+"মাদ্ৰাজ বিশ্ববিদ্যালয়"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম বিশ্ববিদ্যালয়সমূহৰ ভিতৰত ১৮৫৭ চনত স্থাপিত এখন কোনখন?",
+"e": "🇮🇳",
+"a": "কলকাতা বিশ্ববিদ্যালয়",
+"o": [
+"বনাৰস হিন্দু বিশ্ববিদ্যালয়",
+"আলিগড় মুছলিম বিশ্ববিদ্যালয়",
+"জৱাহৰলাল নেহৰু বিশ্ববিদ্যালয়"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম আই. আই. টি. কোনখন?",
+"e": "🇮🇳",
+"a": "আই. আই. টি. খড়গপুৰ",
+"o": [
+"আই. আই. টি. বম্বে",
+"আই. আই. টি. মাদ্ৰাজ",
+"আই. আই. টি. দিল্লী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম আই. আই. এম. কোনখন?",
+"e": "🇮🇳",
+"a": "আই. আই. এম. কলকাতা",
+"o": [
+"আই. আই. এম. আহমেদাবাদ",
+"আই. আই. এম. বেংগালুৰু",
+"আই. আই. এম. লক্ষ্ণৌ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম বেংক হিচাপে কোনটো প্ৰতিষ্ঠানক উল্লেখ কৰা হয়?",
+"e": "🇮🇳",
+"a": "বেংক অৱ হিন্দুস্তান",
+"o": [
+"ষ্টেট বেংক অৱ ইণ্ডিয়া",
+"পঞ্জাব নেচনেল বেংক",
+"বেংক অৱ বম্বে"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম বাণিজ্যিক বেংক যিটো ভাৰতীয়সকলে পৰিচালনা কৰিছিল কোনটো?",
+"e": "🇮🇳",
+"a": "অৱধ কমাৰ্চিয়েল বেংক",
+"o": [
+"বেংক অৱ হিন্দুস্তান",
+"ইম্পেৰিয়েল বেংক",
+"বেংক অৱ মাদ্ৰাজ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ডাক টিকট কোন প্ৰদেশত প্ৰকাশ পাইছিল?",
+"e": "🇮🇳",
+"a": "সিন্ধ",
+"o": [
+"বংগ",
+"মাদ্ৰাজ",
+"বম্বে"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম বাতৰি কাকত কোনখন?",
+"e": "🇮🇳",
+"a": "হিকীৰ বেংগল গেজেট",
+"o": [
+"দ্য হিন্দু",
+"অমৃতবাজাৰ পত্ৰিকা",
+"কেশৰী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ৰেডিঅ' সম্প্ৰচাৰ কোন চহৰত আৰম্ভ হৈছিল?",
+"e": "🇮🇳",
+"a": "মুম্বাই",
+"o": [
+"দিল্লী",
+"কলকাতা",
+"চেন্নাই"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম টেলিভিছন সম্প্ৰচাৰ ক'ত আৰম্ভ হৈছিল?",
+"e": "🇮🇳",
+"a": "দিল্লী",
+"o": [
+"মুম্বাই",
+"কলকাতা",
+"চেন্নাই"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ৰঙীন টেলিভিছন সম্প্ৰচাৰ কোন বছৰত আৰম্ভ হৈছিল?",
+"e": "🇮🇳",
+"a": "১৯৮২ চনত",
+"o": [
+"১৯৭৫ চনত",
+"১৯৮৫ চনত",
+"১৯৯১ চনত"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা সংবাদপত্ৰ সম্পাদক কোন আছিল?",
+"e": "🇮🇳",
+"a": "স্বৰ্ণকুমাৰী দেৱী",
+"o": [
+"সৰোজিনী নাইডু",
+"অমৃতা প্ৰীতম",
+"কমলা দাস"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা লোকসভা অধ্যক্ষ কোন আছিল?",
+"e": "🇮🇳",
+"a": "মীৰা কুমাৰ",
+"o": [
+"সুমিত্ৰা মহাজন",
+"প্ৰতিভা পাটিল",
+"সৰোজিনী নাইডু"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা কেন্দ্ৰীয় মন্ত্ৰী কোন আছিল?",
+"e": "🇮🇳",
+"a": "ৰাজকুমাৰী অমৃত কৌৰ",
+"o": [
+"ইন্দিৰা গান্ধী",
+"সৰোজিনী নাইডু",
+"সুচেতা কৃপলানী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা ৰাজ্যসভাৰ উপ-সভাপতি কোন আছিল?",
+"e": "🇮🇳",
+"a": "নাজমা হেপতুল্লা",
+"o": [
+"ভায়োলেট আলভা",
+"মাৰ্গাৰেট আলভা",
+"প্ৰতিভা পাটিল"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা উচ্চ ন্যায়ালয়ৰ ন্যায়াধীশ কোন আছিল?",
+"e": "🇮🇳",
+"a": "আন্না চাণ্ডী",
+"o": [
+"লীলা ছেঠ",
+"ফাতিমা বিবি",
+"ইন্দু মালহোত্ৰা"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা উচ্চ ন্যায়ালয়ৰ মুখ্য ন্যায়াধীশ কোন আছিল?",
+"e": "🇮🇳",
+"a": "লীলা ছেঠ",
+"o": [
+"আন্না চাণ্ডী",
+"ফাতিমা বিবি",
+"ৰুমা পাল"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা নোবেল বঁটা বিজয়ী কোন আছিল?",
+"e": "🇮🇳",
+"a": "মাদাৰ টেৰেছা",
+"o": [
+"অমৃত্য সেন",
+"মীৰা নাইৰ",
+"ইন্দিৰা গান্ধী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা জ্ঞানপীঠ বঁটা বিজয়ী কোন আছিল?",
+"e": "🇮🇳",
+"a": "আশাপূৰ্ণা দেৱী",
+"o": [
+"মহাশ্বেতা দেৱী",
+"অমৃতা প্ৰীতম",
+"মহাদেৱী বৰ্মা"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা ভাৰতৰত্ন বঁটা বিজয়ী কোন আছিল?",
+"e": "🇮🇳",
+"a": "ইন্দিৰা গান্ধী",
+"o": [
+"মাদাৰ টেৰেছা",
+"এম. এছ. সুব্বুলক্ষ্মী",
+"লতা মংগেশকৰ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা এছিয়ান গেমছ স্বৰ্ণ পদক বিজয়ী কোন?",
+"e": "🇮🇳",
+"a": "কমলজিৎ সান্ধু",
+"o": [
+"পি. টি. উষা",
+"মেৰী কম",
+"সাইনা নেহৱাল"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা অলিম্পিক পদক বিজয়ী কোন?",
+"e": "🇮🇳",
+"a": "কৰ্ণম মল্লেশ্বৰী",
+"o": [
+"পি. ভি. সিন্ধু",
+"সাইনা নেহৱাল",
+"মেৰী কম"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা বক্সিং বিশ্ব চেম্পিয়ন কোন?",
+"e": "🇮🇳",
+"a": "মেৰী কম",
+"o": [
+"সৰিতা দেৱী",
+"লভলিনা বৰগোহাঁই",
+"নিকহাত জাৰিন"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা গ্ৰেণ্ডমাষ্টাৰ কোন?",
+"e": "🇮🇳",
+"a": "ভিজয়ালক্ষ্মী সুব্বৰামন",
+"o": [
+"কোনেৰু হামপি",
+"হৰিকা দ্ৰোণাভল্লী",
+"তানিয়া সচদেৱ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম চেছ গ্ৰেণ্ডমাষ্টাৰ কোন?",
+"e": "🇮🇳",
+"a": "বিশ্বনাথন আনন্দ",
+"o": [
+"প্ৰজ্ঞানানন্দ",
+"দীপ সেনগুপ্ত",
+"বিদিত গুজৰাথী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ফৰ্মুলা ৱান চালক কোন?",
+"e": "🇮🇳",
+"a": "নাৰায়ণ কাৰ্তিকেয়ন",
+"o": [
+"কৰুন চাণ্ডক",
+"জেহান দাৰুৱালা",
+"অৰ্জুন মাইনি"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম পেৰালিম্পিক পদক বিজয়ী কোন?",
+"e": "🇮🇳",
+"a": "মুৰলীকান্ত পেটকাৰ",
+"o": [
+"দেৱেন্দ্ৰ ঝাঝাৰিয়া",
+"মাৰিয়াপ্পান থাংগাভেলু",
+"দীপা মালিক"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা পেৰালিম্পিক পদক বিজয়ী কোন?",
+"e": "🇮🇳",
+"a": "দীপা মালিক",
+"o": [
+"অৱনী লেখৰা",
+"ভাৱিনা পেটেল",
+"প্ৰীতি পাল"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা ক্ৰিকেট দলৰ অধিনায়ক কোন আছিল?",
+"e": "🇮🇳",
+"a": "শান্তা ৰংগস্বামী",
+"o": [
+"মিতালী ৰাজ",
+"ডায়েনা এডুলজি",
+"অঞ্জুম চোপ্ৰা"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা টেষ্ট ক্ৰিকেট বিজয়ী অধিনায়ক কোন আছিল?",
+"e": "🇮🇳",
+"a": "শান্তা ৰংগস্বামী",
+"o": [
+"মিতালী ৰাজ",
+"হৰমনপ্ৰীত কৌৰ",
+"ঝুলন গোস্বামী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা টি-২০ আন্তঃৰাষ্ট্ৰীয় অধিনায়ক কোন আছিল?",
+"e": "🇮🇳",
+"a": "ঝুলন গোস্বামী",
+"o": [
+"মিতালী ৰাজ",
+"হৰমনপ্ৰীত কৌৰ",
+"স্মৃতি মান্ধানা"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা ৰাষ্ট্ৰীয় সংগীত গায়িকা হিচাপে জনাজাত লতা মংগেশকৰৰ জন্ম ক'ত হৈছিল?",
+"e": "🇮🇳",
+"a": "ইন্দোৰ",
+"o": [
+"মুম্বাই",
+"পুনে",
+"নাগপুৰ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা যিয়ে ইংলিছ চেনেল সাঁতুৰি পাৰ হৈছিল?",
+"e": "🇮🇳",
+"a": "আৰতি সাহা",
+"o": [
+"বুলা চৌধুৰী",
+"মিহিৰ সেন",
+"প্ৰশান্ত কৰ্মকাৰ"
+]
+},
+{
+"q": "ইংলিছ চেনেল সাঁতুৰি পাৰ হোৱা প্ৰথম ভাৰতীয় পুৰুষ কোন?",
+"e": "🇮🇳",
+"a": "মিহিৰ সেন",
+"o": [
+"বিজয় হাজাৰে",
+"অৱতাৰ সিং",
+"ৰাকেশ শৰ্মা"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা যিয়ে সাতখন মহাদেশৰ সাতোটা সৰ্বোচ্চ শৃংগ আৰোহণ কৰিছিল?",
+"e": "🇮🇳",
+"a": "প্ৰেমলতা আগৰৱাল",
+"o": [
+"বচেন্দ্ৰী পাল",
+"সন্তোষ যাদৱ",
+"অৰুণিমা সিনহা"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা যিয়ে দুবাৰ এভাৰেষ্ট আৰোহণ কৰিছিল?",
+"e": "🇮🇳",
+"a": "সন্তোষ যাদৱ",
+"o": [
+"বচেন্দ্ৰী পাল",
+"অৰুণিমা সিনহা",
+"প্ৰেমলতা আগৰৱাল"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম ৰাষ্ট্ৰীয় ক্ৰীড়া দিৱস কোন খেলুৱৈৰ জন্মদিনত পালন কৰা হয়?",
+"e": "🇮🇳",
+"a": "মেজৰ ধ্যান চান্দ",
+"o": [
+"মিলখা সিং",
+"কপিল দেৱ",
+"সচিন তেণ্ডুলকাৰ"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা যিয়ে ১৯৮৪ চনত এভাৰেষ্ট আৰোহণ কৰিছিল?",
+"e": "🇮🇳",
+"a": "বচেন্দ্ৰী পাল",
+"o": [
+"সন্তোষ যাদৱ",
+"অৰুণিমা সিনহা",
+"প্ৰেমলতা আগৰৱাল"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা যিয়ে ২০০০ চনত অলিম্পিক পদক লাভ কৰিছিল?",
+"e": "🇮🇳",
+"a": "কৰ্ণম মল্লেশ্বৰী",
+"o": [
+"পি. টি. উষা",
+"সাইনা নেহৱাল",
+"পি. ভি. সিন্ধু"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা যিয়ে ২০১২ অলিম্পিকত বেডমিণ্টন পদক লাভ কৰিছিল?",
+"e": "🇮🇳",
+"a": "সাইনা নেহৱাল",
+"o": [
+"পি. ভি. সিন্ধু",
+"মিতালী ৰাজ",
+"মেৰী কম"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা যিয়ে ২০১৬ অলিম্পিকত বেডমিণ্টন ৰূপৰ পদক লাভ কৰিছিল?",
+"e": "🇮🇳",
+"a": "পি. ভি. সিন্ধু",
+"o": [
+"সাইনা নেহৱাল",
+"মেৰী কম",
+"কৰ্ণম মল্লেশ্বৰী"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা যিয়ে ২০২১ চনৰ অলিম্পিকত ৰূপৰ পদক লাভ কৰিছিল?",
+"e": "🇮🇳",
+"a": "মীৰাবাঈ চানু",
+"o": [
+"পি. ভি. সিন্ধু",
+"লভলিনা বৰগোহাঁই",
+"অৱনী লেখৰা"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা যিয়ে ২০২১ চনৰ অলিম্পিকত ব্ৰঞ্জৰ পদক লাভ কৰিছিল?",
+"e": "🇮🇳",
+"a": "লভলিনা বৰগোহাঁই",
+"o": [
+"মীৰাবাঈ চানু",
+"পি. ভি. সিন্ধু",
+"অৱনী লেখৰা"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা যিয়ে ২০২৪ চনৰ পেৰিছ অলিম্পিকত পদক লাভ কৰিছিল?",
+"e": "🇮🇳",
+"a": "মনু ভাকৰ",
+"o": [
+"পি. ভি. সিন্ধু",
+"মীৰাবাঈ চানু",
+"লভলিনা বৰগোহাঁই"
+]
+},
+{
+"q": "ভাৰতৰ প্ৰথম মহিলা যিয়ে ২০২৪ চনত এক অলিম্পিকত দুটা পদক লাভ কৰিছিল?",
+"e": "🇮🇳",
+"a": "মনু ভাকৰ",
+"o": [
+"পি. ভি. সিন্ধু",
+"অৱনী লেখৰা",
+"মীৰাবাঈ চানু"
+]
+}
+];
+/* প্ৰতিটো প্ৰশ্নত সঠিক উত্তৰ আৰু তিনিটা বিকল্প মিহলাই দেখুওৱা হয়। */
+const questions = quiz.map((item, index) => {
+  const options = [...item.o, item.a];
+  // প্ৰশ্ন অনুসৰি স্থিৰভাৱে বিকল্পৰ ক্ৰম মিহলোৱা
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (index * 17 + i * 13 + 7) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q: item.q, o: options, a: options.indexOf(item.a) };
+});
+const LEVELS=10,PER_LEVEL=10,STORAGE_KEY="bharotorProthomQuizProgress_v1";
+let saved={completed:[],best:{},inProgress:null};try{saved={...saved,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch(e){}
+let level=0,questionIndex=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){}}
+function sound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;let tones,type,volume,duration,spacing;if(kind==="correct"){tones=[523.25,659.25,783.99,1046.5];type="sine";volume=.13;duration=.23;spacing=.13}else if(kind==="wrong"){tones=[220,165];type="triangle";volume=.07;duration=.23;spacing=.08}else{tones=[587.33,880];type="sine";volume=.045;duration=.12;spacing=.045}tones.forEach((f,i)=>{const t=now+i*spacing,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.02)});setTimeout(()=>ctx.close(),1200)}catch(e){}}
+// কোমল টেপ-সাউন্ড: পেজৰ যিকোনো ঠাইত ক্লিক/টেপ কৰিলে বাজিব
+ document.addEventListener("click",()=>sound("tap"),true);
+function isUnlocked(n){return n===0||saved.completed.includes(n-1)}
+function renderLevels(){
+  $("levelScreen").style.display="flex";$("gameScreen").style.display="none";
+  const menu=$("levelMenu");menu.innerHTML="";
+  for(let i=0;i<LEVELS;i++){
+    const done=saved.completed.includes(i),unlocked=isUnlocked(i);
+    const b=document.createElement("button");
+    b.className="level-btn"+(done?" done":"")+(i===level?" current":"")+(!unlocked?" locked":"");
+    b.textContent=done?"✓ "+(i+1):(!unlocked?"🔒 ":"")+(i+1);
+    b.disabled=!unlocked;
+    if(unlocked)b.onclick=()=>startLevel(i);
+    menu.appendChild(b);
+  }
+  const next=saved.completed.length>=LEVELS? "সকলো ১০টা লেভেল সম্পূৰ্ণ হৈছে!":`লেভেল ${Math.min(LEVELS,saved.completed.length+1)} খোলা আছে`;
+  $("unlockNote").textContent=next;
+}
+function startLevel(n){
+  if(!isUnlocked(n))return;
+  level=n;questionIndex=0;score=0;answered=false;
+  saved.inProgress={level:n,index:0,score:0};save();
+  $("levelScreen").style.display="none";$("gameScreen").style.display="flex";
+  $("result").style.display="none";$("question").style.display="flex";
+  $("answers").style.display="grid";$("next").style.display="block";
+  $("backBtn").style.display="inline-block";
+  document.querySelector("#gameScreen .media").style.display="flex";
+  document.querySelector("#gameScreen .bottom").style.display="flex";
+  renderQuestion();
+}
+function renderQuestion(){answered=false;const gi=level*10+questionIndex,item=questions[gi];$("levelLabel").textContent=String(level+1);$("counter").textContent=`প্ৰশ্ন ${questionIndex+1} / 10`;$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("totalProgress").textContent=`মুঠ ${gi+1} / 100`;$("progressBar").style.width=(questionIndex/10*100)+"%";$("question").textContent=item.q;$("answers").innerHTML="";item.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)});$("next").disabled=true;$("next").classList.remove("ready");$("next").textContent=questionIndex===9?"লেভেল সম্পূৰ্ণ কৰক":"পৰৱৰ্তী প্ৰশ্ন"}
+function choose(choice){if(answered)return;answered=true;const correct=questions[level*10+questionIndex].a;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});if(choice===correct){score++;sound("correct")}else sound("wrong");$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("next").disabled=false;$("next").classList.add("ready");saved.inProgress={level,index:questionIndex,score};save()}
+$("next").onclick=()=>{if(!answered)return;if(questionIndex<9){questionIndex++;saved.inProgress={level,index:questionIndex,score};save();renderQuestion()}else completeLevel()};
+function completeLevel(){
+  const required=level+1;
+  const passed=score>=required;
+  saved.best[level]=Math.max(saved.best[level]||0,score);
+  if(passed&&!saved.completed.includes(level))saved.completed.push(level);
+  saved.inProgress=null;save();
+  $("progressBar").style.width="100%";
+  $("question").style.display="none";$("answers").style.display="none";
+  document.querySelector("#gameScreen .media").style.display="none";
+  document.querySelector("#gameScreen .bottom").style.display="none";
+  $("next").style.display="none";$("backBtn").style.display="none";
+  $("result").style.display="flex";
+  $("finalScore").textContent=`আপোনাৰ স্কোৰ: ${score} / 10`;
+  $("resultTitle").textContent=passed?"লেভেল সম্পূৰ্ণ!":"চেলেঞ্জ সম্পূৰ্ণ নহ'ল";
+  if(passed){
+    $("resultMessage").textContent=level===LEVELS-1
+      ?"অভিনন্দন! আপুনি সকলো ১০টা লেভেল জয় কৰিছে।"
+      :`আপুনি ${required}টা বা তাতকৈ অধিক শুদ্ধ উত্তৰ দিছে। এতিয়া লেভেল ${level+2} আনলক হৈছে।`;
+    $("retryLevel").style.display="none";
+  }else{
+    $("resultMessage").textContent=`এই লেভেল খুলিবলৈ কমেও ${required}টা শুদ্ধ উত্তৰ লাগিব। পুনৰ চেষ্টা কৰক!`;
+    $("retryLevel").style.display="inline-block";
+  }
+}
+$("backBtn").onclick=()=>{saved.inProgress=null;save();renderLevels()};
+$("retryLevel").onclick=()=>startLevel(level);
+$("toLevels").onclick=renderLevels;
+renderLevels();
+</script></body></html>

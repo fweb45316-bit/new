@@ -1,0 +1,941 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEC | PDF Book Library</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --blue:#3b82f6;
+  --cyan:#22d3ee;
+  --dark:#060b19;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:var(--dark);
+  color:white;
+}
+
+/* ANIMATED BACKGROUND */
+
+.background{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 15% 20%,#102d59 0%,transparent 45%),
+    radial-gradient(ellipse at 85% 80%,#142957 0%,transparent 45%),
+    #060b19;
+}
+
+.glow{
+  position:absolute;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  background:#2563eb;
+  filter:blur(110px);
+  opacity:.17;
+  animation:moveGlow 12s infinite alternate ease-in-out;
+}
+
+.glow.one{
+  top:5%;
+  left:-100px;
+}
+
+.glow.two{
+  bottom:0;
+  right:-100px;
+  background:#06b6d4;
+  animation-delay:3s;
+}
+
+@keyframes moveGlow{
+  from{transform:translate(0,0) scale(1);}
+  to{transform:translate(120px,70px) scale(1.35);}
+}
+
+.stars{
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 100%),
+    radial-gradient(2px 2px at 70% 20%,#fff 50%,transparent 100%),
+    radial-gradient(2px 2px at 40% 80%,#fff 50%,transparent 100%),
+    radial-gradient(2px 2px at 90% 65%,#fff 50%,transparent 100%),
+    radial-gradient(1px 1px at 60% 50%,#fff 50%,transparent 100%);
+  background-size:250px 250px;
+  opacity:.45;
+  animation:starMove 35s linear infinite;
+}
+
+@keyframes starMove{
+  from{transform:translateY(0);}
+  to{transform:translateY(-250px);}
+}
+
+/* HEADER */
+
+header{
+  height:65px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:rgba(10,20,42,.8);
+  border-bottom:1px solid rgba(96,165,250,.2);
+  backdrop-filter:blur(15px);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:23px;
+  font-weight:bold;
+  color:#60a5fa;
+}
+
+.logo-icon{
+  font-size:27px;
+  animation:bookFloat 3s ease-in-out infinite;
+}
+
+@keyframes bookFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+
+.header-label{
+  font-size:13px;
+  color:#9fb2d2;
+}
+
+/* MAIN LAYOUT */
+
+main{
+  width:100%;
+  height:calc(100dvh - 115px);
+  overflow:hidden;
+}
+
+#chaptersPage{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:15px 4% 10px;
+}
+
+/* HERO */
+
+.hero{
+  text-align:center;
+  flex-shrink:0;
+  padding:8px 10px 18px;
+  animation:fadeDown 1s ease both;
+}
+
+.hero-tag{
+  display:inline-block;
+  padding:7px 16px;
+  border:1px solid rgba(96,165,250,.4);
+  background:rgba(37,99,235,.13);
+  color:#93c5fd;
+  border-radius:30px;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
+
+.hero h1{
+  font-size:clamp(32px,5vw,54px);
+  font-weight:800;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,#fff,#60a5fa,#22d3ee,#fff);
+  background-size:250% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:shine 5s linear infinite;
+}
+
+@keyframes shine{
+  to{background-position:250% center;}
+}
+
+.hero p{
+  color:#a8b8d3;
+  margin-top:8px;
+  font-size:13px;
+  line-height:1.5;
+}
+
+@keyframes fadeDown{
+  from{opacity:0;transform:translateY(-20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* BOOK CARD */
+
+.book-card{
+  width:min(700px,100%);
+  flex-shrink:0;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,rgba(25,52,96,.95),rgba(12,24,49,.96));
+  border:1px solid rgba(96,165,250,.35);
+  border-radius:20px;
+  padding:16px 20px;
+  text-align:center;
+  box-shadow:0 12px 40px rgba(0,0,0,.25);
+  animation:cardAppear .8s .2s ease both;
+}
+
+.book-card::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  top:-60%;
+  left:-150%;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.09) 50%,transparent 60%);
+  transform:rotate(20deg);
+  animation:cardShine 7s infinite;
+}
+
+@keyframes cardShine{
+  0%,45%{left:-150%;}
+  75%,100%{left:150%;}
+}
+
+@keyframes cardAppear{
+  from{opacity:0;transform:translateY(20px) scale(.97);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+.book-cover{
+  font-size:43px;
+  margin-bottom:5px;
+  display:inline-block;
+  animation:bookFloat 4s ease-in-out infinite;
+}
+
+.book-card h2{
+  font-size:27px;
+  letter-spacing:2px;
+  margin-bottom:5px;
+}
+
+.book-card p{
+  color:#bdcce4;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.book-count{
+  display:inline-block;
+  margin-top:9px;
+  background:linear-gradient(90deg,#2563eb,#0891b2);
+  padding:7px 17px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+/* CHAPTER HEADING */
+
+.chapter-heading{
+  width:min(950px,100%);
+  flex-shrink:0;
+  margin:16px 0 11px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.chapter-heading h2{
+  font-size:20px;
+}
+
+.chapter-heading span{
+  color:#8ba4c8;
+  font-size:12px;
+}
+
+/* CHAPTER GRID */
+
+.chapter-list{
+  width:min(950px,100%);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  flex-shrink:0;
+}
+
+.chapter{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+  padding:14px;
+  background:rgba(16,29,53,.9);
+  border:1px solid rgba(96,165,250,.2);
+  border-radius:13px;
+  transition:all .3s ease;
+  animation:chapterAppear .65s ease both;
+}
+
+.chapter:nth-child(1){animation-delay:.1s;}
+.chapter:nth-child(2){animation-delay:.2s;}
+.chapter:nth-child(3){animation-delay:.3s;}
+.chapter:nth-child(4){animation-delay:.4s;}
+.chapter:nth-child(5){animation-delay:.5s;}
+.chapter:nth-child(6){animation-delay:.6s;}
+
+@keyframes chapterAppear{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.chapter:hover{
+  transform:translateY(-4px);
+  border-color:#60a5fa;
+  background:rgba(24,48,86,.95);
+  box-shadow:0 8px 25px rgba(37,99,235,.13);
+}
+
+.chapter-info{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+
+.pdf-icon{
+  width:40px;
+  height:40px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:rgba(239,68,68,.13);
+  font-size:21px;
+}
+
+.chapter-text{
+  min-width:0;
+}
+
+.chapter-text h3{
+  font-size:14px;
+  margin-bottom:6px;
+  overflow-wrap:anywhere;
+}
+
+.chapter-text small{
+  color:#91a6c7;
+  font-size:10px;
+}
+
+.open-btn{
+  border:0;
+  outline:none;
+  color:white;
+  background:linear-gradient(135deg,#2563eb,#0891b2);
+  border-radius:8px;
+  padding:10px 13px;
+  font-size:11px;
+  font-weight:bold;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:.3s;
+}
+
+.open-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 5px 18px rgba(37,99,235,.4);
+}
+
+/* PDF READER */
+
+#reader{
+  display:none;
+  width:100%;
+  height:100%;
+  padding:10px 3%;
+  overflow:hidden;
+}
+
+.back-btn{
+  padding:9px 15px;
+  border:1px solid #395780;
+  border-radius:8px;
+  background:#15294a;
+  color:white;
+  font-size:12px;
+  cursor:pointer;
+  margin-bottom:10px;
+}
+
+.back-btn:hover{
+  background:#254574;
+}
+
+.reader-box{
+  height:calc(100% - 42px);
+  overflow:hidden;
+  border:1px solid #30486b;
+  border-radius:12px;
+  background:#101a30;
+  display:flex;
+  flex-direction:column;
+}
+
+.reader-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-shrink:0;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:11px 15px;
+  background:#142442;
+}
+
+.reader-head h3{
+  font-size:14px;
+}
+
+.reader-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.reader-actions a,
+.reader-actions button{
+  border:0;
+  text-decoration:none;
+  background:#2563eb;
+  color:white;
+  border-radius:7px;
+  padding:9px 12px;
+  font-size:11px;
+  cursor:pointer;
+}
+
+#pdfViewer{
+  display:block;
+  width:100%;
+  flex:1;
+  min-height:0;
+  border:0;
+  background:#e5e7eb;
+}
+
+/* FOOTER */
+
+footer{
+  height:50px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:5px;
+  border-top:1px solid rgba(96,165,250,.15);
+  background:rgba(10,20,42,.75);
+  color:#91a4c4;
+  font-size:11px;
+}
+
+footer strong{
+  color:#60a5fa;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+  header{
+    height:55px;
+    padding:0 4%;
+  }
+
+  .logo{
+    font-size:18px;
+  }
+
+  .logo-icon{
+    font-size:22px;
+  }
+
+  .header-label{
+    font-size:10px;
+  }
+
+  main{
+    height:calc(100dvh - 95px);
+  }
+
+  #chaptersPage{
+    padding:10px 4% 8px;
+    justify-content:flex-start;
+  }
+
+  .hero{
+    padding:5px 5px 12px;
+  }
+
+  .hero-tag{
+    padding:5px 12px;
+    font-size:9px;
+    margin-bottom:6px;
+  }
+
+  .hero h1{
+    font-size:34px;
+  }
+
+  .hero p{
+    font-size:11px;
+    margin-top:5px;
+  }
+
+  .book-card{
+    padding:11px 10px;
+    border-radius:15px;
+  }
+
+  .book-cover{
+    font-size:32px;
+    margin-bottom:2px;
+  }
+
+  .book-card h2{
+    font-size:22px;
+    margin-bottom:3px;
+  }
+
+  .book-card p{
+    font-size:10px;
+  }
+
+  .book-count{
+    margin-top:6px;
+    padding:5px 12px;
+    font-size:10px;
+  }
+
+  .chapter-heading{
+    margin:12px 0 9px;
+  }
+
+  .chapter-heading h2{
+    font-size:16px;
+  }
+
+  .chapter-heading span{
+    font-size:10px;
+  }
+
+  .chapter-list{
+    grid-template-columns:1fr;
+    gap:7px;
+  }
+
+  .chapter{
+    padding:8px 10px;
+    border-radius:10px;
+  }
+
+  .pdf-icon{
+    width:32px;
+    height:32px;
+    font-size:17px;
+  }
+
+  .chapter-info{
+    gap:8px;
+  }
+
+  .chapter-text h3{
+    font-size:12px;
+    margin-bottom:3px;
+  }
+
+  .chapter-text small{
+    font-size:9px;
+  }
+
+  .open-btn{
+    padding:9px 10px;
+    font-size:10px;
+  }
+
+  #reader{
+    padding:7px 2%;
+  }
+
+  .reader-head{
+    padding:9px;
+  }
+
+  .reader-head h3{
+    font-size:12px;
+  }
+
+  .reader-actions a,
+  .reader-actions button{
+    padding:8px;
+    font-size:10px;
+  }
+
+  footer{
+    height:40px;
+    font-size:9px;
+  }
+}
+
+/* SHORT HEIGHT SCREEN */
+
+@media(max-height:650px){
+
+  .hero{
+    padding-top:3px;
+    padding-bottom:7px;
+  }
+
+  .hero-tag{
+    margin-bottom:4px;
+    padding:4px 12px;
+  }
+
+  .hero h1{
+    font-size:30px;
+  }
+
+  .hero p{
+    margin-top:3px;
+    font-size:11px;
+  }
+
+  .book-card{
+    padding:8px;
+  }
+
+  .book-cover{
+    font-size:27px;
+  }
+
+  .book-card h2{
+    font-size:21px;
+  }
+
+  .book-count{
+    margin-top:5px;
+    padding:5px 12px;
+  }
+
+  .chapter-heading{
+    margin:9px 0 7px;
+  }
+
+  .chapter{
+    padding:8px 10px;
+  }
+
+  .pdf-icon{
+    width:32px;
+    height:32px;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+
+@media(max-width:360px){
+
+  .logo{
+    font-size:16px;
+  }
+
+  .header-label{
+    font-size:9px;
+  }
+
+  .hero h1{
+    font-size:29px;
+  }
+
+  .chapter-text h3{
+    font-size:11px;
+  }
+
+  .open-btn{
+    padding:8px;
+    font-size:9px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND ANIMATION -->
+
+<div class="background">
+  <div class="stars"></div>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+</div>
+
+<!-- HEADER -->
+
+<header>
+  <div class="logo">
+    <span class="logo-icon">📚</span>
+    AEC LIBRARY
+  </div>
+  <div class="header-label">DIGITAL BOOK COLLECTION</div>
+</header>
+
+<main>
+
+<!-- CHAPTERS PAGE -->
+
+<section id="chaptersPage">
+
+  <div class="hero">
+    <div class="hero-tag">WELCOME TO YOUR LIBRARY</div>
+    <h1>AEC BOOK</h1>
+    <p>
+      Read your book chapter by chapter.<br>
+      Select any chapter to open its PDF.
+    </p>
+  </div>
+
+  <div class="book-card">
+    <div class="book-cover">📘</div>
+    <h2>AEC</h2>
+    <p>Assamese Environmental Course</p>
+    <div class="book-count">📄 6 PDF CHAPTERS</div>
+  </div>
+
+  <div class="chapter-heading">
+    <h2>📖 All Chapters</h2>
+    <span>6 Chapters Available</span>
+  </div>
+
+  <div class="chapter-list" id="chapterList"></div>
+
+</section>
+
+<!-- PDF READER PAGE -->
+
+<section id="reader">
+
+  <button class="back-btn" onclick="goBack()">
+    ← Back to Chapters
+  </button>
+
+  <div class="reader-box">
+
+    <div class="reader-head">
+      <h3 id="readerTitle">AEC PDF Reader</h3>
+
+      <div class="reader-actions">
+        <a id="downloadBtn" href="#" download>
+          ⬇ Download
+        </a>
+
+        <button onclick="openNewTab()">
+          ↗ New Tab
+        </button>
+      </div>
+    </div>
+
+    <iframe id="pdfViewer" title="AEC PDF Reader"></iframe>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <strong>AEC BOOK LIBRARY</strong>&nbsp; | &nbsp;© 2026 All Rights Reserved
+</footer>
+
+<script>
+
+// ==========================================
+// AEC CHAPTER PDF FILES
+// YAHAN APNI PDF FILES KE NAAM LIKHEIN
+// ==========================================
+
+const chapters = [
+
+  {
+    name:"Chapter 1",
+    subtitle:"AEC - Chapter 1 PDF",
+    pdf:"PDFs/AEC-Chapter-1.pdf"
+  },
+
+  {
+    name:"Chapter 2",
+    subtitle:"AEC - Chapter 2 PDF",
+    pdf:"PDFs/AEC-Chapter-2.pdf"
+  },
+
+  {
+    name:"Chapter 3",
+    subtitle:"AEC - Chapter 3 PDF",
+    pdf:"PDFs/AEC-Chapter-3.pdf"
+  },
+
+  {
+    name:"Chapter 4",
+    subtitle:"AEC - Chapter 4 PDF",
+    pdf:"PDFs/AEC-Chapter-4.pdf"
+  },
+
+  {
+    name:"Chapter 5",
+    subtitle:"AEC - Chapter 5 PDF",
+    pdf:"PDFs/AEC-Chapter-5.pdf"
+  },
+
+  {
+    name:"Chapter 6",
+    subtitle:"AEC - Chapter 6 PDF",
+    pdf:"PDFs/AEC-Chapter-6.pdf"
+  }
+
+];
+
+// ==========================================
+// DISPLAY CHAPTERS
+// ==========================================
+
+const chapterList = document.getElementById("chapterList");
+
+chapters.forEach((chapter,index)=>{
+
+  const item = document.createElement("div");
+  item.className = "chapter";
+
+  const info = document.createElement("div");
+  info.className = "chapter-info";
+
+  const icon = document.createElement("div");
+  icon.className = "pdf-icon";
+  icon.textContent = "📕";
+
+  const textBox = document.createElement("div");
+  textBox.className = "chapter-text";
+
+  const title = document.createElement("h3");
+  title.textContent = chapter.name;
+
+  const subtitle = document.createElement("small");
+  subtitle.textContent = chapter.subtitle;
+
+  textBox.appendChild(title);
+  textBox.appendChild(subtitle);
+
+  info.appendChild(icon);
+  info.appendChild(textBox);
+
+  const button = document.createElement("button");
+  button.className = "open-btn";
+  button.textContent = "Open PDF ↗";
+
+  button.addEventListener("click",()=>{
+    openPDF(chapter);
+  });
+
+  item.appendChild(info);
+  item.appendChild(button);
+
+  chapterList.appendChild(item);
+
+});
+
+// ==========================================
+// OPEN SELECTED PDF
+// ==========================================
+
+let currentPDF = "";
+
+function openPDF(chapter){
+
+  currentPDF = chapter.pdf;
+
+  document.getElementById("chaptersPage").style.display="none";
+
+  document.getElementById("reader").style.display="block";
+
+  document.getElementById("readerTitle").textContent=chapter.name;
+
+  document.getElementById("pdfViewer").src=chapter.pdf;
+
+  document.getElementById("downloadBtn").href=chapter.pdf;
+
+}
+
+// ==========================================
+// BACK TO CHAPTERS
+// ==========================================
+
+function goBack(){
+
+  document.getElementById("reader").style.display="none";
+
+  document.getElementById("chaptersPage").style.display="flex";
+
+  document.getElementById("pdfViewer").src="";
+
+  currentPDF="";
+
+}
+
+// ==========================================
+// OPEN PDF IN NEW TAB
+// ==========================================
+
+function openNewTab(){
+
+  if(currentPDF){
+    window.open(currentPDF,"_blank");
+  }
+
+}
+
+</script>
+
+</body>
+</html>

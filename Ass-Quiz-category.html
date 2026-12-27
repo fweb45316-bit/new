@@ -1,0 +1,1153 @@
+
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বাপুজী কুইজ</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f1edff;
+  font-family: Arial, sans-serif;
+  padding: 8px;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 14px;
+}
+
+.box {
+  height: 145px;
+  border: 5px solid black;
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.box img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.box1 { background: linear-gradient(135deg,#00bcd4,#2196f3); }
+.box1 img {
+  width:125%;
+  height:125%;
+  left:-12.5%;
+  top:-5%;
+  object-fit:cover;
+}
+
+.box2 { background: linear-gradient(135deg,#f8bbd0,#e91e63); }
+.box2 img {
+  width:94%;
+  height:90%;
+  left:3%;
+  bottom:0;
+  object-fit:fill;
+}
+
+.box3 { background: linear-gradient(135deg,#80cbc4,#009688); }
+.box3 img { height:115%; object-fit:cover; }
+
+.box4 { background: linear-gradient(135deg,#ffcc80,#ff9800); }
+.box4 img { height:115%; object-fit:cover; }
+
+.box5 { background: linear-gradient(135deg,#ce93d8,#7b1fa2); }
+.box6 { background: linear-gradient(135deg,#fff59d,#fbc02d); }
+.box7 { background: linear-gradient(135deg,#a5d6a7,#4caf50); }
+.box8 { background: linear-gradient(135deg,#ffccbc,#ff5722); }
+.box9 { background: linear-gradient(135deg,#b3e5fc,#03a9f4); }
+.box10 { background: linear-gradient(135deg,#f8bbd0,#e91e63); }
+.box11 { background: linear-gradient(135deg,#c5cae9,#3f51b5); }
+.box12 { background: linear-gradient(135deg,#dcedc8,#8bc34a); }
+.box13 { background: linear-gradient(135deg,#ffe0b2,#ff9800); }
+.box14 { background: linear-gradient(135deg,#e1bee7,#ab47bc); }
+.box15 { background: linear-gradient(135deg,#b2dfdb,#009688); }
+.box16 { background: linear-gradient(135deg,#ffcdd2,#f44336); }
+.box17 { background: linear-gradient(135deg,#bbdefb,#2196f3); }
+.box18 { background: linear-gradient(135deg,#f0f4c3,#cddc39); }
+.box19 { background: linear-gradient(135deg,#d1c4e9,#673ab7); }
+.box20 { background: linear-gradient(135deg,#ffecb3,#ffc107); }
+.box21 { background: linear-gradient(135deg,#c8e6c9,#66bb6a); }
+.box22 { background: linear-gradient(135deg,#f3e5f5,#ce93d8); }
+.box23 { background: linear-gradient(135deg,#b2ebf2,#00acc1); }
+.box24 { background: linear-gradient(135deg,#ffccbc,#ff7043); }
+
+.box5 img,.box6 img,.box7 img,
+.box8 img,.box9 img,.box10 img,
+.box11 img,.box12 img,.box13 img,
+.box14 img,.box15 img,.box16 img,
+.box17 img,.box18 img,.box19 img,
+.box20 img,.box21 img,.box22 img,
+.box23 img,.box24 img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+}
+
+.box6 img { z-index:1; }
+
+.singing-rays {
+  position:absolute;
+  width:160%;
+  height:160%;
+  top:-65%;
+  left:-30%;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(
+    to bottom,
+    rgba(255,255,255,.05),
+    rgba(255,255,180,.45),
+    transparent
+  );
+  clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);
+  transform-origin:50% 0;
+  animation:rayMove 3s ease-in-out infinite alternate;
+}
+
+@keyframes rayMove {
+  from { transform:rotate(-22deg); }
+  to { transform:rotate(22deg); }
+}
+
+.weather-cloud {
+  position:absolute;
+  width:38px;
+  height:13px;
+  background:#455a64;
+  border-radius:20px;
+  top:17px;
+  z-index:4;
+  box-shadow:0 2px 5px rgba(0,0,0,.3);
+}
+
+.weather-cloud::before {
+  content:"";
+  position:absolute;
+  width:17px;
+  height:17px;
+  background:#455a64;
+  border-radius:50%;
+  top:-9px;
+  left:6px;
+}
+
+.weather-cloud::after {
+  content:"";
+  position:absolute;
+  width:21px;
+  height:21px;
+  background:#455a64;
+  border-radius:50%;
+  top:-12px;
+  right:5px;
+}
+
+.cloud-one {
+  left:18%;
+  animation:cloudOneMove 3s ease-in-out infinite alternate;
+}
+
+.cloud-two {
+  right:18%;
+  top:23px;
+  transform:scale(.85);
+  animation:cloudTwoMove 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes cloudOneMove {
+  from { margin-left:-3px; }
+  to { margin-left:5px; }
+}
+
+@keyframes cloudTwoMove {
+  from { margin-right:-3px; }
+  to { margin-right:5px; }
+}
+
+.rain-layer {
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  overflow:hidden;
+  background:repeating-linear-gradient(
+    105deg,
+    transparent 0px,
+    transparent 12px,
+    rgba(255,255,255,.75) 13px,
+    transparent 15px,
+    transparent 25px
+  );
+  background-size:35px 55px;
+  animation:rainFall .45s linear infinite;
+  opacity:.8;
+}
+
+@keyframes rainFall {
+  from { background-position:0 0; }
+  to { background-position:-10px 55px; }
+}
+
+.lightning {
+  position:absolute;
+  top:43px;
+  width:13px;
+  height:32px;
+  background:#fffde7;
+  clip-path:polygon(
+    55% 0,100% 0,65% 42%,
+    100% 42%,15% 100%,35% 55%,0 55%
+  );
+  z-index:5;
+  filter:drop-shadow(0 0 7px yellow);
+  opacity:0;
+  animation:lightningFlash 3s infinite;
+}
+
+.lightning-one { left:29%; }
+.lightning-two { right:29%; animation-delay:1.5s; }
+
+@keyframes lightningFlash {
+  0%,35%,38%,42%,100% { opacity:0; }
+  36%,37%,40%,41% { opacity:1; }
+}
+
+/* MAIN BUTTONS */
+
+.quiz-button {
+  display:block;
+  width:100%;
+  height:40px;
+  margin-top:0;
+  background:linear-gradient(135deg,#ff80ab,#ec407a);
+  border:3px solid black;
+  border-radius:15px;
+  color:white;
+  font-size:23px;
+  font-weight:bold;
+  box-shadow:0 3px 5px rgba(0,0,0,.4);
+  cursor:pointer;
+  position:relative;
+  z-index:2;
+}
+
+/* POPUP OVERLAY */
+
+.popup-overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.68);
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+/* POPUP BOX */
+
+.quiz-popup {
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  border:6px solid #a64be8;
+  border-radius:35px;
+  padding:35px 22px;
+  text-align:center;
+  box-shadow:0 10px 40px rgba(0,0,0,.3);
+  animation:popupShow .3s ease;
+}
+
+@keyframes popupShow {
+  from {
+    transform:scale(.7);
+    opacity:0;
+  }
+  to {
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+.popup-title {
+  color:#7925c9;
+  font-size:35px;
+  font-weight:bold;
+  margin-bottom:25px;
+}
+
+.popup-question {
+  font-size:24px;
+  font-weight:bold;
+  margin-bottom:12px;
+  color:#222;
+}
+
+.popup-subtitle {
+  color:#888;
+  font-size:17px;
+  margin-bottom:35px;
+}
+
+.popup-option {
+  width:100%;
+  border:none;
+  border-radius:22px;
+  padding:19px 10px;
+  color:white;
+  font-size:27px;
+  cursor:pointer;
+  margin-bottom:18px;
+  transition:transform .2s;
+}
+
+.popup-option:active {
+  transform:scale(.96);
+}
+
+.popup-quiz {
+  background:linear-gradient(120deg,#2196f3,#673ab7);
+}
+
+.popup-test {
+  background:linear-gradient(120deg,#ff9800,#f44336);
+}
+
+.popup-option small {
+  display:block;
+  font-size:17px;
+  margin-top:8px;
+}
+
+.popup-close {
+  margin-top:12px;
+  background:#eee;
+  border:none;
+  border-radius:18px;
+  padding:15px 35px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+@media(max-width:400px) {
+  .box {
+    height:125px;
+    border:4px solid black;
+    border-radius:23px;
+  }
+
+  .container { gap:10px; }
+
+  .quiz-button {
+    height:34px;
+    font-size:19px;
+    border:2px solid black;
+  }
+
+  .quiz-popup {
+    padding:28px 17px;
+    border-radius:30px;
+  }
+
+  .popup-title { font-size:30px; }
+  .popup-question { font-size:21px; }
+  .popup-option { font-size:24px; }
+}
+
+
+/* ===== PC / LAPTOP RESPONSIVE DESIGN =====
+   Mobile layout above is intentionally left unchanged. */
+@media (min-width: 768px) {
+  body {
+    padding: 24px;
+  }
+
+  .container {
+    width: min(100%, 1500px);
+    margin: 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+  }
+
+  /* Give each quiz tile enough space on wider screens. */
+  .container > div {
+    min-width: 0;
+  }
+
+  .box {
+    width: 100%;
+    height: clamp(210px, 20vw, 290px);
+    border-width: 5px;
+    border-radius: 26px;
+  }
+
+  /* On PC, display the complete artwork instead of cropping it. */
+  .box img,
+  .box1 img,
+  .box2 img,
+  .box3 img,
+  .box4 img,
+  .box5 img,
+  .box6 img,
+  .box7 img,
+  .box8 img,
+  .box9 img,
+  .box10 img,
+  .box11 img,
+  .box12 img,
+  .box13 img,
+  .box14 img,
+  .box15 img,
+  .box16 img,
+  .box17 img,
+  .box18 img,
+  .box19 img,
+  .box20 img,
+  .box21 img,
+  .box22 img,
+  .box23 img,
+  .box24 img {
+    width: 100%;
+    height: 100%;
+    left: 0;
+    right: auto;
+    top: 0;
+    bottom: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .quiz-button {
+    min-height: 54px;
+    height: auto;
+    padding: 8px 10px;
+    margin-top: 5px;
+    font-size: clamp(17px, 1.35vw, 22px);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep popups comfortable on laptop and desktop screens. */
+  .quiz-popup {
+    width: min(92vw, 520px);
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 36px 30px;
+  }
+
+  .popup-title {
+    font-size: clamp(28px, 2.4vw, 36px);
+    line-height: 1.35;
+  }
+
+  .popup-question {
+    font-size: clamp(21px, 1.8vw, 26px);
+  }
+
+  .popup-option {
+    font-size: clamp(22px, 1.8vw, 27px);
+  }
+}
+
+/* Large PC monitors: use five balanced columns. */
+@media (min-width: 1400px) {
+  .container {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+  }
+
+  .box {
+    height: 270px;
+  }
+}
+
+/* Smaller laptop / tablet landscape: two columns, with larger artwork. */
+@media (min-width: 600px) and (max-width: 767px) {
+  body {
+    padding: 14px;
+  }
+
+  .container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .box {
+    height: 190px;
+  }
+
+  .quiz-button {
+    height: auto;
+    min-height: 46px;
+    padding: 6px 8px;
+    font-size: 19px;
+  }
+}
+
+
+/* BHUPEN HAZARIKA POPUP - integrated into this file */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.bh-popup-overlay {
+    display: none; /* Hidden until ভূপেন হাজৰিকা button is tapped */
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 23, 30, 0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 9999;
+}
+
+.bh-popup-box {
+    width: 100%;
+    max-width: 320px;
+    background: white;
+    border: 5px solid #a64bea;
+    border-radius: 25px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    animation: popupShow 0.4s ease;
+}
+
+@keyframes popupShow {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.bh-popup-title {
+    color: #7628c5;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.bh-popup-question {
+    font-size: 19px;
+    color: #222;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.bh-popup-subtitle {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 27px;
+}
+
+.bh-quiz-btn {
+    width: 100%;
+    border: none;
+    border-radius: 17px;
+    padding: 15px 8px;
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+    margin-bottom: 13px;
+    transition: 0.2s;
+}
+
+.bh-quiz-btn:active {
+    transform: scale(0.96);
+}
+
+.bh-quiz-btn small {
+    display: block;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.bh-quiz-normal {
+    background: linear-gradient(110deg, #2798e9, #6335b8);
+}
+
+.bh-quiz-test {
+    background: linear-gradient(110deg, #ff9900, #f04435);
+}
+
+.bh-close-btn {
+    border: none;
+    background: #eeeeee;
+    color: #222;
+    padding: 10px 25px;
+    border-radius: 15px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 7px;
+}
+
+.bh-close-btn:active {
+    background: #dddddd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div>
+    <div class="box box1">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/885e8c37-b7bf-4766-8dc0-586899e50cd6.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz1()">বাপুজী কুইজ</button>
+  </div>
+
+  <div>
+    <div class="box box2">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/4def9ab8-64e7-44ac-a0ed-eaefa5733f2d.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz2()">জৱাহৰলাল কুইজ</button>
+  </div>
+
+  <div>
+    <div class="box box3">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/feb6c428-8471-4ea1-a0f1-8e21df6b91e4.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz3()">মিছাইল মেন</button>
+  </div>
+
+  <div>
+    <div class="box box4">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/c52a540a-2257-4ff0-9aae-9c6a981f492c.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz4()">ভূপেন হাজৰিকা</button>
+  </div>
+
+  <div>
+    <div class="box box5">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/4fa90f97-2451-4295-8928-eea62a696983.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz5()">বিষ্ণু প্ৰসাদ ৰাভা</button>
+  </div>
+
+  <div>
+    <div class="box box6">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/73453b50-6c81-4692-b716-317f3be86ab7.png">
+      <div class="singing-rays"></div>
+    </div>
+    <button class="quiz-button" onclick="openQuiz6()">জুবিন গাৰ্গ</button>
+  </div>
+
+  <div>
+    <div class="box box7">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/f079302c-be6b-471f-813d-7bcccadf18a1.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz7()">কুইজ ৭</button>
+  </div>
+
+  <div>
+    <div class="box box8">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/1fcc4a34-8d8a-49b0-84e1-3690ae3d49ae.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz8()">অসম কুইজ</button>
+  </div>
+
+  <div>
+    <div class="box box9">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/590150ac-f66c-4b24-90c4-8e954aded94d.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz9()">ভাৰত কুইজ</button>
+  </div>
+
+  <div>
+    <div class="box box10">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/41c61e27-f838-4817-919e-fecdd0f82522.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz10()">ট্ৰফী</button>
+  </div>
+
+  <div>
+    <div class="box box11">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/8645d329-62bc-4db3-ab46-b7e09e4a8c11.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz11()">কুইজ ১১</button>
+  </div>
+
+  <div>
+    <div class="box box12">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/35ab730b-07fa-4308-8e60-ae8715386ab6.png">
+      <div class="weather-cloud cloud-one"></div>
+      <div class="weather-cloud cloud-two"></div>
+      <div class="lightning lightning-one"></div>
+      <div class="lightning lightning-two"></div>
+      <div class="rain-layer"></div>
+    </div>
+    <button class="quiz-button" onclick="openQuiz12()">কুইজ ১২</button>
+  </div>
+
+  <div>
+    <div class="box box13">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/1f9c6e5c-f3e6-45d1-904a-1bdff63c61ed.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz13()">কুইজ ১৩</button>
+  </div>
+
+  <div>
+    <div class="box box14">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/9d6da65d-643f-461c-b830-86efdcc1cfdb.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz14()">কুইজ ১৪</button>
+  </div>
+
+  <div>
+    <div class="box box15">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/0847b60f-f421-4d2e-aa77-a42bd1c5bf76.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz15()">কুইজ ১৫</button>
+  </div>
+
+  <div>
+    <div class="box box16">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/afbfc788-021f-4e9f-91b2-aeb4532a1b15.png">
+    </div>
+    <button class="quiz-button" onclick="openHistory()">History</button>
+  </div>
+
+  <div>
+    <div class="box box17">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/86787edd-b39e-49c2-9210-5478205aadc0.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz17()">কুইজ ১৭</button>
+  </div>
+
+  <div>
+    <div class="box box18">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/8f5fcb88-f26b-4aae-97cf-adaf71a78736.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz18()">কুইজ ১৮</button>
+  </div>
+
+  <div>
+    <div class="box box19">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/d7465e67-73a0-4ab0-8308-16418581084e.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz19()">কুইজ ১৯</button>
+  </div>
+
+  <div>
+    <div class="box box20">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/911cefa6-8c33-46ec-a936-91d19f08449e.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz20()">কুইজ ২০</button>
+  </div>
+
+  <div>
+    <div class="box box21">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/d50e41b8-91ae-4792-b0b6-831f8a2da2b9.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz21()">কুইজ ২১</button>
+  </div>
+
+  <div>
+    <div class="box box22">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/c15672e9-33b4-4f4c-a631-d4d6dcb54bca.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz22()">কুইজ ২২</button>
+  </div>
+
+  <div>
+    <div class="box box23">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/87776c01-1823-431b-813d-de38a807a686.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz23()">কুইজ ২৩</button>
+  </div>
+
+  <div>
+    <div class="box box24">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/9a9bfadc-fbb7-4330-b7ff-f1d3652d10e4.png">
+    </div>
+    <button class="quiz-button" onclick="openQuiz24()">কুইজ ২৪</button>
+  </div>
+
+</div>
+
+<!-- BAPUJI POPUP -->
+
+<div class="popup-overlay" id="quizPopup">
+  <div class="quiz-popup">
+
+    <div class="popup-title">বাপুজী কুইজ</div>
+
+    <div class="popup-question">
+      আপুনি কি পঢ়িব বিচাৰে?
+    </div>
+
+    <div class="popup-subtitle">
+      Choose your quiz option
+    </div>
+
+    <button class="popup-option popup-quiz"
+      onclick="openNormalQuiz()">
+      📚 Quiz
+      <small>সাধাৰণ কুইজ পঢ়ক</small>
+    </button>
+
+    <button class="popup-option popup-test"
+      onclick="openQuizTest()">
+      📝 Quiz Test
+      <small>নিজৰ জ্ঞান পৰীক্ষা কৰক</small>
+    </button>
+
+    <button class="popup-close"
+      onclick="closeQuizPopup()">
+      ✕ Close
+    </button>
+
+  </div>
+</div>
+
+<!-- JAWAHARLAL NEHRU POPUP -->
+<div class="popup-overlay" id="nehruPopup">
+  <div class="quiz-popup">
+    <div class="popup-title">জৱাহৰলাল নেহৰু কুইজ</div>
+    <div class="popup-question">আপুনি কি পঢ়িব বিচাৰে?</div>
+    <div class="popup-subtitle">Choose your quiz option</div>
+
+    <button class="popup-option popup-quiz" onclick="openNehruNormal()">
+      📚 Quiz
+      <small>সাধাৰণ কুইজ পঢ়ক</small>
+    </button>
+
+    <button class="popup-option popup-test" onclick="openNehruTest()">
+      📝 Quiz Test
+      <small>নিজৰ জ্ঞান পৰীক্ষা কৰক</small>
+    </button>
+
+    <button class="popup-close" onclick="closeNehruPopup()">✕ Close</button>
+  </div>
+</div>
+
+<!-- ZUBEEN GARG POPUP -->
+
+<div class="popup-overlay" id="zubPopup">
+  <div class="quiz-popup">
+
+    <div class="popup-title">জুবিন গাৰ্গ</div>
+
+    <div class="popup-question">
+      আপুনি কি পঢ়িব বিচাৰে?
+    </div>
+
+    <div class="popup-subtitle">
+      Choose your quiz option
+    </div>
+
+    <button class="popup-option popup-quiz"
+      onclick="openZubNormal()">
+      📚 Quiz
+      <small>সাধাৰণ কুইজ পঢ়ক</small>
+    </button>
+
+    <button class="popup-option popup-test"
+      onclick="openZubTest()">
+      📝 Quiz Test
+      <small>নিজৰ জ্ঞান পৰীক্ষা কৰক</small>
+    </button>
+
+    <button class="popup-close"
+      onclick="closeZubPopup()">
+      ✕ Close
+    </button>
+
+  </div>
+</div>
+
+
+<!-- ভূপেন হাজৰিকা integrated popup -->
+
+
+<div class="bh-popup-overlay" id="bhPopup">
+
+    <div class="bh-popup-box">
+
+        <h1 class="bh-popup-title">ভূপেন হাজৰিকা</h1>
+
+        <h2 class="bh-popup-question">
+            আপুনি কি পঢ়িব বিচাৰে?
+        </h2>
+
+        <p class="bh-popup-subtitle">
+            Choose your quiz option
+        </p>
+
+        <button class="bh-quiz-btn bh-quiz-normal"
+        onclick="selectBhQuiz('Quiz')">
+            📚 Quiz
+            <small>সাধাৰণ কুইজ পঢ়ক</small>
+        </button>
+
+        <button class="bh-quiz-btn bh-quiz-test"
+        onclick="selectBhQuiz('Quiz Test')">
+            📝 Quiz Test
+            <small>নিজৰ জ্ঞান পৰীক্ষা কৰক</small>
+        </button>
+
+        <button class="bh-close-btn" onclick="closeBhPopup()">
+            ✕ Close
+        </button>
+
+    </div>
+</div>
+
+<!-- আলাদা ২০টা বাটনৰ বাবে ডাইনামিক POPUP -->
+<div class="popup-overlay" id="otherQuizPopup">
+  <div class="quiz-popup">
+    <div class="popup-title" id="otherPopupTitle">কুইজ</div>
+    <div class="popup-question">আপুনি কি পঢ়িব বিচাৰে?</div>
+    <div class="popup-subtitle">Choose your quiz option</div>
+    <button class="popup-option popup-quiz" onclick="chooseOtherQuiz('Quiz')">
+      📚 Quiz
+      <small>সাধাৰণ কুইজ পঢ়ক</small>
+    </button>
+    <button class="popup-option popup-test" onclick="chooseOtherQuiz('Quiz Test')">
+      📝 Quiz Test
+      <small>নিজৰ জ্ঞান পৰীক্ষা কৰক</small>
+    </button>
+    <button class="popup-close" onclick="closeOtherQuizPopup()">✕ Close</button>
+  </div>
+</div>
+
+<script>
+function closePopup() {
+    document.getElementById("quizPopup").style.display = "none";
+}
+
+function selectQuiz(option) {
+    alert(option + " selected!");
+}
+</script>
+
+
+<script>
+
+// BAPUJI POPUP
+function openQuiz1() {
+  document.getElementById("quizPopup").style.display = "flex";
+}
+
+function closeQuizPopup() {
+  document.getElementById("quizPopup").style.display = "none";
+}
+
+function openNormalQuiz() {
+  closeQuizPopup();
+}
+
+function openQuizTest() {
+  window.location.href = "বাপুজী-কুইজtest.html";
+}
+
+// ZUBEEN GARG POPUP
+function openQuiz6() {
+  document.getElementById("zubPopup").style.display = "flex";
+}
+
+function closeZubPopup() {
+  document.getElementById("zubPopup").style.display = "none";
+}
+
+// ZUBEEN NORMAL QUIZ
+function openZubNormal() {
+  window.location.href = "m.html";
+}
+
+// ZUBEEN QUIZ TEST
+function openZubTest() {
+  window.location.href = "জুবিন-গাৰ্গ-কুইজtest.html";
+}
+
+// CLICK OUTSIDE BAPUJI POPUP TO CLOSE
+document.getElementById("quizPopup").addEventListener("click", function(e) {
+  if (e.target === this) {
+    closeQuizPopup();
+  }
+});
+
+// CLICK OUTSIDE NEHRU POPUP TO CLOSE
+document.getElementById("nehruPopup").addEventListener("click", function(e) {
+  if (e.target === this) {
+    closeNehruPopup();
+  }
+});
+
+// CLICK OUTSIDE ZUBEEN POPUP TO CLOSE
+document.getElementById("zubPopup").addEventListener("click", function(e) {
+  if (e.target === this) {
+    closeZubPopup();
+  }
+});
+
+// OTHER BUTTON FUNCTIONS
+function openQuiz2() {
+  document.getElementById("nehruPopup").style.display = "flex";
+}
+
+function closeNehruPopup() {
+  document.getElementById("nehruPopup").style.display = "none";
+}
+
+// The destination filenames can be connected when they are provided.
+function openNehruNormal() {
+  alert("জৱাহৰলাল নেহৰু Quiz selected!");
+}
+
+function openNehruTest() {
+  window.location.href = "জৱাহৰলাল-নেহৰুtest.html";
+}
+function openQuiz3() { openOtherQuizPopup("মিছাইল মেন"); }
+function openQuiz4() {
+  document.getElementById("bhPopup").style.display = "flex";
+}
+
+function closeBhPopup() {
+  document.getElementById("bhPopup").style.display = "none";
+}
+
+function selectBhQuiz(option) {
+  closeBhPopup();
+
+  if (option === "Quiz Test") {
+    // Open the test HTML file in the same website folder.
+    window.location.href = "ভূপেন-হাজৰিকাtest.html";
+    return;
+  }
+
+  alert(option + " selected!");
+}
+
+document.getElementById("bhPopup").addEventListener("click", function(e) {
+  if (e.target === this) closeBhPopup();
+});
+function openQuiz5() { openOtherQuizPopup("বিষ্ণু প্ৰসাদ ৰাভা"); }
+function openQuiz7() { openOtherQuizPopup("কুইজ ৭"); }
+function openQuiz8() { openOtherQuizPopup("অসম কুইজ"); }
+function openQuiz9() { openOtherQuizPopup("ভাৰত কুইজ"); }
+function openQuiz10() { openOtherQuizPopup("ট্ৰফী"); }
+function openQuiz11() { openOtherQuizPopup("কুইজ ১১"); }
+function openQuiz12() { openOtherQuizPopup("কুইজ ১২"); }
+function openQuiz13() { openOtherQuizPopup("কুইজ ১৩"); }
+function openQuiz14() { openOtherQuizPopup("কুইজ ১৪"); }
+function openQuiz15() { openOtherQuizPopup("কুইজ ১৫"); }
+function openHistory() { openOtherQuizPopup("History"); }
+function openQuiz17() { openOtherQuizPopup("কুইজ ১৭"); }
+function openQuiz18() { openOtherQuizPopup("কুইজ ১৮"); }
+function openQuiz19() { openOtherQuizPopup("কুইজ ১৯"); }
+function openQuiz20() { openOtherQuizPopup("কুইজ ২০"); }
+function openQuiz21() { openOtherQuizPopup("কুইজ ২১"); }
+function openQuiz22() { openOtherQuizPopup("কুইজ ২২"); }
+function openQuiz23() { openOtherQuizPopup("কুইজ ২৩"); }
+function openQuiz24() { openOtherQuizPopup("কুইজ ২৪"); }
+
+
+// OTHER 20 BUTTONS: each button opens a popup with its own title.
+function openOtherQuizPopup(title) {
+  document.getElementById("otherPopupTitle").textContent = title;
+  document.getElementById("otherQuizPopup").style.display = "flex";
+}
+
+function closeOtherQuizPopup() {
+  document.getElementById("otherQuizPopup").style.display = "none";
+}
+
+/* POPUP QUIZ TEST FILE MAPPING */
+
+// SPECIAL POPUPS
+// বাপুজী কুইজ       -> বাপুজী-কুইজtest.html
+// জৱাহৰলাল কুইজ     -> জৱাহৰলাল-নেহৰুtest.html
+// ভূপেন হাজৰিকা     -> ভূপেন-হাজৰিকাtest.html
+
+// OTHER POPUPS
+// মিছাইল মেন        -> মিছাইল মেন.html
+// বিষ্ণু প্ৰসাদ ৰাভা -> বিষ্ণু প্ৰসাদ ৰাভা.html
+// কুইজ ৭            -> কুইজ ৭.html
+// ভাৰত কুইজ         -> ভাৰত কুইজ.html
+// কুইজ ১৭           -> কুইজ ১৭.html
+// কুইজ ২০           -> কুইজ ২০.html
+// কুইজ ২৪           -> কুইজ ২৪.html
+
+function chooseOtherQuiz(option) {
+  const quizTitle = document.getElementById("otherPopupTitle").textContent.trim();
+  closeOtherQuizPopup();
+
+  if (option === "Quiz Test") {
+    // Explicit Quiz Test file mapping for these buttons.
+    const quizTestFiles = {
+      "মিছাইল মেন": "মিছাইল-মেনtest.html",
+      "বিষ্ণু প্ৰসাদ ৰাভা": "বিষ্ণু-প্ৰসাদ-ৰাভাtest.html",
+      "অসম কুইজ": "অসম-কুইজtest.html",
+      "ভাৰত কুইজ": "ভাৰত-কুইজtest.html",
+      "ট্ৰফী": "ভাৰতৰ-প্ৰথম-কুইজtest.html",
+      "কুইজ ১১": "অসমৰ-প্ৰথম-কুইজ.html",
+      "কুইজ ১৩": "Science-Quiz-test.html",
+      "কুইজ ১৪": "Khel-Quiz-test.html",
+      "কুইজ ১৫": "আৱিষ্কাৰ-কুইজtest.html",
+      "History": "ইতিহাস-কুইজtest.html",
+      "কুইজ ১৭": "ভারতৰ-মহান-ব্যক্তি-কুইজtest.html",
+      "কুইজ ১৮": "ভূগোল-কুইজtest.html",
+      "কুইজ ১৯": "কম্পিউটাৰ-কুইজtest.html",
+      "কুইজ ২০": "বিশ্বৰ-দেশৰ-পতাকা-কুইজtest.html",
+      "কুইজ ২১": "পক্ষী-কুইজtest.html",
+      "কুইজ ২২": "উদ্ভিদ-কুইজtest.html",
+      "কুইজ ২৩": "জন্তু-কুইজtest.html",
+      "কুইজ ২৪": "বিশ্বৰ-মাছৰ-কুইজ.html"
+    };
+
+    // Use the mapped filename where available; keep the existing
+    // title-based fallback for the remaining quiz buttons.
+    const targetFile = quizTestFiles[quizTitle] || (quizTitle + ".html");
+    window.location.href = targetFile;
+    return;
+  }
+
+  // Normal Quiz destinations can be connected separately.
+  alert(quizTitle + " - Quiz selected!");
+}
+
+document.getElementById("otherQuizPopup").addEventListener("click", function(e) {
+  if (e.target === this) closeOtherQuizPopup();
+});
+
+console.log("বাপুজী কুইজ চালু হৈছে!");
+
+</script>
+
+</body>
+</html>

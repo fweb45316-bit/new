@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ভূগোল কুইজ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans Bengali","Noto Sans Assamese","Arial",sans-serif;
+  color:#172033;
+  background:radial-gradient(circle at 15% 10%,#52677c 0,#182b42 48%,#0d1728 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.5vw,18px);
+}
+.app{
+  width:min(100%,1050px);height:100%;max-height:950px;
+  display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);
+}
+.hero{
+  flex:0 0 clamp(112px,25vh,260px);min-height:0;
+  border-radius:clamp(18px,3vw,34px);
+  background:linear-gradient(110deg,#ff9d21,#ffd16a 55%,#ff9d21);
+  box-shadow:0 7px 24px #ffb33d55,inset 0 0 0 2px #ffffff55;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #fff7;border-radius:50%;width:150px;height:150px}
+.hero:before{left:-65px;top:-80px}.hero:after{right:-70px;bottom:-100px}
+.hero h1{
+  font-size:clamp(27px,5vw,55px);font-weight:900;line-height:1.35;
+  color:#182033;text-shadow:0 2px 0 #fff8,0 4px 10px #6c3b1740;
+  position:relative;z-index:1;
+}
+.quiz{
+  flex:1;min-height:0;background:#fff;border-radius:clamp(20px,3vw,34px);
+  padding:clamp(13px,2.4vw,25px);display:flex;flex-direction:column;
+  gap:clamp(8px,1.35vh,14px);box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,2.1vw,22px);font-weight:800}
+.progress{height:clamp(10px,1.7vh,17px);background:#dedfe3;border-radius:99px;overflow:hidden;flex-shrink:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9b20,#ffca55);border-radius:99px;transition:width .3s}
+.question{
+  font-size:clamp(19px,3.2vw,34px);font-weight:900;line-height:1.35;
+  min-height:2.3em;display:flex;align-items:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,14px);flex-shrink:0}
+.answer{
+  min-height:clamp(48px,8.5vh,84px);border:3px solid #dce1eb;border-radius:clamp(13px,2vw,22px);
+  background:#f2f5fb;color:#1d293b;text-align:left;padding:8px clamp(10px,2vw,22px);
+  font-size:clamp(14px,2.3vw,23px);font-weight:750;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.answer:active{transform:scale(.98)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#d9f7e5;border-color:#20a65a;color:#126b37}
+.answer.wrong{background:#ffe0e0;border-color:#e24b4b;color:#a51e1e}
+.media{
+  flex:1;min-height:70px;border-radius:clamp(14px,2vw,24px);overflow:hidden;
+  background:linear-gradient(135deg,#302e68,#48256b);position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
+.media:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff22;border-radius:inherit}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.score{font-size:clamp(15px,2.4vw,23px);font-weight:850}
+.next{
+  min-height:clamp(48px,7.5vh,72px);border:0;border-radius:18px;
+  background:#a9a9a9;color:#fff;font-size:clamp(17px,2.8vw,26px);font-weight:900;
+  width:100%;cursor:not-allowed;flex-shrink:0;
+}
+.next.ready{background:linear-gradient(100deg,#ff9b20,#f6b83c);cursor:pointer;box-shadow:0 5px 14px #ffae3645}
+.result{display:none;text-align:center;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.result h2{font-size:clamp(25px,5vw,46px)}
+.result p{font-size:clamp(19px,3vw,28px);font-weight:800}
+.restart{border:0;border-radius:14px;padding:13px 30px;background:#ff9f26;color:#172033;font-size:20px;font-weight:900}
+@media (max-width:600px){
+  body{padding:6px}
+  .app{gap:7px}
+  .hero{flex-basis:clamp(105px,22vh,205px);border-radius:24px}
+  .quiz{padding:12px;gap:8px;border-radius:24px}
+  .question{min-height:2.25em}
+  .answer{min-height:clamp(46px,7.5vh,66px);border-width:2px}
+  .media{min-height:65px}
+  .next{min-height:48px}
+}
+@media (max-height:650px){
+  .hero{flex-basis:19vh}
+  .quiz{gap:6px;padding:10px}
+  .answer{min-height:42px}
+  .question{font-size:clamp(17px,2.7vw,25px);min-height:1.8em}
+  .media{min-height:55px}
+  .next{min-height:42px}
+}
+
+.hero{justify-content:flex-start;text-align:left;gap:clamp(14px,3vw,34px)}
+.hero h1{text-align:left}
+.portrait-wrap{height:100%;max-height:220px;aspect-ratio:1;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.portrait-wrap:before{content:"";position:absolute;inset:-7px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 10px #fff,0 0 20px #ff8a00;animation:photoRing 2.5s linear infinite}
+.portrait-wrap:after{content:"";position:absolute;inset:-12px;border-radius:35px;border:2px dashed #fff9;animation:photoSpin 9s linear infinite}
+.portrait{width:100%;height:100%;max-height:none;aspect-ratio:1;border:0;position:relative;z-index:1}
+@keyframes photoRing{0%,100%{box-shadow:0 0 8px #fff,0 0 15px #ff8a00}50%{box-shadow:0 0 18px #fff,0 0 32px #ff5a00}}
+@keyframes photoSpin{to{transform:rotate(360deg)}}
+.level-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow:auto;min-height:0;padding:3px}
+.level-btn{border:2px solid #d8deea;border-radius:14px;background:#f3f5fa;padding:10px 4px;font-weight:900;font-size:clamp(13px,2vw,19px);color:#273449}
+.level-btn.done{background:#d9f7e5;border-color:#1eaa58;color:#087b38}
+.level-btn:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.level-btn.locked{background:#e8ebf1;color:#7b8494;border-color:#d4d9e2}
+.unlock-note{font-size:clamp(12px,1.8vw,16px);font-weight:800;color:#a15b08;text-align:center}
+.level-btn.current{border-color:#ff9f26;box-shadow:0 0 0 3px #ffbd6540}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;font-weight:900;font-size:clamp(13px,2vw,21px)}
+.level-tag{color:#07833d;background:#dcf8e7;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.back-btn{border:0;background:#e9edf5;color:#273449;border-radius:10px;padding:7px 12px;font-weight:800}
+#levelScreen{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+#gameScreen{display:none;flex-direction:column;gap:clamp(8px,1.2vh,13px);min-height:0;flex:1}
+.level-heading{text-align:center;font-size:clamp(18px,3vw,28px);font-weight:900}
+.level-note{text-align:center;color:#64748b;font-size:clamp(12px,1.8vw,16px)}
+.quiz{gap:clamp(8px,1.2vh,13px)}
+@media(max-width:600px){.hero{gap:12px}.portrait-wrap{max-width:42%;height:100%}.level-menu{gap:7px}.level-btn{padding:9px 2px}}
+@media(max-height:650px){.hero{flex-basis:19vh}.level-menu{gap:6px}.level-btn{padding:6px 2px}}
+
+.media{flex:1;min-height:58px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#252d68,#54266d);isolation:isolate}
+.media:before,.media:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;z-index:-1;width:clamp(90px,20vw,180px);height:clamp(90px,20vw,180px);animation:orbitGlow 4s ease-in-out infinite}
+.media:before{left:7%;top:5%}.media:after{right:8%;bottom:-40%}
+.media-content{text-align:center;color:#fff;z-index:1;padding:8px}
+.media-title{font-size:clamp(17px,2.8vw,28px);font-weight:900;animation:softPulse 2s ease-in-out infinite}
+.media-subtitle{font-size:clamp(11px,1.5vw,15px);opacity:.85;margin-top:4px}
+.spark{position:absolute;color:#fff;opacity:.8;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.s1{left:22%;top:18%}.spark.s2{right:20%;top:18%;animation-delay:.7s}.spark.s3{right:10%;bottom:20%;animation-delay:1.2s}
+.equalizer{position:absolute;left:10%;right:10%;bottom:9%;height:20px;display:flex;align-items:center;justify-content:center;gap:5px}
+.equalizer i{display:block;width:5px;height:var(--h,12px);border-radius:20px;background:#f3c66b;animation:bars .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.equalizer i:nth-child(3n){--h:18px;--d:.2s}.equalizer i:nth-child(3n+1){--h:10px;--d:.4s}.equalizer i:nth-child(3n+2){--h:23px;--d:.1s}
+@keyframes bars{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1.15);opacity:1}}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.2);opacity:1}}
+@keyframes orbitGlow{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="portrait-wrap"><img class="portrait" src="https://i.supaimg.com/ad054955-8497-4a46-a57a-d32ab8732ea1/1b7329f3-0306-460b-8d10-f2b8ac577795.png" alt="ভূগোল"></div><h1>ভূগোল<br>কুইজ</h1></header>
+<section class="quiz">
+<div id="levelScreen"><div class="level-heading">কুইজৰ ১০টা লেভেল</div><div class="level-note">প্ৰতিটো লেভেলত ১০টা প্ৰশ্ন আছে। পৰৱৰ্তী লেভেল খুলিবলৈ ক্ৰমে ১, ২, ৩...টা শুদ্ধ উত্তৰ দিব লাগিব।</div><div class="unlock-note" id="unlockNote">লেভেল ১ খোলা আছে</div><div class="level-menu" id="levelMenu"></div>
+<div class="media"><div class="media-content"><div class="media-title">🌍 পৃথিৱীৰ জ্ঞান 🌍</div><div class="media-subtitle">ভূগোলৰ জগতত</div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="gameScreen">
+<div class="game-head"><button class="back-btn" id="backBtn">← লেভেল</button><span class="level-tag" id="levelLabel">1</span><span id="counter">প্ৰশ্ন 1 / 10</span></div>
+<div class="topline"><span>স্কোৰ: <b id="scoreTop">0</b></span><span id="totalProgress">মুঠ 0 / 100</span></div><div class="progress"><span id="progressBar"></span></div>
+<h2 class="question" id="question"></h2><div class="answers" id="answers"></div>
+<div class="media"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="media-content"><div class="media-title">🌍 পৃথিৱীৰ জ্ঞান 🌍</div><div class="media-subtitle">ভূগোলৰ জগতত</div></div><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bottom"><div class="score">মুঠ স্কোৰ: <span id="scoreBottom">0</span></div></div><button class="next" id="next" disabled>পৰৱৰ্তী প্ৰশ্ন</button>
+<div class="result" id="result"><h2 id="resultTitle">লেভেল সম্পূৰ্ণ!</h2><p id="finalScore"></p><p id="resultMessage"></p><button class="restart" id="retryLevel">পুনৰ চেষ্টা কৰক</button><button class="restart" id="toLevels">লেভেল বাছনি কৰক</button></div>
+</div></section></main>
+<script>
+const quiz = [
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ মহাদেশ কোনটো?",e:"🌍",a:"এছিয়া।",o:["আফ্ৰিকা","উত্তৰ আমেৰিকা","ইউৰোপ"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ মহাসাগৰ কোনটো?",e:"🌍",a:"প্ৰশান্ত মহাসাগৰ।",o:["আটলাণ্টিক মহাসাগৰ","ভাৰত মহাসাগৰ","আৰ্কটিক মহাসাগৰ"]},
+{q:"ভাৰতৰ সৰ্বোচ্চ শৃংগ কোনটো?",e:"🌍",a:"কাঞ্চনজংঘা।",o:["নন্দাদেৱী","মাউণ্ট এভাৰেষ্ট","অন্নপূৰ্ণা"]},
+{q:"ব্ৰহ্মপুত্ৰ নদীৰ উৎস ক'ত?",e:"🌍",a:"তিব্বতৰ মানস সৰোবৰৰ ওচৰত।",o:["হিমালয়ৰ কৈলাস পৰ্বত","গাংগোত্ৰী হিমবাহ","সাতপুৰা পৰ্বত"]},
+{q:"অসমৰ ৰাজধানী কোনখন চহৰ?",e:"🌍",a:"দিছপুৰ।",o:["গুৱাহাটী","যোৰহাট","তেজপুৰ"]},
+{q:"ভাৰতৰ দীৰ্ঘতম নদী কোনখন?",e:"🌍",a:"গংগা।",o:["ব্ৰহ্মপুত্ৰ","যমুনা","গোদাবৰী"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ মৰুভূমি কোনখন?",e:"🌍",a:"সাহাৰা মৰুভূমি।",o:["গোবি মৰুভূমি","থাৰ মৰুভূমি","আটাচামা মৰুভূমি"]},
+{q:"ভাৰতৰ সৰ্ববৃহৎ ৰাজ্য (ক্ষেত্ৰফল অনুসৰি) কোনখন?",e:"🌍",a:"ৰাজস্থান।",o:["মধ্যপ্ৰদেশ","মহারাষ্ট্ৰ","উত্তৰ প্ৰদেশ"]},
+{q:"অসমৰ ৰাষ্ট্ৰীয় উদ্যানসমূহৰ ভিতৰত কোনটো সৰ্ববৃহৎ?",e:"🌍",a:"কাজিৰঙা ৰাষ্ট্ৰীয় উদ্যান।",o:["মানস ৰাষ্ট্ৰীয় উদ্যান","নামেৰী ৰাষ্ট্ৰীয় উদ্যান","দিব্ৰু-ছৈখোৱা ৰাষ্ট্ৰীয় উদ্যান"]},
+{q:"পৃথিৱীৰ সৰ্বোচ্চ পৰ্বত শৃংগ কোনটো?",e:"🌍",a:"মাউণ্ট এভাৰেষ্ট।",o:["কে২","কাঞ্চনজংঘা","লহটচে"]},
+{q:"ভাৰতৰ দক্ষিণতম বিন্দু কোনটো?",e:"🌍",a:"ইন্দিৰা পইণ্ট (গ্রেট নিকোবৰ)।",o:["কন্যাকুমাৰী","ৰামেশ্বৰম","মিনিকয়"]},
+{q:"গংগা নদীৰ উৎস ক'ত?",e:"🌍",a:"গাংগোত্ৰী হিমবাহ।",o:["যমুনোত্ৰী হিমবাহ","মানস সৰোবৰ","সাতপুৰা"]},
+{q:"অসমৰ মাজেৰে বৈ যোৱা প্ৰধান নদীখন কি?",e:"🌍",a:"ব্ৰহ্মপুত্ৰ।",o:["গংগা","যমুনা","গোদাবৰী"]},
+{q:"ভাৰতৰ সৰ্ববৃহৎ হ্ৰদ কোনটো?",e:"🌍",a:"চিল্কা হ্ৰদ।",o:["ৱুলাৰ হ্ৰদ","লোনৰ হ্ৰদ","পুলিকট হ্ৰদ"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ দ্বীপ কোনটো?",e:"🌍",a:"গ্ৰীনলেণ্ড।",o:["মাদাগাস্কাৰ","বৰ্ণিঅ'","নিউগিনি"]},
+{q:"ভাৰতৰ প্ৰথম ৰাষ্ট্ৰীয় উদ্যান কোনটো?",e:"🌍",a:"জিম কৰবেট ৰাষ্ট্ৰীয় উদ্যান।",o:["কাজিৰঙা","গিৰ","সুন্দৰবন"]},
+{q:"অসমৰ কোনখন জিলাৰ পৰা কাজিৰঙা ৰাষ্ট্ৰীয় উদ্যান আৰম্ভ হয়?",e:"🌍",a:"গোলাঘাট।",o:["নগাঁও","যোৰহাট","শোণিতপুৰ"]},
+{q:"ভাৰতৰ সৰ্বোচ্চ জলপ্ৰপাত কোনটো?",e:"🌍",a:"কুনচিকল জলপ্ৰপাত।",o:["জগদল জলপ্ৰপাত","হুগৰাকুণ্ড","শিৱসমুদ্ৰম"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ উপদ্বীপ কোনটো?",e:"🌍",a:"আৰবীয় উপদ্বীপ।",o:["ভাৰতীয় উপদ্বীপ","ইণ্ডোচীন","স্ক্যাণ্ডিনেভিয়া"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত থাৰ মৰুভূমি অৱস্থিত?",e:"🌍",a:"ৰাজস্থান।",o:["গুজৰাট","হৰিয়ানা","পঞ্জাব"]},
+{q:"ব্ৰহ্মপুত্ৰ নদী অসমত কি নামেৰে জনাজাত?",e:"🌍",a:"লুইত।",o:["যমুনা","দিহিং","সুবনসিৰি"]},
+{q:"ভাৰতৰ সৰ্ববৃহৎ ব-দ্বীপ কোনটো?",e:"🌍",a:"সুন্দৰবন।",o:["কৃষ্ণা ব-দ্বীপ","গোদাবৰী ব-দ্বীপ","মহানদী ব-দ্বীপ"]},
+{q:"পৃথিৱীৰ সৰ্বদীৰ্ঘ নদী কোনখন?",e:"🌍",a:"নীল নদী।",o:["এমাজন","মিছিছিপি","য়াংচি"]},
+{q:"অসমৰ কোনখন চহৰক 'পূবৰ লণ্ডন' বুলি কোৱা হয়?",e:"🌍",a:"দিব্ৰুগড়।",o:["গুৱাহাটী","যোৰহাট","তিনচুকীয়া"]},
+{q:"ভাৰতৰ কোনখন পৰ্বতমালা উত্তৰ-দক্ষিণে বিস্তৃত?",e:"🌍",a:"পশ্চিম ঘাট।",o:["হিমালয়","অৰাৱলী","সাতপুৰা"]},
+{q:"কাজিৰঙা ৰাষ্ট্ৰীয় উদ্যানত কোনটো প্ৰাণীৰ বাবে বিখ্যাত?",e:"🌍",a:"এশিঙীয়া গঁড়।",o:["বাঘ","হাতী","হৰিণ"]},
+{q:"ভাৰতৰ সৰ্ববৃহৎ ৰাজ্য (জনসংখ্যা অনুসৰি) কোনখন?",e:"🌍",a:"উত্তৰ প্ৰদেশ।",o:["মহারাষ্ট্ৰ","বিহাৰ","পশ্চিম বংগ"]},
+{q:"পৃথিৱীৰ সৰ্বগভীৰ মহাসাগৰীয় খানা কোনটো?",e:"🌍",a:"মাৰিয়ানা ট্ৰেঞ্চ।",o:["পোৰ্টো ৰিকো ট্ৰেঞ্চ","জাভা ট্ৰেঞ্চ","ফিলিপিন ট্ৰেঞ্চ"]},
+{q:"অসমৰ কোনখন জিলাৰ পৰা মানস ৰাষ্ট্ৰীয় উদ্যান আৰম্ভ হয়?",e:"🌍",a:"বাক্সা।",o:["কোকৰাঝাৰ","চিৰাং","উদালগুৰি"]},
+{q:"ভাৰতৰ কোনখন নদী 'দক্ষিণৰ গংগা' বুলি জনাজাত?",e:"🌍",a:"গোদাবৰী।",o:["কৃষ্ণা","কাবেৰী","তুংগভদ্ৰা"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ দ্বীপপুঞ্জ কোনটো?",e:"🌍",a:"ইণ্ডোনেছিয়া।",o:["ফিলিপাইন","জাপান","মালদ্বীপ"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত গিৰ ৰাষ্ট্ৰীয় উদ্যান অৱস্থিত?",e:"🌍",a:"গুজৰাট।",o:["ৰাজস্থান","মধ্যপ্ৰদেশ","মহারাষ্ট্ৰ"]},
+{q:"অসমৰ ৰাষ্ট্ৰীয় পশু কোনটো?",e:"🌍",a:"এশিঙীয়া গঁড়।",o:["হাতী","বাঘ","হৰিণ"]},
+{q:"ভাৰতৰ সৰ্বপশ্চিম বিন্দু কোনটো?",e:"🌍",a:"গুহৰ মটি (গুজৰাট)।",o:["কন্যাকুমাৰী","কিবিতু","সিৰ ক্ৰিক"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ হ্ৰদ কোনটো?",e:"🌍",a:"কাস্পিয়ান সাগৰ।",o:["সুপিৰিয়ৰ হ্ৰদ","ভিক্টোৰিয়া হ্ৰদ","বৈকাল হ্ৰদ"]},
+{q:"ভাৰতৰ কোনখন পৰ্বতমালা প্ৰাচীনতম?",e:"🌍",a:"অৰাৱলী।",o:["হিমালয়","পশ্চিম ঘাট","পূব ঘাট"]},
+{q:"ব্ৰহ্মপুত্ৰ নদী কোনখন দেশৰ পৰা ভাৰতত প্ৰৱেশ কৰে?",e:"🌍",a:"চীন (তিব্বত)।",o:["ভুটান","বাংলাদেশ","নেপাল"]},
+{q:"অসমৰ কোনখন চহৰত কামাখ্যা মন্দিৰ অৱস্থিত?",e:"🌍",a:"গুৱাহাটী।",o:["তেজপুৰ","যোৰহাট","নগাঁও"]},
+{q:"ভাৰতৰ সৰ্ববৃহৎ মৰুভূমি কোনখন?",e:"🌍",a:"থাৰ মৰুভূমি।",o:["ৰণ অৱ কচ্ছ","লাডাখ মৰুভূমি","স্পুৰতি মৰুভূমি"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ দেশ (ক্ষেত্ৰফল অনুসৰি) কোনখন?",e:"🌍",a:"ৰাছিয়া।",o:["কানাডা","চীন","আমেৰিকা"]},
+{q:"ভাৰতৰ কোনখন নদী বংগোপসাগৰত পৰে?",e:"🌍",a:"গংগা।",o:["সিন্ধু","নৰ্মদা","তাপী"]},
+{q:"অসমৰ কোনখন জিলাৰ পৰা দিব্ৰু-ছৈখোৱা ৰাষ্ট্ৰীয় উদ্যান আৰম্ভ হয়?",e:"🌍",a:"দিব্ৰুগড়।",o:["তিনচুকীয়া","শোণিতপুৰ","লখিমপুৰ"]},
+{q:"ভাৰতৰ সৰ্বোচ্চ স্থান কোনটো?",e:"🌍",a:"কাঞ্চনজংঘা।",o:["নন্দাদেৱী","কামেট","স্কিনং"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত সুন্দৰবন অৱস্থিত?",e:"🌍",a:"পশ্চিম বংগ।",o:["ওড়িশা","অসম","বিহাৰ"]},
+{q:"অসমৰ ৰাষ্ট্ৰীয় পক্ষী কোনটো?",e:"🌍",a:"হোৱাইট-ৱিংড্‌ড্‌ ডাক।",o:["ময়ূৰ","শাহীন","পখিলা"]},
+{q:"ভাৰতৰ কোনখন নদী 'পূবৰ গংগা' বুলি জনাজাত?",e:"🌍",a:"ব্ৰহ্মপুত্ৰ।",o:["যমুনা","মহানদী","সুবৰ্ণৰেখা"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ জলপ্ৰপাত (প্ৰস্থ অনুসৰি) কোনটো?",e:"🌍",a:"ভিক্টোৰিয়া জলপ্ৰপাত।",o:["নায়াগ্ৰা","ইগুৱাচু","এঞ্জেল"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত লোনৰ হ্ৰদ অৱস্থিত?",e:"🌍",a:"মহারাষ্ট্ৰ।",o:["গুজৰাট","ৰাজস্থান","মধ্যপ্ৰদেশ"]},
+{q:"অসমৰ কোনখন চহৰক 'চাহ নগৰী' বুলি কোৱা হয়?",e:"🌍",a:"দিব্ৰুগড়।",o:["যোৰহাট","তেজপুৰ","শিলচৰ"]},
+{q:"ভাৰতৰ সৰ্বপূৰ্ব বিন্দু কোনটো?",e:"🌍",a:"কিবিতু (অৰুণাচল প্ৰদেশ)।",o:["ইম্ফল","আইজল","কোহিমা"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ মৰুভূমি (উষ্ণ) কোনখন?",e:"🌍",a:"সাহাৰা।",o:["গোবি","থাৰ","কালাহাৰি"]},
+{q:"ভাৰতৰ কোনখন পৰ্বতমালা পূব-পশ্চিমে বিস্তৃত?",e:"🌍",a:"সাতপুৰা।",o:["পশ্চিম ঘাট","পূব ঘাট","অৰাৱলী"]},
+{q:"ব্ৰহ্মপুত্ৰ নদী বাংলাদেশত কি নামেৰে জনাজাত?",e:"🌍",a:"যমুনা।",o:["পদ্মা","মেঘনা","সৰস্বতী"]},
+{q:"অসমৰ কোনখন জিলাৰ পৰা নামেৰী ৰাষ্ট্ৰীয় উদ্যান আৰম্ভ হয়?",e:"🌍",a:"শোণিতপুৰ।",o:["লখিমপুৰ","দৰং","উদালগুৰি"]},
+{q:"ভাৰতৰ সৰ্ববৃহৎ গুহা কোনটো?",e:"🌍",a:"বেলাম গুহা।",o:["অজন্তা","ইলোৰা","বোৰা গুহা"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ দ্বীপপুঞ্জ ৰাষ্ট্ৰ কোনখন?",e:"🌍",a:"ইণ্ডোনেছিয়া।",o:["ফিলিপাইন","জাপান","মালদ্বীপ"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত চিল্কা হ্ৰদ অৱস্থিত?",e:"🌍",a:"ওড়িশা।",o:["পশ্চিম বংগ","অন্ধ্ৰপ্ৰদেশ","তামিলনাডু"]},
+{q:"অসমৰ ৰাষ্ট্ৰীয় ফুল কোনটো?",e:"🌍",a:"কপৌ ফুল।",o:["পদুম","গোলাপ","জাজী"]},
+{q:"ভাৰতৰ কোনখন নদী আৰব সাগৰত পৰে?",e:"🌍",a:"নৰ্মদা।",o:["গংগা","ব্ৰহ্মপুত্ৰ","মহানদী"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ দেশ (জনসংখ্যা অনুসৰি) কোনখন?",e:"🌍",a:"ভাৰত।",o:["চীন","আমেৰিকা","ইণ্ডোনেছিয়া"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত কাঞ্চনজংঘা অৱস্থিত?",e:"🌍",a:"ছিক্কিম।",o:["অৰুণাচল প্ৰদেশ","হিমাচল প্ৰদেশ","উত্তৰাখণ্ড"]},
+{q:"অসমৰ কোনখন চহৰত ছতিয়া ৰাজ্যৰ ৰাজধানী আছিল?",e:"🌍",a:"শদিয়া।",o:["গুৱাহাটী","যোৰহাট","তেজপুৰ"]},
+{q:"ভাৰতৰ সৰ্ববৃহৎ জলবিদ্যুৎ প্ৰকল্প কোনটো?",e:"🌍",a:"কয়না।",o:["ভাখৰা নাংগল","হিৰাকুণ্ড","নাগাৰ্জুনসাগৰ"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ উপসাগৰ কোনটো?",e:"🌍",a:"বঙ্গোপসাগৰ।",o:["হডছন উপসাগৰ","পাৰ্চীয় উপসাগৰ","মেক্সিকো উপসাগৰ"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত ৱুলাৰ হ্ৰদ অৱস্থিত?",e:"🌍",a:"জম্মু আৰু কাশ্মিৰ।",o:["হিমাচল প্ৰদেশ","উত্তৰাখণ্ড","পাঞ্জাব"]},
+{q:"অসমৰ কোনখন জিলাৰ পৰা ওৰাং ৰাষ্ট্ৰীয় উদ্যান আৰম্ভ হয়?",e:"🌍",a:"নগাঁও।",o:["মৰিগাঁও","কামৰূপ","দৰং"]},
+{q:"ভাৰতৰ সৰ্ববৃহৎ দ্বীপ কোনটো?",e:"🌍",a:"আন্দামানৰ মিডল আন্দামান।",o:["নিকোবৰ","লাক্ষাদ্বীপ","দিউ"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ মহাসাগৰীয় সোঁত কোনটো?",e:"🌍",a:"এণ্টার্কটিক চাৰ্কামপোলাৰ সোঁত।",o:["গাল্ফ স্ট্ৰিম","কুৰোছিঅ'","লাব্ৰাডৰ"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত পশ্চিম ঘাট পৰ্বতমালা আৰম্ভ হয়?",e:"🌍",a:"গুজৰাট।",o:["মহারাষ্ট্ৰ","কৰ্ণাটক","কেৰালা"]},
+{q:"ব্ৰহ্মপুত্ৰ নদীৰ প্ৰধান উপনদীসমূহৰ ভিতৰত কোনটো অসমত?",e:"🌍",a:"সুবনসিৰি।",o:["কোশী","গণ্ডক","যমুনা"]},
+{q:"অসমৰ কোনখন চহৰক 'ঐতিহাসিক নগৰী' বুলি কোৱা হয়?",e:"🌍",a:"শ্বিৱসাগৰ।",o:["যোৰহাট","তেজপুৰ","নগাঁও"]},
+{q:"ভাৰতৰ সৰ্ববৃহৎ কয়লা উৎপাদক ৰাজ্য কোনখন?",e:"🌍",a:"ঝাৰখণ্ড।",o:["ওড়িশা","ছত্তিশগড়","পশ্চিম বংগ"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ দ্বীপ ৰাষ্ট্ৰ কোনখন?",e:"🌍",a:"অষ্ট্ৰেলিয়া।",o:["গ্ৰীনলেণ্ড","মাদাগাস্কাৰ","বৰ্ণিঅ'"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত হিৰাকুণ্ড বান্ধ অৱস্থিত?",e:"🌍",a:"ওড়িশা।",o:["মধ্যপ্ৰদেশ","ছত্তিশগড়","ঝাৰখণ্ড"]},
+{q:"অসমৰ ৰাষ্ট্ৰীয় গছ কোনটো?",e:"🌍",a:"হোলোং।",o:["বট","পলাশ","শাল"]},
+{q:"ভাৰতৰ কোনখন নদী 'নৰ্মদা'ৰ উৎস ক'ত?",e:"🌍",a:"অমৰকণ্টক।",o:["গাংগোত্ৰী","যমুনোত্ৰী","মানস সৰোবৰ"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ মহাদেশীয় দ্বীপ কোনটো?",e:"🌍",a:"গ্ৰীনলেণ্ড।",o:["মাদাগাস্কাৰ","বৰ্ণিঅ'","নিউগিনি"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত কাবেৰী নদী অৱস্থিত?",e:"🌍",a:"কৰ্ণাটক আৰু তামিলনাডু।",o:["কেৰালা","অন্ধ্ৰপ্ৰদেশ","তেলেংগানা"]},
+{q:"অসমৰ কোনখন জিলাৰ পৰা ডিব্ৰুগড় বিমানবন্দৰ অৱস্থিত?",e:"🌍",a:"দিব্ৰুগড়।",o:["তিনচুকীয়া","শোণিতপুৰ","যোৰহাট"]},
+{q:"ভাৰতৰ সৰ্ববৃহৎ লোহা উৎপাদক ৰাজ্য কোনখন?",e:"🌍",a:"ওড়িশা।",o:["ঝাৰখণ্ড","ছত্তিশগড়","কৰ্ণাটক"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ মৰুভূমি (শীতল) কোনখন?",e:"🌍",a:"এণ্টার্কটিকা।",o:["গোবি","আৰ্কটিক","পাতাগনিয়া"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত ভাখৰা নাংগল বান্ধ অৱস্থিত?",e:"🌍",a:"হিমাচল প্ৰদেশ আৰু পাঞ্জাব।",o:["উত্তৰাখণ্ড","হৰিয়ানা","জম্মু আৰু কাশ্মিৰ"]},
+{q:"অসমৰ কোনখন চহৰত ব্ৰহ্মপুত্ৰ নদীৰ ওপৰত সৰ্বদীৰ্ঘ দলং আছে?",e:"🌍",a:"গুৱাহাটী (সৰাইঘাট)।",o:["তেজপুৰ","দিব্ৰুগড়","যোৰহাট"]},
+{q:"ভাৰতৰ কোনখন নদী 'মহানদী'ৰ উৎস ক'ত?",e:"🌍",a:"ছিহাৱা (ছত্তিশগড়)।",o:["অমৰকণ্টক","গাংগোত্ৰী","মানস"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ উপসাগৰীয় দেশ কোনখন?",e:"🌍",a:"কানাডা।",o:["ৰাছিয়া","আমেৰিকা","অষ্ট্ৰেলিয়া"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত পূব ঘাট পৰ্বতমালা অৱস্থিত?",e:"🌍",a:"ওড়িশা, অন্ধ্ৰপ্ৰদেশ, তামিলনাডু।",o:["কেৰালা","কৰ্ণাটক","মহারাষ্ট্ৰ"]},
+{q:"অসমৰ কোনখন জিলাৰ পৰা মাজুলী দ্বীপ অৱস্থিত?",e:"🌍",a:"মাজুলী।",o:["যোৰহাট","লখিমপুৰ","দিব্ৰুগড়"]},
+{q:"ভাৰতৰ সৰ্ববৃহৎ চাহ উৎপাদক ৰাজ্য কোনখন?",e:"🌍",a:"অসম।",o:["পশ্চিম বংগ","কেৰালা","তামিলনাডু"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ নদী ব-দ্বীপ কোনটো?",e:"🌍",a:"এমাজন ব-দ্বীপ।",o:["গংগা-ব্ৰহ্মপুত্ৰ","মিছিছিপি","নাইজাৰ"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত নাগাৰ্জুনসাগৰ বান্ধ অৱস্থিত?",e:"🌍",a:"অন্ধ্ৰপ্ৰদেশ আৰু তেলেংগানা।",o:["কৰ্ণাটক","তামিলনাডু","কেৰালা"]},
+{q:"অসমৰ কোনখন চহৰক 'শিল্প নগৰী' বুলি কোৱা হয়?",e:"🌍",a:"তিনচুকীয়া।",o:["দিব্ৰুগড়","যোৰহাট","গুৱাহাটী"]},
+{q:"ভাৰতৰ কোনখন নদী 'তাপী'ৰ উৎস ক'ত?",e:"🌍",a:"মুলতাই (মধ্যপ্ৰদেশ)।",o:["অমৰকণ্টক","গাংগোত্ৰী","সাতপুৰা"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ মহাদেশীয় মালভূমি কোনটো?",e:"🌍",a:"তিব্বতীয় মালভূমি।",o:["দক্কন মালভূমি","ব্ৰেজিলীয় মালভূমি","অষ্ট্ৰেলিয়ান মালভূমি"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত দক্কন মালভূমিৰ অংশ আছে?",e:"🌍",a:"মহারাষ্ট্ৰ, কৰ্ণাটক, তেলেংগানা।",o:["কেৰালা","তামিলনাডু","ওড়িশা"]},
+{q:"অসমৰ কোনখন জিলাৰ পৰা কাজিৰঙাৰ প্ৰধান প্ৰৱেশদ্বাৰ?",e:"🌍",a:"কোহোৰা (নগাঁও)।",o:["বকখাত","আগৰতলা","বোকাখাত"]},
+{q:"ভাৰতৰ সৰ্ববৃহৎ পাট উৎপাদক ৰাজ্য কোনখন?",e:"🌍",a:"পশ্চিম বংগ।",o:["অসম","বিহাৰ","ওড়িশা"]},
+{q:"পৃথিৱীৰ সৰ্ববৃহৎ মহাসাগৰীয় দ্বীপ কোনটো?",e:"🌍",a:"গ্ৰীনলেণ্ড।",o:["নিউগিনি","বৰ্ণিঅ'","মাদাগাস্কাৰ"]},
+{q:"ভাৰতৰ কোনখন ৰাজ্যত ইন্দিৰা সাগৰ বান্ধ অৱস্থিত?",e:"🌍",a:"মধ্যপ্ৰদেশ।",o:["গুজৰাট","ৰাজস্থান","মহারাষ্ট্ৰ"]},
+{q:"অসমৰ কোনখন চহৰত ব্ৰহ্মপুত্ৰৰ দক্ষিণ পাৰত অৱস্থিত?",e:"🌍",a:"গুৱাহাটী।",o:["তেজপুৰ","দিব্ৰুগড়","যোৰহাট"]},
+{q:"ভাৰতৰ কোনখন নদী 'কৃষ্ণা'ৰ উৎস ক'ত?",e:"🌍",a:"মহাবলেশ্বৰ।",o:["অমৰকণ্টক","গাংগোত্ৰী","সাতপুৰা"]}
+];
+/* প্ৰতিটো প্ৰশ্নত সঠিক উত্তৰ আৰু তিনিটা বিকল্প মিহলাই দেখুওৱা হয়। */
+const questions = quiz.map((item, index) => {
+  const options = [...item.o, item.a];
+  // প্ৰশ্ন অনুসৰি স্থিৰভাৱে বিকল্পৰ ক্ৰম মিহলোৱা
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (index * 17 + i * 13 + 7) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q: item.q, o: options, a: options.indexOf(item.a) };
+});
+const LEVELS=10,PER_LEVEL=10,STORAGE_KEY="geographyQuizProgress_v1";
+let saved={completed:[],best:{},inProgress:null};try{saved={...saved,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch(e){}
+let level=0,questionIndex=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){}}
+function sound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;let tones,type,volume,duration,spacing;if(kind==="correct"){tones=[523.25,659.25,783.99,1046.5];type="sine";volume=.13;duration=.23;spacing=.13}else if(kind==="wrong"){tones=[220,165];type="triangle";volume=.07;duration=.23;spacing=.08}else{tones=[587.33,880];type="sine";volume=.045;duration=.12;spacing=.045}tones.forEach((f,i)=>{const t=now+i*spacing,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.02)});setTimeout(()=>ctx.close(),1200)}catch(e){}}
+ document.addEventListener("click",()=>sound("tap"),true);
+function isUnlocked(n){return n===0||saved.completed.includes(n-1)}
+function renderLevels(){
+  $("levelScreen").style.display="flex";$("gameScreen").style.display="none";
+  const menu=$("levelMenu");menu.innerHTML="";
+  for(let i=0;i<LEVELS;i++){
+    const done=saved.completed.includes(i),unlocked=isUnlocked(i);
+    const b=document.createElement("button");
+    b.className="level-btn"+(done?" done":"")+(i===level?" current":"")+(!unlocked?" locked":"");
+    b.textContent=done?"✓ "+(i+1):(!unlocked?"🔒 ":"")+(i+1);
+    b.disabled=!unlocked;
+    if(unlocked)b.onclick=()=>startLevel(i);
+    menu.appendChild(b);
+  }
+  const next=saved.completed.length>=LEVELS? "সকলো ১০টা লেভেল সম্পূৰ্ণ হৈছে!":`লেভেল ${Math.min(LEVELS,saved.completed.length+1)} খোলা আছে`;
+  $("unlockNote").textContent=next;
+}
+function startLevel(n){
+  if(!isUnlocked(n))return;
+  level=n;questionIndex=0;score=0;answered=false;
+  saved.inProgress={level:n,index:0,score:0};save();
+  $("levelScreen").style.display="none";$("gameScreen").style.display="flex";
+  $("result").style.display="none";$("question").style.display="flex";
+  $("answers").style.display="grid";$("next").style.display="block";
+  $("backBtn").style.display="inline-block";
+  document.querySelector("#gameScreen .media").style.display="flex";
+  document.querySelector("#gameScreen .bottom").style.display="flex";
+  renderQuestion();
+}
+function renderQuestion(){answered=false;const gi=level*10+questionIndex,item=questions[gi];$("levelLabel").textContent=String(level+1);$("counter").textContent=`প্ৰশ্ন ${questionIndex+1} / 10`;$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("totalProgress").textContent=`মুঠ ${gi+1} / 100`;$("progressBar").style.width=(questionIndex/10*100)+"%";$("question").textContent=item.q;$("answers").innerHTML="";item.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)});$("next").disabled=true;$("next").classList.remove("ready");$("next").textContent=questionIndex===9?"লেভেল সম্পূৰ্ণ কৰক":"পৰৱৰ্তী প্ৰশ্ন"}
+function choose(choice){if(answered)return;answered=true;const correct=questions[level*10+questionIndex].a;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});if(choice===correct){score++;sound("correct")}else sound("wrong");$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("next").disabled=false;$("next").classList.add("ready");saved.inProgress={level,index:questionIndex,score};save()}
+$("next").onclick=()=>{if(!answered)return;if(questionIndex<9){questionIndex++;saved.inProgress={level,index:questionIndex,score};save();renderQuestion()}else completeLevel()};
+function completeLevel(){
+  const required=level+1;
+  const passed=score>=required;
+  saved.best[level]=Math.max(saved.best[level]||0,score);
+  if(passed&&!saved.completed.includes(level))saved.completed.push(level);
+  saved.inProgress=null;save();
+  $("progressBar").style.width="100%";
+  $("question").style.display="none";$("answers").style.display="none";
+  document.querySelector("#gameScreen .media").style.display="none";
+  document.querySelector("#gameScreen .bottom").style.display="none";
+  $("next").style.display="none";$("backBtn").style.display="none";
+  $("result").style.display="flex";
+  $("finalScore").textContent=`আপোনাৰ স্কোৰ: ${score} / 10`;
+  $("resultTitle").textContent=passed?"লেভেল সম্পূৰ্ণ!":"চেলেঞ্জ সম্পূৰ্ণ নহ'ল";
+  if(passed){
+    $("resultMessage").textContent=level===LEVELS-1
+      ?"অভিনন্দন! আপুনি সকলো ১০টা লেভেল জয় কৰিছে।"
+      :`আপুনি ${required}টা বা তাতকৈ অধিক শুদ্ধ উত্তৰ দিছে। এতিয়া লেভেল ${level+2} আনলক হৈছে।`;
+    $("retryLevel").style.display="none";
+  }else{
+    $("resultMessage").textContent=`এই লেভেল খুলিবলৈ কমেও ${required}টা শুদ্ধ উত্তৰ লাগিব। পুনৰ চেষ্টা কৰক!`;
+    $("retryLevel").style.display="inline-block";
+  }
+}
+$("backBtn").onclick=()=>{saved.inProgress=null;save();renderLevels()};
+$("retryLevel").onclick=()=>startLevel(level);
+$("toLevels").onclick=renderLevels;
+renderLevels();
+</script></body></html>

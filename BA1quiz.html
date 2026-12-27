@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>3D Cartoon Study World</title>
+
+<style>
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(135deg,#c7e9ff,#e9d5ff,#ffe0ec);
+    overflow-x: hidden;
+    padding: 30px 16px 45px;
+    color: #30204c;
+    transition: background .5s, color .5s;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.cloud {
+    position: absolute;
+    width: 140px;
+    height: 45px;
+    background: rgba(255,255,255,.65);
+    border-radius: 50px;
+    filter: blur(2px);
+    animation: cloudMove 17s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 65px;
+    height: 65px;
+    top: -30px;
+    left: 25px;
+}
+
+.cloud::after {
+    width: 55px;
+    height: 55px;
+    top: -22px;
+    right: 20px;
+}
+
+.cloud.one {
+    top: 13%;
+    left: -180px;
+}
+
+.cloud.two {
+    top: 55%;
+    left: -180px;
+    animation-delay: 7s;
+}
+
+@keyframes cloudMove {
+    to {
+        transform: translateX(120vw);
+    }
+}
+
+/* STARS */
+
+.star {
+    position: absolute;
+    color: white;
+    font-size: 23px;
+    animation: twinkle 2s infinite alternate;
+}
+
+.star:nth-child(3) {
+    top: 20%;
+    left: 8%;
+}
+
+.star:nth-child(4) {
+    top: 45%;
+    right: 8%;
+    animation-delay: 1s;
+}
+
+.star:nth-child(5) {
+    top: 75%;
+    left: 15%;
+    animation-delay: 1.5s;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .3;
+        transform: scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+    animation: appear 1s ease;
+}
+
+.mascot {
+    font-size: 78px;
+    display: inline-block;
+    filter: drop-shadow(0 10px 5px rgba(60,30,100,.2));
+    animation: mascot 3s infinite ease-in-out;
+}
+
+@keyframes mascot {
+    0%,100% {
+        transform: rotate(-8deg) translateY(0);
+    }
+    50% {
+        transform: rotate(8deg) translateY(-12px);
+    }
+}
+
+.header h1 {
+    font-size: clamp(28px,5vw,43px);
+    color: #6032bc;
+    text-shadow: 2px 3px white;
+    margin: 10px 0;
+}
+
+.header p {
+    color: #75638d;
+    font-size: 16px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* DAY NIGHT BUTTON */
+
+.theme-toggle {
+    margin-top: 20px;
+    padding: 12px 24px;
+    border: 2px solid white;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#713be8,#b15cff);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(80,40,130,.15);
+    transition: .3s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.08);
+}
+
+.theme-toggle:active {
+    transform: scale(.95);
+}
+
+/* STUDY CARDS */
+
+.study-list {
+    display: grid;
+    gap: 25px;
+}
+
+.study-card {
+    display: flex;
+    align-items: center;
+    min-height: 165px;
+    padding: 22px;
+    border-radius: 30px;
+    position: relative;
+    border: 3px solid rgba(255,255,255,.85);
+    box-shadow:
+        0 10px 0 rgba(74,48,110,.12),
+        0 17px 28px rgba(74,48,110,.12);
+    overflow: hidden;
+    transition: transform .35s, box-shadow .35s;
+    animation: cardAppear .8s ease both;
+}
+
+.study-card:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.study-card:nth-child(3) {
+    animation-delay: .4s;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.study-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 15px 0 rgba(74,48,110,.12),
+        0 24px 35px rgba(74,48,110,.2);
+}
+
+/* CARD COLORS */
+
+.english-card {
+    background: linear-gradient(120deg,#a6d8ff,#d4c5ff);
+}
+
+.assamese-card {
+    background: linear-gradient(120deg,#ffc9dc,#ffe4ad);
+}
+
+.gk-card {
+    background: linear-gradient(120deg,#b9f2d6,#b7e6ff);
+}
+
+/* CARTOON ICONS */
+
+.cartoon {
+    width: 112px;
+    height: 112px;
+    min-width: 112px;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    margin-right: 24px;
+    background: rgba(255,255,255,.6);
+    box-shadow:
+        inset 0 5px 10px rgba(255,255,255,.8),
+        0 9px 0 rgba(60,40,100,.12);
+    animation: iconBounce 3s infinite ease-in-out;
+}
+
+@keyframes iconBounce {
+    0%,100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-9px) rotate(3deg);
+    }
+}
+
+/* CARD TEXT */
+
+.card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-content h2 {
+    font-size: clamp(19px,3.5vw,27px);
+    color: #30204c;
+    margin-bottom: 9px;
+}
+
+.card-content p {
+    font-size: 16px;
+    color: #665775;
+    line-height: 1.5;
+}
+
+/* ARROW BUTTON */
+
+.arrow {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    border: none;
+    border-radius: 18px;
+    background: rgba(255,255,255,.8);
+    color: #733be0;
+    font-size: 27px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 rgba(80,40,130,.15);
+    transition: .3s;
+}
+
+.arrow:hover {
+    transform: scale(1.13) rotate(8deg);
+    background: white;
+}
+
+.arrow:active {
+    transform: scale(.9);
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 38px;
+    color: #77658c;
+    font-size: 14px;
+}
+
+/* NIGHT MODE */
+
+body.dark-mode {
+    background: linear-gradient(135deg,#10152f,#252044,#34204b);
+    color: white;
+}
+
+body.dark-mode .header h1 {
+    color: #d6b5ff;
+    text-shadow: 2px 3px #33214c;
+}
+
+body.dark-mode .header p,
+body.dark-mode .footer {
+    color: #d2c5e8;
+}
+
+body.dark-mode .study-card {
+    border-color: #8d75b9;
+    box-shadow:
+        0 10px 0 rgba(0,0,0,.2),
+        0 17px 28px rgba(0,0,0,.25);
+}
+
+body.dark-mode .english-card {
+    background: linear-gradient(120deg,#263d75,#51417d);
+}
+
+body.dark-mode .assamese-card {
+    background: linear-gradient(120deg,#783d68,#684b55);
+}
+
+body.dark-mode .gk-card {
+    background: linear-gradient(120deg,#245d59,#344e78);
+}
+
+body.dark-mode .card-content h2 {
+    color: white;
+}
+
+body.dark-mode .card-content p {
+    color: #e0d6ee;
+}
+
+body.dark-mode .cartoon {
+    background: #ffffff22;
+    box-shadow:
+        inset 0 5px 10px #ffffff20,
+        0 9px 0 #0003;
+}
+
+body.dark-mode .arrow {
+    background: #ffffffdd;
+    color: #713be8;
+}
+
+body.dark-mode .cloud {
+    background: rgba(180,170,255,.15);
+}
+
+body.dark-mode .star {
+    color: #ffe7a8;
+}
+
+body.dark-mode .theme-toggle {
+    background: linear-gradient(135deg,#ffb84d,#ff7d9d);
+    color: #342044;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:550px) {
+
+    body {
+        padding: 25px 13px 40px;
+    }
+
+    .header {
+        margin-bottom: 28px;
+    }
+
+    .mascot {
+        font-size: 65px;
+    }
+
+    .study-card {
+        min-height: 125px;
+        padding: 14px 12px;
+        border-radius: 24px;
+    }
+
+    .cartoon {
+        width: 72px;
+        height: 72px;
+        min-width: 72px;
+        font-size: 43px;
+        margin-right: 13px;
+        border-radius: 20px;
+    }
+
+    .card-content h2 {
+        font-size: 17px;
+        margin-bottom: 6px;
+    }
+
+    .card-content p {
+        font-size: 12px;
+    }
+
+    .arrow {
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        font-size: 21px;
+        border-radius: 14px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="background">
+
+    <div class="cloud one"></div>
+    <div class="cloud two"></div>
+
+    <div class="star">✦</div>
+    <div class="star">✧</div>
+    <div class="star">✦</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="mascot">🦉</div>
+
+        <h1>Study World</h1>
+
+        <p>🌈 Explore • Learn • Grow 🌈</p>
+
+        <!-- DAY NIGHT BUTTON -->
+
+        <button class="theme-toggle"
+        id="themeToggle"
+        onclick="toggleTheme()">
+
+            🌙 Night Mode
+
+        </button>
+
+    </header>
+
+    <!-- STUDY OPTIONS -->
+
+    <main class="study-list">
+
+        <!-- ENGLISH MEDIUM -->
+
+        <section class="study-card english-card">
+
+            <div class="cartoon">
+                🌍
+            </div>
+
+            <div class="card-content">
+
+                <h2>English Medium</h2>
+
+                <p>Test your English knowledge</p>
+
+            </div>
+
+            <button class="arrow"
+            onclick="openQuiz('english')">
+
+                ➜
+
+            </button>
+
+        </section>
+
+        <!-- ASSAMESE MEDIUM -->
+
+        <section class="study-card assamese-card">
+
+            <div class="cartoon">
+                📚
+            </div>
+
+            <div class="card-content">
+
+                <h2>Assamese Medium</h2>
+
+                <p>Assamese Quiz</p>
+
+            </div>
+
+            <button class="arrow"
+            onclick="openQuiz('assamese')">
+
+                ➜
+
+            </button>
+
+        </section>
+
+        <!-- GENERAL KNOWLEDGE -->
+
+        <section class="study-card gk-card">
+
+            <div class="cartoon">
+                🧠
+            </div>
+
+            <div class="card-content">
+
+                <h2>General Knowledge</h2>
+
+                <p>Test your knowledge</p>
+
+            </div>
+
+            <button class="arrow"
+            onclick="openQuiz('gk')">
+
+                ➜
+
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        ✨ Keep Learning, Keep Shining ✨
+
+    </footer>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* DAY NIGHT MODE */
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark-mode");
+
+    const button = document.getElementById("themeToggle");
+
+    if (document.body.classList.contains("dark-mode")) {
+
+        button.innerHTML = "☀️ Day Mode";
+
+    } else {
+
+        button.innerHTML = "🌙 Night Mode";
+
+    }
+
+}
+
+/* QUIZ PAGE OPENING */
+
+function openQuiz(type) {
+
+    const pages = {
+
+        english: "Eng Quiz category.html",
+
+        assamese: "Ass-Quiz-category.html",
+
+        gk: "Gen Knowledge.html"
+
+    };
+
+    window.location.href = pages[type];
+
+}
+
+</script>
+
+</body>
+</html>

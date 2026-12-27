@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Science Quiz</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans Bengali","Noto Sans Assamese","Arial",sans-serif;
+  color:#172033;
+  background:radial-gradient(circle at 15% 10%,#52677c 0,#182b42 48%,#0d1728 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.5vw,18px);
+}
+.app{
+  width:min(100%,1050px);height:100%;max-height:950px;
+  display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);
+}
+.hero{
+  flex:0 0 clamp(112px,25vh,260px);min-height:0;
+  border-radius:clamp(18px,3vw,34px);
+  background:linear-gradient(110deg,#ff9d21,#ffd16a 55%,#ff9d21);
+  box-shadow:0 7px 24px #ffb33d55,inset 0 0 0 2px #ffffff55;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #fff7;border-radius:50%;width:150px;height:150px}
+.hero:before{left:-65px;top:-80px}.hero:after{right:-70px;bottom:-100px}
+.hero h1{
+  font-size:clamp(27px,5vw,55px);font-weight:900;line-height:1.35;
+  color:#182033;text-shadow:0 2px 0 #fff8,0 4px 10px #6c3b1740;
+  position:relative;z-index:1;
+}
+.quiz{
+  flex:1;min-height:0;background:#fff;border-radius:clamp(20px,3vw,34px);
+  padding:clamp(13px,2.4vw,25px);display:flex;flex-direction:column;
+  gap:clamp(8px,1.35vh,14px);box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,2.1vw,22px);font-weight:800}
+.progress{height:clamp(10px,1.7vh,17px);background:#dedfe3;border-radius:99px;overflow:hidden;flex-shrink:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9b20,#ffca55);border-radius:99px;transition:width .3s}
+.question{
+  font-size:clamp(19px,3.2vw,34px);font-weight:900;line-height:1.35;
+  min-height:2.3em;display:flex;align-items:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,14px);flex-shrink:0}
+.answer{
+  min-height:clamp(48px,8.5vh,84px);border:3px solid #dce1eb;border-radius:clamp(13px,2vw,22px);
+  background:#f2f5fb;color:#1d293b;text-align:left;padding:8px clamp(10px,2vw,22px);
+  font-size:clamp(14px,2.3vw,23px);font-weight:750;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.answer:active{transform:scale(.98)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#d9f7e5;border-color:#20a65a;color:#126b37}
+.answer.wrong{background:#ffe0e0;border-color:#e24b4b;color:#a51e1e}
+.media{
+  flex:1;min-height:70px;border-radius:clamp(14px,2vw,24px);overflow:hidden;
+  background:linear-gradient(135deg,#302e68,#48256b);position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
+.media:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff22;border-radius:inherit}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.score{font-size:clamp(15px,2.4vw,23px);font-weight:850}
+.next{
+  min-height:clamp(48px,7.5vh,72px);border:0;border-radius:18px;
+  background:#a9a9a9;color:#fff;font-size:clamp(17px,2.8vw,26px);font-weight:900;
+  width:100%;cursor:not-allowed;flex-shrink:0;
+}
+.next.ready{background:linear-gradient(100deg,#ff9b20,#f6b83c);cursor:pointer;box-shadow:0 5px 14px #ffae3645}
+.result{display:none;text-align:center;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.result h2{font-size:clamp(25px,5vw,46px)}
+.result p{font-size:clamp(19px,3vw,28px);font-weight:800}
+.restart{border:0;border-radius:14px;padding:13px 30px;background:#ff9f26;color:#172033;font-size:20px;font-weight:900}
+@media (max-width:600px){
+  body{padding:6px}
+  .app{gap:7px}
+  .hero{flex-basis:clamp(105px,22vh,205px);border-radius:24px}
+  .quiz{padding:12px;gap:8px;border-radius:24px}
+  .question{min-height:2.25em}
+  .answer{min-height:clamp(46px,7.5vh,66px);border-width:2px}
+  .media{min-height:65px}
+  .next{min-height:48px}
+}
+@media (max-height:650px){
+  .hero{flex-basis:19vh}
+  .quiz{gap:6px;padding:10px}
+  .answer{min-height:42px}
+  .question{font-size:clamp(17px,2.7vw,25px);min-height:1.8em}
+  .media{min-height:55px}
+  .next{min-height:42px}
+}
+
+.hero{justify-content:flex-start;text-align:left;gap:clamp(14px,3vw,34px)}
+.hero h1{text-align:left}
+.portrait-wrap{height:100%;max-height:220px;aspect-ratio:1;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.portrait-wrap:before{content:"";position:absolute;inset:-7px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 10px #fff,0 0 20px #ff8a00;animation:photoRing 2.5s linear infinite}
+.portrait-wrap:after{content:"";position:absolute;inset:-12px;border-radius:35px;border:2px dashed #fff9;animation:photoSpin 9s linear infinite}
+.portrait{width:100%;height:100%;max-height:none;aspect-ratio:1;border:0;position:relative;z-index:1}
+@keyframes photoRing{0%,100%{box-shadow:0 0 8px #fff,0 0 15px #ff8a00}50%{box-shadow:0 0 18px #fff,0 0 32px #ff5a00}}
+@keyframes photoSpin{to{transform:rotate(360deg)}}
+.level-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow:auto;min-height:0;padding:3px}
+.level-btn{border:2px solid #d8deea;border-radius:14px;background:#f3f5fa;padding:10px 4px;font-weight:900;font-size:clamp(13px,2vw,19px);color:#273449}
+.level-btn.done{background:#d9f7e5;border-color:#1eaa58;color:#087b38}
+.level-btn:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.level-btn.locked{background:#e8ebf1;color:#7b8494;border-color:#d4d9e2}
+.unlock-note{font-size:clamp(12px,1.8vw,16px);font-weight:800;color:#a15b08;text-align:center}
+.level-btn.current{border-color:#ff9f26;box-shadow:0 0 0 3px #ffbd6540}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;font-weight:900;font-size:clamp(13px,2vw,21px)}
+.level-tag{color:#07833d;background:#dcf8e7;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.back-btn{border:0;background:#e9edf5;color:#273449;border-radius:10px;padding:7px 12px;font-weight:800}
+#levelScreen{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+#gameScreen{display:none;flex-direction:column;gap:clamp(8px,1.2vh,13px);min-height:0;flex:1}
+.level-heading{text-align:center;font-size:clamp(18px,3vw,28px);font-weight:900}
+.level-note{text-align:center;color:#64748b;font-size:clamp(12px,1.8vw,16px)}
+.quiz{gap:clamp(8px,1.2vh,13px)}
+@media(max-width:600px){.hero{gap:12px}.portrait-wrap{max-width:42%;height:100%}.level-menu{gap:7px}.level-btn{padding:9px 2px}}
+@media(max-height:650px){.hero{flex-basis:19vh}.level-menu{gap:6px}.level-btn{padding:6px 2px}}
+
+.media{flex:1;min-height:58px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#252d68,#54266d);isolation:isolate}
+.media:before,.media:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;z-index:-1;width:clamp(90px,20vw,180px);height:clamp(90px,20vw,180px);animation:orbitGlow 4s ease-in-out infinite}
+.media:before{left:7%;top:5%}.media:after{right:8%;bottom:-40%}
+.media-content{text-align:center;color:#fff;z-index:1;padding:8px}
+.media-title{font-size:clamp(17px,2.8vw,28px);font-weight:900;animation:softPulse 2s ease-in-out infinite}
+.media-subtitle{font-size:clamp(11px,1.5vw,15px);opacity:.85;margin-top:4px}
+.spark{position:absolute;color:#fff;opacity:.8;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.s1{left:22%;top:18%}.spark.s2{right:20%;top:18%;animation-delay:.7s}.spark.s3{right:10%;bottom:20%;animation-delay:1.2s}
+.equalizer{position:absolute;left:10%;right:10%;bottom:9%;height:20px;display:flex;align-items:center;justify-content:center;gap:5px}
+.equalizer i{display:block;width:5px;height:var(--h,12px);border-radius:20px;background:#f3c66b;animation:bars .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.equalizer i:nth-child(3n){--h:18px;--d:.2s}.equalizer i:nth-child(3n+1){--h:10px;--d:.4s}.equalizer i:nth-child(3n+2){--h:23px;--d:.1s}
+@keyframes bars{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1.15);opacity:1}}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.2);opacity:1}}
+@keyframes orbitGlow{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="portrait-wrap"><img class="portrait" src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/90af08d4-b30c-482b-b1ec-761fd35c56ed.png" alt="Science Quiz"></div><h1>Science<br>Quiz</h1></header>
+<section class="quiz">
+<div id="levelScreen"><div class="level-heading">কুইজৰ ১০টা লেভেল</div><div class="level-note">প্ৰতিটো লেভেলত ১০টা প্ৰশ্ন আছে। পৰৱৰ্তী লেভেল খুলিবলৈ ক্ৰমে ১, ২, ৩...টা শুদ্ধ উত্তৰ দিব লাগিব।</div><div class="unlock-note" id="unlockNote">লেভেল ১ খোলা আছে</div><div class="level-menu" id="levelMenu"></div>
+<div class="media"><div class="media-content"><div class="media-title">🔬 বিজ্ঞানৰ জ্ঞান 🔬</div><div class="media-subtitle">Science Quiz</div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="gameScreen">
+<div class="game-head"><button class="back-btn" id="backBtn">← লেভেল</button><span class="level-tag" id="levelLabel">1</span><span id="counter">প্ৰশ্ন 1 / 10</span></div>
+<div class="topline"><span>স্কোৰ: <b id="scoreTop">0</b></span><span id="totalProgress">মুঠ 0 / 100</span></div><div class="progress"><span id="progressBar"></span></div>
+<h2 class="question" id="question"></h2><div class="answers" id="answers"></div>
+<div class="media"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="media-content"><div class="media-title">🔬 বিজ্ঞানৰ জ্ঞান 🔬</div><div class="media-subtitle">Science Quiz</div></div><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bottom"><div class="score">মুঠ স্কোৰ: <span id="scoreBottom">0</span></div></div><button class="next" id="next" disabled>পৰৱৰ্তী প্ৰশ্ন</button>
+<div class="result" id="result"><h2 id="resultTitle">লেভেল সম্পূৰ্ণ!</h2><p id="finalScore"></p><p id="resultMessage"></p><button class="restart" id="retryLevel">পুনৰ চেষ্টা কৰক</button><button class="restart" id="toLevels">লেভেল বাছনি কৰক</button></div>
+</div></section></main>
+<script>
+const quiz = [
+{q:"পানীৰ ৰাসায়নিক সংকেত কি?",e:"💧",a:"H₂O",o:["CO₂", "O₂", "NaCl"]},
+{q:"উদ্ভিদে খাদ্য প্ৰস্তুত কৰা প্ৰক্ৰিয়াটোৰ নাম কি?",e:"🌿",a:"সালোক-সংশ্লেষণ",o:["শ্বসন", "বাষ্পীভৱন", "পৰিস্ৰৱণ"]},
+{q:"মানুহৰ শৰীৰৰ আটাইতকৈ ডাঙৰ অংগ কোনটো?",e:"🧍",a:"ছাল",o:["হৃদপিণ্ড", "যকৃত", "মগজু"]},
+{q:"মানুহৰ শৰীৰত তেজ পাম্প কৰা অংগ কোনটো?",e:"❤️",a:"হৃদপিণ্ড",o:["হাওঁফাওঁ", "বৃক্ক", "পাকস্থলী"]},
+{q:"পৃথিৱীৰ প্ৰাকৃতিক উপগ্ৰহটোৰ নাম কি?",e:"🌙",a:"চন্দ্ৰ",o:["মঙ্গল", "শুক্ৰ", "সূৰ্য"]},
+{q:"সূৰ্যৰ পৰা পৃথিৱীলৈ পোহৰ আহিবলৈ প্ৰায় কিমান সময় লাগে?",e:"☀️",a:"৮ মিনিট ২০ ছেকেণ্ড",o:["১ মিনিট", "৩০ মিনিট", "১ ঘণ্টা"]},
+{q:"বায়ুত সৰ্বাধিক পৰিমাণে থকা গেছ কোনটো?",e:"🌬️",a:"নাইট্ৰজেন",o:["অক্সিজেন", "কাৰ্বন ডাই-অক্সাইড", "হাইড্ৰজেন"]},
+{q:"শ্বাস-প্ৰশ্বাসৰ বাবে মানুহে কোনটো গেছ গ্ৰহণ কৰে?",e:"🫁",a:"অক্সিজেন",o:["নাইট্ৰজেন", "হিলিয়াম", "মিথেন"]},
+{q:"উদ্ভিদে সালোক-সংশ্লেষণৰ সময়ত কোনটো গেছ গ্ৰহণ কৰে?",e:"🍃",a:"কাৰ্বন ডাই-অক্সাইড",o:["অক্সিজেন", "নাইট্ৰজেন", "হাইড্ৰজেন"]},
+{q:"পৃথিৱীৰ আটাইতকৈ ওচৰৰ তৰা কোনটো?",e:"⭐",a:"সূৰ্য",o:["ধ্ৰুৱতৰা", "চিৰিয়াছ", "প্ৰক্সিমা চেণ্টৌৰি"]},
+{q:"পানীৰ উতলাংক সাধাৰণ বায়ুচাপত কিমান?",e:"🌡️",a:"১০০° চেলছিয়াছ",o:["০° চেলছিয়াছ", "৫০° চেলছিয়াছ", "১৫০° চেলছিয়াছ"]},
+{q:"পানীৰ হিমাংক কিমান?",e:"🧊",a:"০° চেলছিয়াছ",o:["১০° চেলছিয়াছ", "৫০° চেলছিয়াছ", "১০০° চেলছিয়াছ"]},
+{q:"শব্দ কোন মাধ্যমত চলাচল কৰিব নোৱাৰে?",e:"🔇",a:"শূন্যস্থান",o:["বায়ু", "পানী", "লোহা"]},
+{q:"পোহৰৰ বেগ প্ৰায় কিমান?",e:"💡",a:"প্ৰতি ছেকেণ্ডত ৩ লাখ কিলোমিটাৰ",o:["প্ৰতি ছেকেণ্ডত ৩০০ কিলোমিটাৰ", "প্ৰতি ছেকেণ্ডত ৩ হাজাৰ কিলোমিটাৰ", "প্ৰতি ঘণ্টাত ৩ লাখ কিলোমিটাৰ"]},
+{q:"বলৰ SI একক কি?",e:"🧲",a:"নিউটন",o:["জুল", "ৱাট", "পাস্কেল"]},
+{q:"শক্তিৰ SI একক কি?",e:"⚡",a:"জুল",o:["নিউটন", "ৱাট", "এম্পিয়াৰ"]},
+{q:"বিদ্যুৎ প্ৰবাহৰ SI একক কি?",e:"🔌",a:"এম্পিয়াৰ",o:["ভল্ট", "ওম", "ৱাট"]},
+{q:"বিদ্যুৎ বিভৱৰ SI একক কি?",e:"🔋",a:"ভল্ট",o:["এম্পিয়াৰ", "ওম", "কুলম্ব"]},
+{q:"কম্পাঙ্কৰ SI একক কি?",e:"〰️",a:"হাৰ্টজ",o:["নিউটন", "জুল", "মিটাৰ"]},
+{q:"উষ্ণতাৰ SI একক কি?",e:"🌡️",a:"কেলভিন",o:["চেলছিয়াছ", "ফাৰেনহাইট", "জুল"]},
+{q:"পৃথিৱীয়ে সূৰ্যক এবাৰ প্ৰদক্ষিণ কৰিবলৈ কিমান সময় লয়?",e:"🌍",a:"প্ৰায় ৩৬৫ দিন ৬ ঘণ্টা",o:["২৪ ঘণ্টা", "৩০ দিন", "১৮০ দিন"]},
+{q:"পৃথিৱীয়ে নিজৰ অক্ষত এবাৰ ঘূৰিবলৈ কিমান সময় লয়?",e:"🌏",a:"প্ৰায় ২৪ ঘণ্টা",o:["১২ ঘণ্টা", "৩০ দিন", "৩৬৫ দিন"]},
+{q:"সৌৰজগতৰ আটাইতকৈ ডাঙৰ গ্ৰহ কোনটো?",e:"🪐",a:"বৃহস্পতি",o:["শনি", "পৃথিৱী", "নেপচুন"]},
+{q:"সূৰ্যৰ আটাইতকৈ ওচৰৰ গ্ৰহ কোনটো?",e:"☀️",a:"বুধ",o:["শুক্ৰ", "পৃথিৱী", "মঙ্গল"]},
+{q:"ৰঙা গ্ৰহ বুলি কোনটো গ্ৰহক কোৱা হয়?",e:"🔴",a:"মঙ্গল",o:["শুক্ৰ", "বৃহস্পতি", "বুধ"]},
+{q:"বলয়ৰ বাবে বিখ্যাত গ্ৰহ কোনটো?",e:"🪐",a:"শনি",o:["বুধ", "মঙ্গল", "পৃথিৱী"]},
+{q:"সৌৰজগতত মুঠ গ্ৰহ কিমানটা?",e:"🪐",a:"৮টা",o:["৭টা", "৯টা", "১০টা"]},
+{q:"পৃথিৱীৰ বায়ুমণ্ডলৰ কোন স্তৰত অ'জন স্তৰ থাকে?",e:"🌤️",a:"ষ্ট্ৰেট'স্ফিয়াৰ",o:["ট্ৰ'প'স্ফিয়াৰ", "মেছ'স্ফিয়াৰ", "থাৰ্ম'স্ফিয়াৰ"]},
+{q:"ভূমিকম্প জোখাৰ আধুনিক পৰিমাণগত স্কেলৰ নাম কি?",e:"🌋",a:"ম'মেণ্ট মেগনিটিউড স্কেল",o:["চেলছিয়াছ স্কেল", "ম'হছ স্কেল", "বিউফৰ্ট স্কেল"]},
+{q:"আগ্নেয়গিৰিৰ পৰা ওলোৱা গলিত শিলক কি বোলে?",e:"🌋",a:"লাভা",o:["মেগমা সদায়", "গ্ৰেনাইট", "বালিচহীয়া শিল"]},
+{q:"মানুহৰ শৰীৰত সাধাৰণতে কিমানযোৰ ক্ৰম'জম থাকে?",e:"🧬",a:"২৩ যোৰ",o:["২২ যোৰ", "২৪ যোৰ", "৪৬ যোৰ"]},
+{q:"মানুহৰ শৰীৰৰ ৰক্তৰ ৰঙা ৰং কিহৰ বাবে হয়?",e:"🩸",a:"হিম'গ্লবিন",o:["ক্ল'ৰফিল", "ইনছুলিন", "প্লাজমা"]},
+{q:"ৰক্তৰ গোট নিৰ্ণয়ত কোন দুটা প্ৰধান প্ৰণালী ব্যৱহাৰ কৰা হয়?",e:"🩸",a:"ABO আৰু Rh",o:["DNA আৰু RNA", "A1 আৰু A2", "X আৰু Y"]},
+{q:"মানুহৰ শৰীৰত খাদ্য হজমৰ অধিকাংশ ক'ত হয়?",e:"🥗",a:"ক্ষুদ্ৰান্ত্ৰ",o:["বৃহদান্ত্ৰ", "অন্ননলী", "মুখগহ্বৰ"]},
+{q:"মানুহৰ শৰীৰৰ আটাইতকৈ ডাঙৰ গ্ৰন্থি কোনখন?",e:"🧠",a:"যকৃত",o:["থাইৰয়ড", "পিটুইটাৰী", "অগ্ন্যাশয়"]},
+{q:"ইনছুলিন কোন অংগই উৎপন্ন কৰে?",e:"🩺",a:"অগ্ন্যাশয়",o:["যকৃত", "বৃক্ক", "হৃদপিণ্ড"]},
+{q:"মানুহৰ শৰীৰত কিমানখন হাড় থাকে (প্ৰাপ্তবয়স্কত)?",e:"🦴",a:"২০৬খন",o:["২০১খন", "২১০খন", "৩০০খন"]},
+{q:"মানুহৰ মগজুৰ সুৰক্ষাৰ বাবে কোন হাড়ৰ গঠন থাকে?",e:"🧠",a:"মূৰৰ খুলি",o:["পাঁজৰ", "মেৰুদণ্ড", "শ্ৰোণী"]},
+{q:"শৰীৰৰ ভাৰসাম্য ৰখাত মগজুৰ কোন অংশই সহায় কৰে?",e:"🧠",a:"চেৰিবেলাম",o:["চেৰিব্ৰাম", "মেডুলা", "হাইপ'থেলামাছ"]},
+{q:"ভিটামিন C-ৰ অভাৱত কোন ৰোগ হয়?",e:"🍊",a:"স্কাৰ্ভি",o:["ৰিকেটছ", "বেৰিবেৰি", "ৰাতি কণা"]},
+{q:"ভিটামিন D-ৰ অভাৱত শিশুৰ কোন ৰোগ হ'ব পাৰে?",e:"☀️",a:"ৰিকেটছ",o:["স্কাৰ্ভি", "এনিমিয়া", "গয়টাৰ"]},
+{q:"ভিটামিন A-ৰ অভাৱত কি সমস্যা হ'ব পাৰে?",e:"👁️",a:"ৰাতি কণা",o:["স্কাৰ্ভি", "বেৰিবেৰি", "ৰিকেটছ"]},
+{q:"আয়'ডিনৰ অভাৱত কোন ৰোগ হয়?",e:"🧂",a:"গয়টাৰ",o:["স্কাৰ্ভি", "মেলেৰিয়া", "ডেংগু"]},
+{q:"লোহিত ৰক্তকণিকাৰ মুখ্য কাম কি?",e:"🩸",a:"অক্সিজেন পৰিবহণ",o:["হৰম'ন উৎপাদন", "খাদ্য হজম", "হাড় গঠন"]},
+{q:"শ্বেত ৰক্তকণিকাৰ মুখ্য কাম কি?",e:"🛡️",a:"সংক্ৰমণৰ বিৰুদ্ধে প্ৰতিৰক্ষা",o:["অক্সিজেন পৰিবহণ", "তেজ জমা কৰা", "শক্তি সঞ্চয়"]},
+{q:"ৰক্ত জমা হোৱাত কোন উপাদানে সহায় কৰে?",e:"🩹",a:"প্লেটলেট",o:["লোহিত ৰক্তকণিকা", "শ্বেত ৰক্তকণিকা", "প্লাজমাৰ পানী"]},
+{q:"উদ্ভিদৰ সেউজীয়া ৰঞ্জক পদাৰ্থৰ নাম কি?",e:"🌱",a:"ক্ল'ৰফিল",o:["হিম'গ্লবিন", "মেলানিন", "কেৰাটিন"]},
+{q:"উদ্ভিদৰ শিপাৰ মুখ্য কাম কি?",e:"🌳",a:"পানী আৰু খনিজ লৱণ শোষণ",o:["ফুল উৎপন্ন কৰা", "বীজ বিয়পোৱা", "পোহৰ শোষণ"]},
+{q:"উদ্ভিদৰ কোন অংশত সাধাৰণতে সালোক-সংশ্লেষণ হয়?",e:"🍀",a:"পাত",o:["শিপা", "ফুলৰ পাহি", "বীজ"]},
+{q:"বীজ অংকুৰণৰ বাবে সাধাৰণতে কি কি লাগে?",e:"🌾",a:"পানী, বায়ু আৰু উপযুক্ত উষ্ণতা",o:["কেৱল পোহৰ", "কেৱল মাটি", "নিমখ আৰু তেল"]},
+{q:"পৰাগযোগত পৰাগৰেণু ক'ৰ পৰা ক'লৈ যায়?",e:"🌼",a:"পুংকেশৰৰ পৰাগধানীৰ পৰা গৰ্ভমুণ্ডলৈ",o:["গৰ্ভাশয়ৰ পৰা শিপালৈ", "পাতৰ পৰা ফুললৈ", "শিপাৰ পৰা কাণ্ডলৈ"]},
+{q:"মৌমাখিয়ে উদ্ভিদৰ কোন প্ৰক্ৰিয়াত সহায় কৰে?",e:"🐝",a:"পৰাগযোগ",o:["শ্বসন", "বাষ্পীভৱন", "অংকুৰণ"]},
+{q:"কোন প্ৰাণীক স্তন্যপায়ী বুলি কোৱা হয়?",e:"🐘",a:"যি পোৱালিক গাখীৰ খুৱায়",o:["যি কণী পাৰে মাত্ৰ", "যাৰ পাখি থাকে", "যি পানীতহে থাকে"]},
+{q:"মাছৰ শ্বাস-প্ৰশ্বাসৰ মুখ্য অংগ কি?",e:"🐟",a:"ফুলকা",o:["হাওঁফাওঁ", "ছালৰ ৰোম", "ট্ৰেকিয়া"]},
+{q:"পখিলাৰ জীৱনচক্ৰত কেটাৰপিলাৰ কোন অৱস্থা?",e:"🦋",a:"পলু অৱস্থা",o:["কণী অৱস্থা", "পিউপা অৱস্থা", "প্ৰাপ্তবয়স্ক অৱস্থা"]},
+{q:"মেলেৰিয়া ৰোগ কোন জীৱাণুৰ দ্বাৰা হয়?",e:"🦟",a:"প্লাজম'ডিয়াম",o:["বেক্টেৰিয়া", "ভাইৰাছ", "ফাংগাছ"]},
+{q:"মেলেৰিয়া কোন মহৰ কামোৰৰ দ্বাৰা বিয়পে?",e:"🦟",a:"মাইকী এন'ফিলিছ মহ",o:["মতা এন'ফিলিছ মহ", "এডিছ মহ", "কিউলেক্সৰ মতা মহ"]},
+{q:"ডেংগু কোন মহে বিয়পায়?",e:"🦟",a:"এডিছ মহ",o:["এন'ফিলিছ মহ", "মাখি", "মৌমাখি"]},
+{q:"যক্ষ্মা ৰোগৰ কাৰক কি?",e:"🫁",a:"বেক্টেৰিয়া",o:["ভাইৰাছ", "প্ৰ'ট'জোৱা", "শেলাই"]},
+{q:"এণ্টিবায়'টিক সাধাৰণতে কিহৰ বিৰুদ্ধে ব্যৱহাৰ কৰা হয়?",e:"💊",a:"বেক্টেৰিয়াৰ সংক্ৰমণ",o:["ভাইৰাছৰ সকলো ৰোগ", "ভিটামিনৰ অভাৱ", "হাড় ভঙা"]},
+{q:"টিকাকৰণৰ মুখ্য উদ্দেশ্য কি?",e:"💉",a:"ৰোগৰ বিৰুদ্ধে প্ৰতিৰোধ ক্ষমতা গঢ়া",o:["শৰীৰৰ উচ্চতা বৃদ্ধি", "দৃষ্টিশক্তি বৃদ্ধি", "হজম বন্ধ কৰা"]},
+{q:"DNA-ৰ পূৰ্ণৰূপ কি?",e:"🧬",a:"Deoxyribonucleic Acid",o:["Ribonucleic Acid", "Deoxygenated Nitrogen Acid", "Dynamic Nuclear Atom"]},
+{q:"কোষৰ শক্তিঘৰ বুলি কাক কোৱা হয়?",e:"🔬",a:"মাইট'কণ্ড্ৰিয়া",o:["কেন্দ্ৰক", "ৰাইব'জম", "গ'লজি বডি"]},
+{q:"কোষৰ নিয়ন্ত্ৰণ কেন্দ্ৰ কোনটো?",e:"🔬",a:"কেন্দ্ৰক",o:["কোষবেৰ", "ৰসধানী", "মাইট'কণ্ড্ৰিয়া"]},
+{q:"উদ্ভিদ কোষৰ বাহিৰৰ দৃঢ় আৱৰণটোক কি বোলে?",e:"🌿",a:"কোষবেৰ",o:["কোষঝিল্লী", "কেন্দ্ৰক", "ক্ল'ৰ'প্লাষ্ট"]},
+{q:"এটা পৰমাণুৰ কেন্দ্ৰত কি থাকে?",e:"⚛️",a:"প্ৰ'টন আৰু নিউট্ৰন",o:["ইলেক্ট্ৰন মাত্ৰ", "অণু আৰু কোষ", "ফ'টন আৰু শব্দ"]},
+{q:"ঋণাত্মক আধান থকা কণাটো কোনটো?",e:"⚛️",a:"ইলেক্ট্ৰন",o:["প্ৰ'টন", "নিউট্ৰন", "নিউক্লিয়াছ"]},
+{q:"ধনাত্মক আধান থকা কণাটো কোনটো?",e:"⚛️",a:"প্ৰ'টন",o:["ইলেক্ট্ৰন", "নিউট্ৰন", "ফ'টন"]},
+{q:"আধানহীন উপ-পাৰমাণৱিক কণাটো কোনটো?",e:"⚛️",a:"নিউট্ৰন",o:["প্ৰ'টন", "ইলেক্ট্ৰন", "পজিট্ৰন"]},
+{q:"সাধাৰণ নিমখৰ ৰাসায়নিক নাম কি?",e:"🧂",a:"ছ'ডিয়াম ক্ল'ৰাইড",o:["ছ'ডিয়াম কাৰ্বনেট", "কেলচিয়াম অক্সাইড", "পটাছিয়াম নাইট্ৰেট"]},
+{q:"কাৰ্বন ডাই-অক্সাইডৰ ৰাসায়নিক সংকেত কি?",e:"🧪",a:"CO₂",o:["CO", "O₂", "C₂O"]},
+{q:"অক্সিজেনৰ ৰাসায়নিক সংকেত কি?",e:"🧪",a:"O₂",o:["O₃", "CO₂", "H₂"]},
+{q:"সোণৰ ৰাসায়নিক প্ৰতীক কি?",e:"🥇",a:"Au",o:["Ag", "Fe", "Cu"]},
+{q:"লোহাৰ ৰাসায়নিক প্ৰতীক কি?",e:"🔩",a:"Fe",o:["Au", "Al", "Pb"]},
+{q:"ৰূপৰ ৰাসায়নিক প্ৰতীক কি?",e:"🥈",a:"Ag",o:["Au", "Ar", "Si"]},
+{q:"pH মান ৭ থকা দ্ৰৱক সাধাৰণতে কেনে বুলি কোৱা হয়?",e:"🧪",a:"নিৰপেক্ষ",o:["অম্লীয়", "ক্ষাৰীয়", "ধাতৱীয়"]},
+{q:"নীলা লিটমাছ কাগজ অম্লত কি ৰঙৰ হয়?",e:"🧫",a:"ৰঙা",o:["নীলা", "সেউজীয়া", "হালধীয়া"]},
+{q:"এচিড আৰু ক্ষাৰৰ বিক্ৰিয়াত সাধাৰণতে কি উৎপন্ন হয়?",e:"⚗️",a:"লৱণ আৰু পানী",o:["কেৱল অক্সিজেন", "কেৱল হাইড্ৰজেন", "চেনি আৰু পানী"]},
+{q:"লোহাত মামৰ ধৰিবলৈ কোন দুটা বস্তুৰ উপস্থিতি লাগে?",e:"🔩",a:"অক্সিজেন আৰু পানী",o:["নাইট্ৰজেন আৰু তেল", "হিলিয়াম আৰু পোহৰ", "কাৰ্বন আৰু নিমখ মাত্ৰ"]},
+{q:"তাপৰ ভাল পৰিবাহী কোনটো?",e:"🔥",a:"তাম",o:["কাঠ", "ৰবৰ", "প্লাষ্টিক"]},
+{q:"চুম্বকৰ একে মেৰু দুটাৰ মাজত কি হয়?",e:"🧲",a:"বিকৰ্ষণ",o:["আকৰ্ষণ", "কোনো বল নাথাকে", "গলন"]},
+{q:"সমতল দাপোণত কেনে প্ৰতিবিম্ব গঠন হয়?",e:"🪞",a:"আভাসী আৰু থিয়",o:["বাস্তৱ আৰু ওলোটা", "বাস্তৱ আৰু থিয়", "আভাসী আৰু ওলোটা"]},
+{q:"মানুহৰ চকুৰ কোন অংশই পোহৰ নিয়ন্ত্ৰণ কৰে?",e:"👁️",a:"আইৰিছ",o:["ৰেটিনা", "কৰ্ণিয়া", "অপ্টিক স্নায়ু"]},
+{q:"কেমেৰাত ছবি ধৰা পেলোৱা অংশৰ সৈতে চকুৰ কোন অংশৰ তুলনা কৰা হয়?",e:"📷",a:"ৰেটিনা",o:["আইৰিছ", "লেন্সৰ পেশী", "চকুৰ পতা"]},
+{q:"উত্তল লেন্সে সমান্তৰাল পোহৰৰ ৰশ্মিক কি কৰে?",e:"🔍",a:"এটা বিন্দুত অভিসাৰী কৰে",o:["বিচ্ছুৰিত কৰে", "সম্পূৰ্ণ শোষণ কৰে", "দিশ সলনি নকৰে"]},
+{q:"বিদ্যুৎ বৰ্তনীত ফিউজৰ কাম কি?",e:"🔌",a:"অতিৰিক্ত প্ৰবাহ হ'লে বৰ্তনী বিচ্ছিন্ন কৰা",o:["ভল্টেজ বৃদ্ধি কৰা", "বিদ্যুৎ সঞ্চয় কৰা", "পোহৰ উৎপন্ন কৰা"]},
+{q:"ঘৰুৱা বিদ্যুৎ যোগানত সাধাৰণতে কোন ধৰণৰ প্ৰবাহ ব্যৱহাৰ হয়?",e:"🏠",a:"পৰিবৰ্তী প্ৰবাহ (AC)",o:["একমুখী প্ৰবাহ (DC)", "স্থিৰ আধান", "চুম্বকীয় প্ৰবাহ"]},
+{q:"বৈদ্যুতিক বাল্বত বৈদ্যুতিক শক্তি মূলতঃ কিহলৈ ৰূপান্তৰিত হয়?",e:"💡",a:"পোহৰ আৰু তাপ শক্তি",o:["শব্দ আৰু ৰাসায়নিক শক্তি", "গতিশক্তি মাত্ৰ", "নিউক্লীয় শক্তি"]},
+{q:"পৃথিৱীৰ মহাকৰ্ষণৰ বাবে বস্তুৰ কি হয়?",e:"🍎",a:"পৃথিৱীৰ ফালে আকৰ্ষিত হয়",o:["সূৰ্যৰ পৰা আঁতৰি যায়", "ওজন নোহোৱা হয়", "নিজে পোহৰ দিয়ে"]},
+{q:"ঘনত্ব উলিওৱাৰ সূত্ৰ কি?",e:"📐",a:"ভৰ ÷ আয়তন",o:["আয়তন ÷ ভৰ", "ভৰ × আয়তন", "বল ÷ সময়"]},
+{q:"গতিৰ SI একক কি?",e:"🏃",a:"মিটাৰ প্ৰতি ছেকেণ্ড",o:["কিলোগ্ৰাম", "নিউটন", "জুল"]},
+{q:"চাপৰ SI একক কি?",e:"🌊",a:"পাস্কেল",o:["নিউটন", "ৱাট", "হাৰ্টজ"]},
+{q:"পৃথিৱীৰ পৃষ্ঠত বস্তুৰ ওজন কোন বলৰ বাবে হয়?",e:"🌍",a:"মহাকৰ্ষণ বল",o:["ঘৰ্ষণ বল", "চুম্বকীয় বল", "বৈদ্যুতিক বল"]},
+{q:"পৰিবেশত খাদ্যশৃংখলৰ আৰম্ভণিতে সাধাৰণতে কোন থাকে?",e:"🌱",a:"উৎপাদক",o:["মাংসভোজী", "বিয়োজক", "পৰজীৱী"]},
+{q:"পৰিৱেশত মৃত জৈৱ পদাৰ্থ ভাঙি পেলোৱাত কোনে সহায় কৰে?",e:"🍄",a:"বিয়োজক",o:["উৎপাদক", "শীৰ্ষ মাংসভোজী", "পৰাগবাহক"]},
+{q:"বিশ্ব পৰিৱেশ দিৱস কেতিয়া পালন কৰা হয়?",e:"🌳",a:"৫ জুন",o:["২২ এপ্ৰিল", "১৬ ছেপ্টেম্বৰ", "১ ডিচেম্বৰ"]},
+{q:"পৃথিৱীৰ অধিকাংশ পানী ক'ত পোৱা যায়?",e:"🌊",a:"সাগৰ-মহাসাগৰত",o:["নদীত", "হ্ৰদত", "হিমবাহত"]},
+{q:"ওজোন স্তৰে সূৰ্যৰ কোন ক্ষতিকাৰক ৰশ্মি শোষণ কৰে?",e:"🌞",a:"অতিবেঙুনীয়া ৰশ্মি",o:["ইনফ্ৰাৰেড ৰশ্মি", "ৰেডিঅ' তৰংগ", "দৃশ্যমান সেউজীয়া পোহৰ"]},
+{q:"নৱীকৰণযোগ্য শক্তিৰ উৎস কোনটো?",e:"☀️",a:"সৌৰ শক্তি",o:["কয়লা", "পেট্ৰ'লিয়াম", "প্ৰাকৃতিক গেছ"]},
+{q:"জীৱাশ্ম ইন্ধনৰ উদাহৰণ কোনটো?",e:"⛽",a:"কয়লা",o:["সূৰ্যৰ পোহৰ", "বতাহ", "জোৱাৰ-ভাটা"]}
+];
+/* প্ৰতিটো প্ৰশ্নত সঠিক উত্তৰ আৰু তিনিটা বিকল্প মিহলাই দেখুওৱা হয়। */
+const questions = quiz.map((item, index) => {
+  const options = [...item.o, item.a];
+  // প্ৰশ্ন অনুসৰি স্থিৰভাৱে বিকল্পৰ ক্ৰম মিহলোৱা
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (index * 17 + i * 13 + 7) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q: item.q, o: options, a: options.indexOf(item.a) };
+});
+const LEVELS=10,PER_LEVEL=10,STORAGE_KEY="scienceQuizProgress_v1";
+let saved={completed:[],best:{},inProgress:null};try{saved={...saved,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch(e){}
+let level=0,questionIndex=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){}}
+function sound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;let tones,type,volume,duration,spacing;if(kind==="correct"){tones=[523.25,659.25,783.99,1046.5];type="sine";volume=.13;duration=.23;spacing=.13}else if(kind==="wrong"){tones=[220,165];type="triangle";volume=.07;duration=.23;spacing=.08}else{tones=[587.33,880];type="sine";volume=.045;duration=.12;spacing=.045}tones.forEach((f,i)=>{const t=now+i*spacing,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.02)});setTimeout(()=>ctx.close(),1200)}catch(e){}}
+// কোমল টেপ-সাউন্ড: পেজৰ যিকোনো ঠাইত ক্লিক/টেপ কৰিলে বাজিব
+ document.addEventListener("click",()=>sound("tap"),true);
+function isUnlocked(n){return n===0||saved.completed.includes(n-1)}
+function renderLevels(){
+  $("levelScreen").style.display="flex";$("gameScreen").style.display="none";
+  const menu=$("levelMenu");menu.innerHTML="";
+  for(let i=0;i<LEVELS;i++){
+    const done=saved.completed.includes(i),unlocked=isUnlocked(i);
+    const b=document.createElement("button");
+    b.className="level-btn"+(done?" done":"")+(i===level?" current":"")+(!unlocked?" locked":"");
+    b.textContent=done?"✓ "+(i+1):(!unlocked?"🔒 ":"")+(i+1);
+    b.disabled=!unlocked;
+    if(unlocked)b.onclick=()=>startLevel(i);
+    menu.appendChild(b);
+  }
+  const next=saved.completed.length>=LEVELS? "সকলো ১০টা লেভেল সম্পূৰ্ণ হৈছে!":`লেভেল ${Math.min(LEVELS,saved.completed.length+1)} খোলা আছে`;
+  $("unlockNote").textContent=next;
+}
+function startLevel(n){
+  if(!isUnlocked(n))return;
+  level=n;questionIndex=0;score=0;answered=false;
+  saved.inProgress={level:n,index:0,score:0};save();
+  $("levelScreen").style.display="none";$("gameScreen").style.display="flex";
+  $("result").style.display="none";$("question").style.display="flex";
+  $("answers").style.display="grid";$("next").style.display="block";
+  $("backBtn").style.display="inline-block";
+  document.querySelector("#gameScreen .media").style.display="flex";
+  document.querySelector("#gameScreen .bottom").style.display="flex";
+  renderQuestion();
+}
+function renderQuestion(){answered=false;const gi=level*10+questionIndex,item=questions[gi];$("levelLabel").textContent=String(level+1);$("counter").textContent=`প্ৰশ্ন ${questionIndex+1} / 10`;$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("totalProgress").textContent=`মুঠ ${gi+1} / 100`;$("progressBar").style.width=(questionIndex/10*100)+"%";$("question").textContent=item.q;$("answers").innerHTML="";item.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)});$("next").disabled=true;$("next").classList.remove("ready");$("next").textContent=questionIndex===9?"লেভেল সম্পূৰ্ণ কৰক":"পৰৱৰ্তী প্ৰশ্ন"}
+function choose(choice){if(answered)return;answered=true;const correct=questions[level*10+questionIndex].a;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});if(choice===correct){score++;sound("correct")}else sound("wrong");$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("next").disabled=false;$("next").classList.add("ready");saved.inProgress={level,index:questionIndex,score};save()}
+$("next").onclick=()=>{if(!answered)return;if(questionIndex<9){questionIndex++;saved.inProgress={level,index:questionIndex,score};save();renderQuestion()}else completeLevel()};
+function completeLevel(){
+  const required=level+1;
+  const passed=score>=required;
+  saved.best[level]=Math.max(saved.best[level]||0,score);
+  if(passed&&!saved.completed.includes(level))saved.completed.push(level);
+  saved.inProgress=null;save();
+  $("progressBar").style.width="100%";
+  $("question").style.display="none";$("answers").style.display="none";
+  document.querySelector("#gameScreen .media").style.display="none";
+  document.querySelector("#gameScreen .bottom").style.display="none";
+  $("next").style.display="none";$("backBtn").style.display="none";
+  $("result").style.display="flex";
+  $("finalScore").textContent=`আপোনাৰ স্কোৰ: ${score} / 10`;
+  $("resultTitle").textContent=passed?"লেভেল সম্পূৰ্ণ!":"চেলেঞ্জ সম্পূৰ্ণ নহ'ল";
+  if(passed){
+    $("resultMessage").textContent=level===LEVELS-1
+      ?"অভিনন্দন! আপুনি সকলো ১০টা লেভেল জয় কৰিছে।"
+      :`আপুনি ${required}টা বা তাতকৈ অধিক শুদ্ধ উত্তৰ দিছে। এতিয়া লেভেল ${level+2} আনলক হৈছে।`;
+    $("retryLevel").style.display="none";
+  }else{
+    $("resultMessage").textContent=`এই লেভেল খুলিবলৈ কমেও ${required}টা শুদ্ধ উত্তৰ লাগিব। পুনৰ চেষ্টা কৰক!`;
+    $("retryLevel").style.display="inline-block";
+  }
+}
+$("backBtn").onclick=()=>{saved.inProgress=null;save();renderLevels()};
+$("retryLevel").onclick=()=>startLevel(level);
+$("toLevels").onclick=renderLevels;
+renderLevels();
+</script></body></html>

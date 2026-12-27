@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>বিশ্বৰ মাছ আৰু জলজ প্ৰাণীৰ কুইজ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans Assamese","Noto Sans Bengali","Arial",sans-serif;
+  color:#172033;
+  background:radial-gradient(circle at 15% 10%,#1a4a6e 0,#0d2a45 48%,#061620 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.5vw,18px);
+}
+.app{
+  width:min(100%,1050px);height:100%;max-height:950px;
+  display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);
+}
+.hero{
+  flex:0 0 clamp(112px,25vh,260px);min-height:0;
+  border-radius:clamp(18px,3vw,34px);
+  background:linear-gradient(110deg,#0ea5e9,#38bdf8 45%,#7dd3fc);
+  box-shadow:0 7px 24px #0ea5e955,inset 0 0 0 2px #ffffff55;
+  display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,3vw,34px);
+  padding:14px;text-align:left;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #fff7;border-radius:50%;width:150px;height:150px}
+.hero:before{left:-65px;top:-80px}.hero:after{right:-70px;bottom:-100px}
+.hero h1{
+  font-size:clamp(22px,4.2vw,42px);font-weight:900;line-height:1.3;
+  color:#0c4a6e;text-shadow:0 2px 0 #fff8,0 4px 10px #0c4a6e40;
+  position:relative;z-index:1;text-align:left;
+}
+.portrait-wrap{height:100%;max-height:220px;aspect-ratio:1;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.portrait-wrap:before{content:"";position:absolute;inset:-7px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 10px #fff,0 0 20px #0ea5e9;animation:photoRing 2.5s linear infinite}
+.portrait-wrap:after{content:"";position:absolute;inset:-12px;border-radius:35px;border:2px dashed #fff9;animation:photoSpin 9s linear infinite}
+.portrait{width:100%;height:100%;max-height:none;aspect-ratio:1;border:0;position:relative;z-index:1;border-radius:20px;object-fit:cover}
+@keyframes photoRing{0%,100%{box-shadow:0 0 8px #fff,0 0 15px #0ea5e9}50%{box-shadow:0 0 18px #fff,0 0 32px #0284c7}}
+@keyframes photoSpin{to{transform:rotate(360deg)}}
+.quiz{
+  flex:1;min-height:0;background:#fff;border-radius:clamp(20px,3vw,34px);
+  padding:clamp(13px,2.4vw,25px);display:flex;flex-direction:column;
+  gap:clamp(8px,1.35vh,14px);box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,2.1vw,22px);font-weight:800}
+.progress{height:clamp(10px,1.7vh,17px);background:#dedfe3;border-radius:99px;overflow:hidden;flex-shrink:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#0ea5e9,#38bdf8);border-radius:99px;transition:width .3s}
+.question{
+  font-size:clamp(17px,2.9vw,30px);font-weight:900;line-height:1.35;
+  min-height:2.1em;display:flex;align-items:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,14px);flex-shrink:0}
+.answer{
+  min-height:clamp(48px,8.5vh,84px);border:3px solid #dce1eb;border-radius:clamp(13px,2vw,22px);
+  background:#f2f5fb;color:#1d293b;text-align:left;padding:8px clamp(10px,2vw,22px);
+  font-size:clamp(13px,2.1vw,21px);font-weight:750;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.answer:active{transform:scale(.98)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#d9f7e5;border-color:#20a65a;color:#126b37}
+.answer.wrong{background:#ffe0e0;border-color:#e24b4b;color:#a51e1e}
+.media{
+  flex:1;min-height:58px;border-radius:18px;overflow:hidden;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0c4a6e,#0369a1);isolation:isolate;
+}
+.media:before,.media:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;z-index:-1;width:clamp(90px,20vw,180px);height:clamp(90px,20vw,180px);animation:orbitGlow 4s ease-in-out infinite}
+.media:before{left:7%;top:5%}.media:after{right:8%;bottom:-40%}
+.media-content{text-align:center;color:#fff;z-index:1;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.media-title{font-size:clamp(15px,2.5vw,24px);font-weight:900;animation:softPulse 2s ease-in-out infinite}
+.media-subtitle{font-size:clamp(11px,1.5vw,14px);opacity:.85}
+.q-svg{width:clamp(70px,18vw,140px);height:clamp(50px,12vw,100px);margin:2px 0}
+.spark{position:absolute;color:#fff;opacity:.8;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.s1{left:22%;top:18%}.spark.s2{right:20%;top:18%;animation-delay:.7s}.spark.s3{right:10%;bottom:20%;animation-delay:1.2s}
+.equalizer{position:absolute;left:10%;right:10%;bottom:9%;height:18px;display:flex;align-items:center;justify-content:center;gap:4px}
+.equalizer i{display:block;width:4px;height:var(--h,10px);border-radius:20px;background:#7dd3fc;animation:bars .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.equalizer i:nth-child(3n){--h:16px;--d:.2s}.equalizer i:nth-child(3n+1){--h:8px;--d:.4s}.equalizer i:nth-child(3n+2){--h:20px;--d:.1s}
+@keyframes bars{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1.15);opacity:1}}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.2);opacity:1}}
+@keyframes orbitGlow{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.score{font-size:clamp(15px,2.4vw,23px);font-weight:850}
+.next{
+  min-height:clamp(48px,7.5vh,72px);border:0;border-radius:18px;
+  background:#a9a9a9;color:#fff;font-size:clamp(17px,2.8vw,26px);font-weight:900;
+  width:100%;cursor:not-allowed;flex-shrink:0;
+}
+.next.ready{background:linear-gradient(100deg,#0ea5e9,#38bdf8);cursor:pointer;box-shadow:0 5px 14px #0ea5e945}
+.result{display:none;text-align:center;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.result h2{font-size:clamp(25px,5vw,46px)}
+.result p{font-size:clamp(17px,2.8vw,26px);font-weight:800}
+.restart{border:0;border-radius:14px;padding:13px 30px;background:#0ea5e9;color:#fff;font-size:18px;font-weight:900;margin:4px}
+.level-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;overflow:auto;min-height:0;padding:3px}
+.level-btn{border:2px solid #d8deea;border-radius:14px;background:#f3f5fa;padding:9px 3px;font-weight:900;font-size:clamp(12px,1.9vw,17px);color:#273449}
+.level-btn.done{background:#d9f7e5;border-color:#1eaa58;color:#087b38}
+.level-btn:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.level-btn.locked{background:#e8ebf1;color:#7b8494;border-color:#d4d9e2}
+.unlock-note{font-size:clamp(12px,1.8vw,16px);font-weight:800;color:#0369a1;text-align:center}
+.level-btn.current{border-color:#0ea5e9;box-shadow:0 0 0 3px #38bdf840}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;font-weight:900;font-size:clamp(13px,2vw,21px)}
+.level-tag{color:#0369a1;background:#e0f2fe;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.back-btn{border:0;background:#e9edf5;color:#273449;border-radius:10px;padding:7px 12px;font-weight:800}
+#levelScreen{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
+#gameScreen{display:none;flex-direction:column;gap:clamp(8px,1.2vh,13px);min-height:0;flex:1}
+.level-heading{text-align:center;font-size:clamp(17px,2.8vw,26px);font-weight:900}
+.level-note{text-align:center;color:#64748b;font-size:clamp(11px,1.7vw,15px)}
+@media (max-width:600px){
+  body{padding:6px}
+  .app{gap:7px}
+  .hero{flex-basis:clamp(105px,22vh,205px);border-radius:24px;gap:12px}
+  .portrait-wrap{max-width:42%;height:100%}
+  .quiz{padding:12px;gap:8px;border-radius:24px}
+  .question{min-height:2em}
+  .answer{min-height:clamp(46px,7.5vh,66px);border-width:2px}
+  .media{min-height:55px}
+  .next{min-height:48px}
+  .level-menu{gap:6px}
+  .level-btn{padding:8px 2px}
+}
+@media (max-height:650px){
+  .hero{flex-basis:19vh}
+  .quiz{gap:6px;padding:10px}
+  .answer{min-height:42px}
+  .question{font-size:clamp(15px,2.5vw,22px);min-height:1.7em}
+  .media{min-height:50px}
+  .next{min-height:42px}
+  .level-menu{gap:5px}
+  .level-btn{padding:6px 2px}
+}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero">
+  <div class="portrait-wrap">
+    <img class="portrait" src="https://i.supaimg.com/ad054955-8497-4a46-a57a-d32ab8732ea1/7b594a09-c0f6-4453-9377-d039b11c6a10.png" alt="মাছৰ কুইজ">
+  </div>
+  <h1>বিশ্বৰ মাছ<br>আৰু জলজ প্ৰাণীৰ<br>কুইজ</h1>
+</header>
+<section class="quiz">
+<div id="levelScreen">
+  <div class="level-heading">কুইজৰ ২০টা লেভেল</div>
+  <div class="level-note">প্ৰতিটো লেভেলত ১০টা প্ৰশ্ন। পৰৱৰ্তী লেভেল খুলিবলৈ ক্ৰমে ১, ২, ৩...টা শুদ্ধ উত্তৰ দিব লাগিব।</div>
+  <div class="unlock-note" id="unlockNote">লেভেল ১ খোলা আছে</div>
+  <div class="level-menu" id="levelMenu"></div>
+  <div class="media">
+    <div class="media-content">
+      <div class="media-title">🐠 মাছ আৰু জলজ জীৱ 🐙</div>
+      <div class="media-subtitle">কোনে কি জানে মাছৰ বিষয়ে?</div>
+    </div>
+    <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+    <div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+<div id="gameScreen">
+  <div class="game-head">
+    <button class="back-btn" id="backBtn">← লেভেল</button>
+    <span class="level-tag" id="levelLabel">1</span>
+    <span id="counter">প্ৰশ্ন 1 / 10</span>
+  </div>
+  <div class="topline"><span>স্কোৰ: <b id="scoreTop">0</b></span><span id="totalProgress">মুঠ 0 / 200</span></div>
+  <div class="progress"><span id="progressBar"></span></div>
+  <h2 class="question" id="question"></h2>
+  <div class="answers" id="answers"></div>
+  <div class="media" id="qMedia">
+    <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+    <div class="media-content" id="mediaInner">
+      <div class="media-title" id="mediaEmoji">🐠</div>
+      <svg class="q-svg" id="qSvg" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="media-subtitle" id="mediaSub">মাছৰ জগত</div>
+    </div>
+    <div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="bottom"><div class="score">মুঠ স্কোৰ: <span id="scoreBottom">0</span></div></div>
+  <button class="next" id="next" disabled>পৰৱৰ্তী প্ৰশ্ন</button>
+  <div class="result" id="result">
+    <h2 id="resultTitle">লেভেল সম্পূৰ্ণ!</h2>
+    <p id="finalScore"></p>
+    <p id="resultMessage"></p>
+    <button class="restart" id="retryLevel">পুনৰ চেষ্টা কৰক</button>
+    <button class="restart" id="toLevels">লেভেল বাছনি কৰক</button>
+  </div>
+</div>
+</section>
+</main>
+<script>
+/* ========== ২০০ টা প্ৰশ্ন (Assamese) ========== */
+const quiz = [
+/* Level 1 – মৌলিক */
+{q:"বিশ্বৰ সৰ্ববৃহৎ মাছ কোনটো?",e:"🐋",a:"ৱেল শ্বাৰ্ক",o:["ব্লিউ ৱেল","গ্ৰেট হোৱাইট শ্বাৰ্ক","বাস্কিং শ্বাৰ্ক"]},
+{q:"ব্লিউ ৱেল কিয় মাছ নহয়?",e:"🐋",a:"ই স্তন্যপায়ী প্ৰাণী",o:["ই উৰিব পাৰে","ই মাছৰ দৰে সাঁতুৰে","ই সৰু"]},
+{q:"বিশ্বৰ সৰ্বসৰু মাছবোৰৰ ভিতৰত এটা হৈছে:",e:"🐟",a:"পেড’চাইপ্ৰিছ প্ৰ’জেনেটিকা",o:["গ’বী","এংগেলফিশ","ক্লাউনফিশ"]},
+{q:"ৱেল শ্বাৰ্ক মূলতঃ কি খায়?",e:"🦈",a:"প্লাংকটন",o:["ডলফিন","চুঙা মাছ","কাছ"]},
+{q:"মাছৰ শ্বাস-প্ৰশ্বাসৰ বাবে কি ব্যৱহাৰ হয়?",e:"🫧",a:"গিল (কান)",o:["নাক","ফুসফুস","ছাল"]},
+{q:"সাগৰীয় পানীত বাস কৰা মাছক কি বোলে?",e:"🌊",a:"লৱণজলীয় মাছ",o:["মিঠাজলীয় মাছ","নদীৰ মাছ","পুকুৰৰ মাছ"]},
+{q:"অ’ক্ট’পাছৰ কেইটা হাত থাকে?",e:"🐙",a:"৮ টা",o:["৬ টা","১০ টা","৪ টা"]},
+{q:"স্কোৱিডৰ কেইটা হাত/টেনটেকল থাকে?",e:"🦑",a:"১০ টা",o:["৮ টা","৬ টা","১২ টা"]},
+{q:"মান্টা ৰে কি ধৰণৰ জীৱ?",e:"蝠",a:"ৰে (Ray)",o:["শ্বাৰ্ক","ডলফিন","ৱেল"]},
+{q:"মাছৰ শৰীৰৰ বাহিৰত থকা শক্ত প্ৰতিৰক্ষাক কি বোলে?",e:"🛡️",a:"স্কেল (আঁইচ)",o:["চুলি","নখ","শিং"]},
+
+/* Level 2 */
+{q:"বিশ্বৰ দ্ৰুততম মাছ বুলি গণ্য কৰা হয়:",e:"💨",a:"ছেইলফিশ",o:["টুনা","মাৰ্লিন","শ্বাৰ্ক"]},
+{q:"ছিহ’ৰ্ছ কেনেকৈ সাঁতুৰে?",e:"🐴",a:"উলম্বভাৱে",o:["অনুভূমিকভাৱে","ওলোটা","বতাহত"]},
+{q:"পাফাৰফিশ বিপদত কেনে কৰে?",e:"🐡",a:"পানী গ্ৰহণ কৰি ফুলি উঠে",o:["গুচি যায়","আক্ৰমণ কৰে","ৰং সলায়"]},
+{q:"ইলেক্ট্ৰিক ঈল কি উৎপন্ন কৰিব পাৰে?",e:"⚡",a:"বিদ্যুৎ",o:["পোহৰ","বিষ","ধোঁৱা"]},
+{q:"ক্লাউনফিশ কিৰ সৈতে সহজীৱন কৰে?",e:"🪸",a:"এনিম’ন",o:["ক’ৰেল","শ্বাৰ্ক","ৱেল"]},
+{q:"মাছৰ বয়স জানিবলৈ কি চাই?",e:"📅",a:"অ’ট’লিথ বা স্কেলৰ ৰিং",o:["চকু","দাত","গিল"]},
+{q:"গ্ৰীনলেণ্ড শ্বাৰ্কৰ জীৱনকাল প্ৰায়:",e:"🦈",a:"৪০০ বছৰলৈকে",o:["৫০ বছৰ","১০০ বছৰ","২০ বছৰ"]},
+{q:"ষ্ট’নফিশ কিয় বিপদজনক?",e:"☠️",a:"অতি বিষাক্ত কাঁটা থাকে",o:["ডাঙৰ দাঁত","বিদ্যুৎ","গতি"]},
+{q:"ফ্লাইং ফিশ কেনেকৈ ‘উৰে’?",e:"✈️",a:"বতাহত গ্লাইড কৰে",o:["পাখিৰে উৰে","জাম্প মাত্ৰ","বতাহ সৃষ্টি কৰে"]},
+{q:"মাডস্কিপাৰ কি কৰিব পাৰে?",e:"🦶",a:"পানীৰ বাহিৰত চলিব পাৰে",o:["উৰিব পাৰে","মাটিত খোজ কাঢ়ে নাই","গুটি খায়"]},
+
+/* Level 3 */
+{q:"ব্লিউ ৱেলৰ শিশুৱে প্ৰতিদিন কিমান গাখীৰ খায়?",e:"🍼",a:"৫০-১৫০ গেলন",o:["৫ গেলন","১০ গেলন","২ গেলন"]},
+{q:"শ্বাৰ্কৰ মগজুৰ কিমান অংশ গোন্ধৰ বাবে?",e:"👃",a:"প্ৰায় ১৪%",o:["৫%","৫০%","২%"]},
+{q:"প’ৰকিউপাইন ফিশ বিপদত কি কৰে?",e:"🦔",a:"ফুলি উঠি কাঁটা ওলায়",o:["গুচি যায়","ৰং সলায়","আক্ৰমণ কৰে"]},
+{q:"চিহ’ৰ্ছৰ পুংজনে কি কৰে?",e:"🤰",a:"ডিম পৰিবহণ কৰে",o:["ডিম পাৰে","গুচি যায়","ৰং সলায়"]},
+{q:"আৰাপাইমা কোন অঞ্চলৰ?",e:"🏞️",a:"এমেজন নদী",o:["গঙ্গা","নাইল","মিছিছিপি"]},
+{q:"মেকং জায়েণ্ট কেটফিশ কি?",e:"🐟",a:"বিশ্বৰ অন্যতম বৃহৎ মিঠাজলীয় মাছ",o:["সৰু মাছ","সাগৰীয় মাছ","শ্বাৰ্ক"]},
+{q:"ক’য়েলাকাণ্থ কি?",e:"🦴",a:"জীৱন্ত জীৱাশ্মা বুলি গণ্য কৰা মাছ",o:["নতুন মাছ","শ্বাৰ্ক","ডলফিন"]},
+{q:"অ’আৰফিশ কিমান দীঘল হ’ব পাৰে?",e:"📏",a:"৮ মিটাৰলৈকে",o:["২ মিটাৰ","৪ মিটাৰ","১ মিটাৰ"]},
+{q:"ম’লা (Sunfish) কি?",e:"☀️",a:"অতি গধুৰ হাড়যুক্ত মাছ",o:["সৰু মাছ","শ্বাৰ্ক","ৱেল"]},
+{q:"ডেভিলছ হ’ল পাপফিশ কিয় বিৰল?",e:"🌵",a:"মাত্ৰ এটা ঠাইত পোৱা যায়",o:["সকলো ঠাইত আছে","সাগৰত থাকে","নদীত থাকে"]},
+
+/* Level 4 */
+{q:"মাছৰ অধিকাংশই কেনেকৈ সাঁতুৰে?",e:"↔️",a:"আগলৈ",o:["পিছলৈ","ওপৰলৈ","তললৈ"]},
+{q:"কিছুমান মাছে পিছলৈ সাঁতুৰিব পাৰেনে?",e:"🔄",a:"হয়, কিছুমানে পাৰে",o:["নাই","সকলোৱে পাৰে","কেৱল শ্বাৰ্কে"]},
+{q:"মাছৰ সোৱাদ গ্ৰহণ ক’ত হয়?",e:"👅",a:"কিছুমানৰ গোটেই শৰীৰত",o:["কেৱল মুখত","কেৱল জিভাত","নাকত"]},
+{q:"ক্লিনাৰ ৰাছ কি কৰে?",e:"🧼",a:"আন মাছৰ পৰা পৰজীৱী আঁতৰায়",o:["আক্ৰমণ কৰে","খাদ্য চুৰি কৰে","গুচি যায়"]},
+{q:"মাছৰ স্মৃতিশক্তি কেনেকুৱা?",e:"🧠",a:"দীৰ্ঘম্যাদী স্মৃতি আছে",o:["৩ ছেকেণ্ড","নাই","কেৱল ১ দিন"]},
+{q:"ছালমন ঘৰলৈ কেনেকৈ উভতি আহে?",e:"👃",a:"ঘৰৰ নদীৰ গোন্ধ মনত ৰাখে",o:["দৃষ্টিৰে","শব্দৰে","বতাহৰে"]},
+{q:"কিছুমান মাছে টুল ব্যৱহাৰ কৰেনে?",e:"🔧",a:"হয়, শিলেৰে শামুক ভাঙে",o:["নাই","কেৱল শ্বাৰ্কে","মানুহে দিলে"]},
+{q:"মাছৰ ৰং কেনেকৈ দেখে?",e:"👁️",a:"অধিকাংশই টেট্ৰাক্ৰ’মেটিক",o:["মানুহৰ দৰে","ৰং নেদেখে","কেৱল ক’লা-বগা"]},
+{q:"হেৰিং কি শুনিব পাৰে?",e:"👂",a:"আল্ট্ৰাছাউণ্ড",o:["কেৱল মানুহৰ শব্দ","কিছুমানে শুনিব নোৱাৰে","কেৱল নিজৰ"]},
+{q:"মাছৰ গিলত কি হয়?",e:"🫁",a:"অক্সিজেন আদান-প্ৰদান",o:["খাদ্য হজম","ৰক্ত সঞ্চালন","স্মৃতি"]},
+
+/* Level 5 */
+{q:"ৱেল শ্বাৰ্কৰ দাঁত কিমান?",e:"🦷",a:"হাজাৰ হাজাৰ সৰু দাঁত",o:["কোনো দাঁত নাই","১০০ টা","৫০ টা"]},
+{q:"ব্লুফিন টুনাৰ গতি কিমান হ’ব পাৰে?",e:"🚀",a:"অতি দ্ৰুত (প্ৰায় ৭০+ কিমি/ঘণ্টা)",o:["অতি লেহেম","মাত্ৰ ১০ কিমি","উৰিব পাৰে"]},
+{q:"গ্ৰেট হোৱাইট শ্বাৰ্কৰ লিভাৰ কিয় ডাঙৰ?",e:"🛢️",a:"শক্তি সংৰক্ষণৰ বাবে",o:["সাঁতুৰিবলৈ","খাদ্যৰ বাবে","ৰঙৰ বাবে"]},
+{q:"এংগেলফিশ ক’ত পোৱা যায়?",e:"🐠",a:"ক’ৰেল ৰীফত",o:["নদীত","হিমালয়ত","মৰুভূমিত"]},
+{q:"বিটা মাছ কিয় বিখ্যাত?",e:"🥊",a:"ৰং আৰু যুদ্ধপ্ৰিয়তা",o:["আকাৰ","গতি","খাদ্য"]},
+{q:"ডিস্কাছ মাছ ক’ৰ?",e:"🇧🇷",a:"এমেজন",o:["অষ্ট্ৰেলিয়া","আফ্ৰিকা","এছিয়া"]},
+{q:"গুৰামি কি ধৰণৰ মাছ?",e:"🫧",a:"লেবিৰিন্থ অৰ্গান থকা মাছ",o:["শ্বাৰ্ক","ৰে","ৱেল"]},
+{q:"পেকক চিচলিড কিয় আকৰ্ষণীয়?",e:"🦚",a:"সুন্দৰ ৰঙৰ বাবে",o:["আকাৰ","গতি","বিষ"]},
+{q:"ফ্লাৱাৰহৰ্ণ চিচলিড কি?",e:"🌸",a:"ৰঙীন একুৱাৰিয়াম মাছ",o:["সাগৰীয় মাছ","শ্বাৰ্ক","ডলফিন"]},
+{q:"চেলেষ্টিয়েল পাৰ্ল ডেনিঅ’ কিমান সৰু?",e:"✨",a:"প্ৰায় ১ ইঞ্চি",o:["১ ফুট","৫ ইঞ্চি","১০ ইঞ্চি"]},
+
+/* Level 6 */
+{q:"অ’ক্ট’পাছৰ মগজু কেনেকৈ বিতৰণ?",e:"🧠",a:"হাতত বহু নিউৰ’ন থাকে",o:["কেৱল মূৰত","নাই","গিলত"]},
+{q:"স্কোৱিডে কেনেকৈ গতি কৰে?",e:"💨",a:"জেট প্ৰ’পালচন",o:["পাখিৰে","খোজেৰে","বতাহত"]},
+{q:"কাটলফিছ কি কৰিব পাৰে?",e:"🎨",a:"ৰং সলনি কৰিব পাৰে",o:["উৰিব পাৰে","মাটিত চলিব","বিদ্যুৎ"]},
+{q:"জেলিফিশ কি?",e:"🪼",a:"মাছ নহয়, চিনিডাৰিয়ান",o:["মাছ","শ্বাৰ্ক","ৱেল"]},
+{q:"ষ্টাৰফিছ কি?",e:"⭐",a:"মাছ নহয়, একাইন’ডাৰ্ম",o:["মাছ","শ্বাৰ্ক","অ’ক্ট’পাছ"]},
+{q:"ষ্টাৰফিছে কি পুনৰুৎপাদন কৰিব পাৰে?",e:"🔄",a:"হাত",o:["মূৰ","গিল","চকু"]},
+{q:"চী-হ’ৰ্ছৰ খাদ্য কি?",e:"🦐",a:"সৰু ক্ৰাষ্টেচিয়ান",o:["বড় মাছ","শৈবাল মাত্ৰ","প্লাংকটন মাত্ৰ"]},
+{q:"ম’ৰে ঈল ক’ত লুকাই থাকে?",e:"🕳️",a:"শিলাৰ ফাটত",o:["বালিৰ তলত","পানীৰ ওপৰত","নদীত"]},
+{q:"বাৰাকুডা কি ধৰণৰ মাছ?",e:"🦷",a:"মাংসাহাৰী সাগৰীয় মাছ",o:["শাঁহভোজী","প্লাংকটনভোজী","মিঠাজলীয়"]},
+{q:"টুনা কিয় গুৰুত্বপূৰ্ণ?",e:"🍣",a:"খাদ্য আৰু অৰ্থনীতিৰ বাবে",o:["কেৱল একুৱাৰিয়াম","বিষাক্ত","উৰিব পাৰে"]},
+
+/* Level 7 */
+{q:"লৱণজলীয় মাছৰ উদাহৰণ:",e:"🌊",a:"টুনা, শ্বাৰ্ক, ক্লাউনফিশ",o:["কই, ৰ’হু, কাতলা","গুৰামি","চিচলিড"]},
+{q:"মিঠাজলীয় মাছৰ উদাহৰণ:",e:"🏞️",a:"ৰ’হু, কই, কাতলা",o:["ৱেল শ্বাৰ্ক","টুনা","বাৰাকুডা"]},
+{q:"ব্ৰাহ্মপুত্ৰ নদীৰ মাছৰ উদাহৰণ:",e:"🇮🇳",a:"ৰ’হু, কাতলা, বাইম",o:["ৱেল শ্বাৰ্ক","টুনা","ম’লা"]},
+{q:"গঙ্গা নদীৰ বিখ্যাত মাছ:",e:"🇮🇳",a:"হিলছা, ৰ’হু",o:["শ্বাৰ্ক","ৱেল","অ’ক্ট’পাছ"]},
+{q:"এছিয়াৰ সৰ্ববৃহৎ মিঠাজলীয় মাছবোৰৰ ভিতৰত:",e:"🐟",a:"মেকং জায়েণ্ট কেটফিশ",o:["গ’বী","ক্লাউনফিশ","বিটা"]},
+{q:"আফ্ৰিকাৰ বিখ্যাত মাছ:",e:"🌍",a:"নাইল পাৰ্চ",o:["ৱেল শ্বাৰ্ক","ব্লিউ ৱেল","ম’লা"]},
+{q:"অষ্ট্ৰেলিয়াৰ গ্ৰেট বেৰিয়াৰ ৰীফত পোৱা যায়:",e:"🪸",a:"ক’ৰেল মাছ, ক্লাউনফিশ",o:["কেৱল শ্বাৰ্ক","কেৱল ৱেল","কেৱল অ’ক্ট’পাছ"]},
+{q:"এণ্টাৰ্কটিক টুথফিছ কিয় বিশেষ?",e:"❄️",a:"অতি ঠাণ্ডা পানীত বাস কৰে",o:["গৰম পানীত","নদীত","পুকুৰত"]},
+{q:"এণ্টাৰ্কটিক মাছৰ তেজত কি থাকে?",e:"🧊",a:"এণ্টিফ্ৰীজ গ্লাইক’প্ৰ’টিন",o:["বিষ","বিদ্যুৎ","পোহৰ"]},
+{q:"ডিপ চী ফিশ কিয় বিশেষ?",e:"🌑",a:"অতি গভীৰত বাস কৰে",o:["পৃষ্ঠত","নদীত","পুকুৰত"]},
+
+/* Level 8 */
+{q:"ব্ৰিছলমাউথ কি?",e:"👁️",a:"সাগৰৰ অন্যতম সাধাৰণ মাছ",o:["সৰ্ববৃহৎ মাছ","সৰ্বসৰু মাছ","শ্বাৰ্ক"]},
+{q:"ডিপ চী এংগলাৰফিশ কি ব্যৱহাৰ কৰে?",e:"💡",a:"পোহৰৰ লুৰ",o:["বিদ্যুৎ","বিষ","ৰং"]},
+{q:"স্নেইলফিছ কিমান গভীৰত দেখা গৈছে?",e:"📏",a:"৮,০০০ মিটাৰতকৈ অধিক",o:["১০০ মিটাৰ","৫০০ মিটাৰ","১,০০০ মিটাৰ"]},
+{q:"কুভিয়াৰছ বিক্ড ৱেল কিমান গভীৰত ডাইভ কৰে?",e:"🐋",a:"প্ৰায় ৩,০০০ মিটাৰ",o:["১০০ মিটাৰ","৫০০ মিটাৰ","১,০০০ মিটাৰ"]},
+{q:"মাছৰ সংখ্যা প্ৰায় কিমান প্ৰজাতি?",e:"🔢",a:"৩০,০০০ ৰ ওপৰত",o:["১,০০০","৫,০০০","১০,০০০"]},
+{q:"মাছ সকলো মেৰুদণ্ডীৰ ভিতৰত:",e:"📊",a:"সৰ্বাধিক প্ৰজাতিৰ গোট",o:["সৰ্বকম","সমান","অজ্ঞাত"]},
+{q:"প্লাংকটন কি?",e:"🦠",a:"সৰু জীৱ যি পানীত ভাহি থাকে",o:["ডাঙৰ মাছ","শৈবাল মাত্ৰ","শিল"]},
+{q:"ফিল্টাৰ ফিডাৰ মাছ কি খায়?",e:"🍽️",a:"প্লাংকটন",o:["ডাঙৰ মাছ","শিল","বালি"]},
+{q:"ৱেল শ্বাৰ্ক ফিল্টাৰ ফিডাৰনে?",e:"✅",a:"হয়",o:["নাই","কেৱল মাংস","কেৱল শৈবাল"]},
+{q:"বাস্কিং শ্বাৰ্ক কি খায়?",e:"🦈",a:"প্লাংকটন",o:["ডলফিন","মানুহ","কাছ"]},
+
+/* Level 9 */
+{q:"প্ৰথম ব্যৱহাৰযোগ্য অটোমোবাইল নহয়, মাছৰ প্ৰশ্ন: ৰেডিঅ’এক্টিভিটী নহয়। মাছৰ গিল কেনেকৈ কাম কৰে?",e:"🫧",a:"পানীৰ পৰা অক্সিজেন লয়",o:["বায়ুৰ পৰা","খাদ্যৰ পৰা","পোহৰৰ পৰা"]},
+{q:"মাছৰ লেটাৰেল লাইন কি?",e:"〰️",a:"পানীৰ চাপ আৰু কম্পন অনুভৱ কৰে",o:["ৰং দেখে","গোন্ধ পায়","সোৱাদ পায়"]},
+{q:"মাছৰ ব্লাডাৰ (swim bladder) কি কৰে?",e:"🎈",a:"ভাসমানতা নিয়ন্ত্ৰণ কৰে",o:["শ্বাস লয়","খাদ্য হজম কৰে","ৰং সলায়"]},
+{q:"শ্বাৰ্কৰ কোনো ব্লাডাৰ নাই নেকি?",e:"🦈",a:"হয়, তেওঁলোকৰ নাই",o:["নাই, আছে","সকলোৰে আছে","কেৱল সৰুৰে"]},
+{q:"শ্বাৰ্কে কেনেকৈ ভাহি থাকে?",e:"🛢️",a:"তেলযুক্ত লিভাৰেৰে",o:["ব্লাডাৰেৰে","পাখিৰে","বতাহেৰে"]},
+{q:"মাছৰ ফিন কি কৰে?",e:"鰭",a:"গতি আৰু দিশ নিয়ন্ত্ৰণ",o:["শ্বাস","খাদ্য","ৰং"]},
+{q:"কেডেল ফিন কি?",e:"🐟",a:"পুচ্ছ ফিন",o:["মূৰৰ ফিন","পেক্ট’ৰেল","ড’ৰ্ছেল"]},
+{q:"ড’ৰ্ছেল ফিন ক’ত থাকে?",e:"⬆️",a:"পিঠিত",o:["পেটত","মূৰত","পুচ্ছত"]},
+{q:"পেক্ট’ৰেল ফিন ক’ত?",e:"↔️",a:"কাষত",o:["পিঠিত","পেটত","মূৰত"]},
+{q:"পেলভিক ফিন ক’ত?",e:"⬇️",a:"তলত",o:["ওপৰত","কাষত","মূৰত"]},
+
+/* Level 10 */
+{q:"মাছৰ চকু কেনেকৈ?",e:"👁️",a:"অধিকাংশৰে পোহৰৰ প্ৰতি সংবেদনশীল",o:["মানুহৰ দৰে","নেদেখে","কেৱল ৰং"]},
+{q:"কিছুমান মাছৰ চকু কিয় ডাঙৰ?",e:"🌑",a:"গভীৰত পোহৰ কম",o:["সুন্দৰ দেখাবলৈ","আক্ৰমণৰ বাবে","খাদ্যৰ বাবে"]},
+{q:"ব্লাইণ্ড কেভ ফিশ কিয় অন্ধ?",e:"🕳️",a:"অন্ধকাৰত বাস কৰে",o:["জন্মৰে পৰা","ৰোগত","বয়সত"]},
+{q:"অসমত পোৱা নতুন অন্ধ মাছৰ নাম:",e:"🇮🇳",a:"গিটচাক নাকানা",o:["ৰ’হু","কাতলা","বাইম"]},
+{q:"গিটচাক নাকানা কিমান দীঘল?",e:"📏",a:"প্ৰায় ২ ছেমি",o:["১০ ছেমি","৫০ ছেমি","১ মিটাৰ"]},
+{q:"গিটচাক নাকানাৰ ৰং কিয় ৰঙা?",e:"🩸",a:"তেজ দেখা যায় (স্বচ্ছ)",o:["ৰং আছে","বিষ","পোহৰ"]},
+{q:"মাছৰ ছালত কি থাকিব পাৰে?",e:"🛡️",a:"স্কেল, মিউকাছ",o:["চুলি","নখ","শিং"]},
+{q:"মিউকাছ কি কৰে?",e:"🧴",a:"ৰক্ষা আৰু চলন সহায়",o:["ৰং","খাদ্য","শ্বাস"]},
+{q:"কিছুমান মাছৰ বিষাক্ত কাঁটা থাকেনে?",e:"☠️",a:"হয়, যেনে ষ্ট’নফিশ",o:["নাই","কেৱল শ্বাৰ্ক","কেৱল ৱেল"]},
+{q:"লিয়নফিশ কিয় বিপদজনক?",e:"🦁",a:"বিষাক্ত কাঁটা",o:["ডাঙৰ দাঁত","বিদ্যুৎ","গতি"]},
+
+/* Level 11 */
+{q:"ক’ৰেল ৰীফ কিয় গুৰুত্বপূৰ্ণ?",e:"🪸",a:"বহু মাছৰ বাসস্থান",o:["কেৱল শিল","কেৱল শৈবাল","অপ্ৰয়োজনীয়"]},
+{q:"ক’ৰেল কি?",e:"🦠",a:"জীৱিত জীৱ (পলিপ)",o:["শিল","গছ","মাছ"]},
+{q:"ব্লিচিং কি?",e:"🌡️",a:"ক’ৰেলৰ ৰং হেৰুৱা",o:["মাছৰ ৰং","পানীৰ ৰং","শিলৰ ৰং"]},
+{q:"এনিম’ন কি?",e:"🌸",a:"চিনিডাৰিয়ান, ক্লাউনফিশৰ ঘৰ",o:["মাছ","শৈবাল","শিল"]},
+{q:"ছিম্বাইঅ’ছিছ মানে কি?",e:"🤝",a:"দুই প্ৰজাতিৰ সহযোগিতা",o:["যুদ্ধ","খাদ্য","পলায়ন"]},
+{q:"ক্লাউনফিশ আৰু এনিম’নৰ সম্পৰ্ক:",e:"🐠",a:"সহজীৱন",o:["শত্ৰুতা","পৰজীৱী","নাই"]},
+{q:"ৰীফ শ্বাৰ্ক ক’ত থাকে?",e:"🦈",a:"ক’ৰেল ৰীফত",o:["গভীৰ সাগৰত","নদীত","পুকুৰত"]},
+{q:"পাৰ্ৰটফিশ কি কৰে?",e:"🦜",a:"ক’ৰেল খায় আৰু বালি তৈয়াৰ কৰে",o:["আক্ৰমণ কৰে","উৰে","মাটিত চলে"]},
+{q:"বাটাৰফ্লাই ফিশ কিয় ৰঙীন?",e:"🦋",a:"সতৰ্কতা বা কেম’ফ্লেজ",o:["কেৱল সুন্দৰ","বিষ","খাদ্য"]},
+{q:"এংজেলফিশ আৰু বাটাৰফ্লাই ফিশৰ পাৰ্থক্য:",e:"🐠",a:"এংজেলফিশৰ মূৰত স্পাইন থাকে",o:["একে","ৰং","আকাৰ"]},
+
+/* Level 12 */
+{q:"ডলফিন কি?",e:"🐬",a:"স্তন্যপায়ী, মাছ নহয়",o:["মাছ","শ্বাৰ্ক","ৰে"]},
+{q:"ৱেল কি?",e:"🐋",a:"স্তন্যপায়ী",o:["মাছ","শ্বাৰ্ক","ৰে"]},
+{q:"প’ৰপইজ কি?",e:"🐬",a:"স্তন্যপায়ী",o:["মাছ","শ্বাৰ্ক","অ’ক্ট’পাছ"]},
+{q:"চি-লায়ন কি?",e:"🦭",a:"স্তন্যপায়ী",o:["মাছ","শ্বাৰ্ক","ৰে"]},
+{q:"চি-অটাৰ কি?",e:"🦦",a:"স্তন্যপায়ী",o:["মাছ","শ্বাৰ্ক","ৰে"]},
+{q:"মাছ আৰু স্তন্যপায়ীৰ মূল পাৰ্থক্য:",e:"🫁",a:"স্তন্যপায়ীয়ে বায়ু শ্বাস লয়",o:["ৰং","আকাৰ","গতি"]},
+{q:"মাছে ডিম পাৰে নেকি?",e:"🥚",a:"অধিকাংশই পাৰে",o:["নাই","কেৱল শ্বাৰ্ক","কেৱল ৱেল"]},
+{q:"শ্বাৰ্কৰ কিছুমানে কি কৰে?",e:"🦈",a:"জীৱন্ত সন্তান জন্ম দিয়ে",o:["ডিম পাৰে মাত্ৰ","গুচি যায়","ৰং সলায়"]},
+{q:"অ’ক্ট’পাছৰ প্ৰজনন কেনেকৈ?",e:"🐙",a:"ডিম পাৰে আৰু মাতৃয়ে ৰক্ষা কৰে",o:["জীৱন্ত","গুচি যায়","নাই"]},
+{q:"ছিহ’ৰ্ছৰ পুংজনে কি কৰে?",e:"🐴",a:"গৰ্ভধাৰণ কৰে",o:["ডিম পাৰে","গুচি যায়","ৰং সলায়"]},
+
+/* Level 13 */
+{q:"মাছৰ খাদ্য শৃংখলত কি গুৰুত্বপূৰ্ণ?",e:"🔗",a:"প্লাংকটনৰ পৰা আৰম্ভ",o:["কেৱল শ্বাৰ্ক","কেৱল ৱেল","মানুহ"]},
+{q:"হাৰ্বিভ’ৰ মাছ কি খায়?",e:"🌿",a:"শৈবাল আৰু উদ্ভিদ",o:["মাছ","শামুক","ক্ৰাষ্টেচিয়ান"]},
+{q:"কাৰ্নিভ’ৰ মাছ কি খায়?",e:"🍖",a:"আন জীৱ",o:["শৈবাল","প্লাংকটন মাত্ৰ","বালি"]},
+{q:"অম্নিভ’ৰ মাছ কি খায়?",e:"🍽️",a:"উদ্ভিদ আৰু প্ৰাণী দুয়োটা",o:["কেৱল উদ্ভিদ","কেৱল প্ৰাণী","কেৱল প্লাংকটন"]},
+{q:"প্ৰেডেটৰ মাছৰ উদাহৰণ:",e:"🦈",a:"শ্বাৰ্ক, বাৰাকুডা",o:["ক্লাউনফিশ","গুৰামি","বিটা"]},
+{q:"প্ৰে কি?",e:"🎯",a:"খাদ্য হিচাপে ধৰা জীৱ",o:["শিকাৰী","বাসস্থান","ৰং"]},
+{q:"কেম’ফ্লেজ কি?",e:"🎭",a:"লুকাই থাকিবলৈ ৰং/আকৃতি",o:["আক্ৰমণ","পলায়ন","খাদ্য"]},
+{q:"ৱাৰ্নিং কলাৰ কি?",e:"⚠️",a:"বিপদৰ সতৰ্কতা ৰং",o:["লুকাই থকা","খাদ্য","গতি"]},
+{q:"মিমিক্ৰি কি?",e:"🎭",a:"আন প্ৰজাতিৰ দৰে দেখা",o:["ৰং সলনি","গতি","আকাৰ"]},
+{q:"কিছুমান মাছে নিশা চিকাৰ কৰেনে?",e:"🌙",a:"হয়",o:["নাই","কেৱল দিনত","কেৱল ৰাতিপুৱা"]},
+
+/* Level 14 */
+{q:"মাছৰ প্ৰব্ৰজন কি?",e:"🗺️",a:"খাদ্য বা প্ৰজননৰ বাবে যাত্ৰা",o:["গুচি যোৱা","ৰং সলনি","আকাৰ বৃদ্ধি"]},
+{q:"ছালমন কিয় নদীলৈ উভতি আহে?",e:"🏞️",a:"প্ৰজননৰ বাবে",o:["খাদ্যৰ বাবে","বিশ্ৰামৰ বাবে","গুচি যাবলৈ"]},
+{q:"ঈলৰ প্ৰব্ৰজন কেনেকৈ?",e:"🐍",a:"সাগৰলৈ প্ৰজননৰ বাবে",o:["নদীলৈ","পুকুৰলৈ","মাটিত"]},
+{q:"টুনা কিয় প্ৰব্ৰজন কৰে?",e:"🌊",a:"খাদ্য আৰু প্ৰজনন",o:["কেৱল বিশ্ৰাম","গুচি যাবলৈ","ৰং সলনি"]},
+{q:"ৱেল শ্বাৰ্ক কিয় প্ৰব্ৰজন কৰে?",e:"🦈",a:"খাদ্যৰ সন্ধানত",o:["কেৱল প্ৰজনন","বিশ্ৰাম","গুচি যাবলৈ"]},
+{q:"মাছৰ প্ৰজনন স্থান কিয় গুৰুত্বপূৰ্ণ?",e:"🥚",a:"সন্তানৰ সুৰক্ষা",o:["খাদ্য","ৰং","গতি"]},
+{q:"নেষ্ট বিল্ডিং মাছৰ উদাহৰণ:",e:"🏠",a:"ছিচলিড, গুৰামি",o:["শ্বাৰ্ক","ৱেল","অ’ক্ট’পাছ"]},
+{q:"বাবল নেষ্ট কি?",e:"🫧",a:"গুৰামিৰ বায়ুৰ বাহ",o:["শিলৰ বাহ","বালিৰ বাহ","গছৰ বাহ"]},
+{q:"মাছৰ পেৰেণ্টেল কেয়াৰ কি?",e:"👨‍👩‍👧",a:"সন্তানৰ যত্ন",o:["খাদ্য","ৰং","গতি"]},
+{q:"কিছুমান মাছে ডিম ৰক্ষা কৰেনে?",e:"🛡️",a:"হয়",o:["নাই","কেৱল শ্বাৰ্ক","কেৱল ৱেল"]},
+
+/* Level 15 */
+{q:"মাছৰ সংৰক্ষণ কিয় প্ৰয়োজন?",e:"🌍",a:"প্ৰজাতি আৰু পৰিৱেশ ৰক্ষা",o:["কেৱল খাদ্য","কেৱল একুৱাৰিয়াম","অপ্ৰয়োজনীয়"]},
+{q:"অ’ভাৰফিছিং কি?",e:"🎣",a:"অতি মাছ ধৰা",o:["কম মাছ ধৰা","মাছ খেতি","মাছ ৰক্ষা"]},
+{q:"বাইকেচ কি?",e:"🕸️",a:"অনাকাংক্ষিত মাছ ধৰা",o:["ইচ্ছাকৃত","খাদ্য","ৰং"]},
+{q:"ঘ’ষ্ট গিয়াৰ কি?",e:"👻",a:"পৰিত্যক্ত মাছ ধৰা জাল",o:["জীৱিত জাল","নতুন জাল","ৰঙীন জাল"]},
+{q:"মাছৰ বাসস্থান ধ্বংস কিয় হয়?",e:"🏭",a:"প্ৰদূষণ, নিৰ্মাণ, জলবায়ু",o:["কেৱল মাছ ধৰা","কেৱল ৰং","কেৱল গতি"]},
+{q:"প্লাষ্টিক প্ৰদূষণে মাছক কেনে প্ৰভাৱিত কৰে?",e:"🧴",a:"খাদ্যত মিহলি হৈ ক্ষতি কৰে",o:["সহায় কৰে","ৰং সলায়","গতি বৃদ্ধি"]},
+{q:"ক্লাইমেট চেঞ্জে মাছক কেনে প্ৰভাৱিত কৰে?",e:"🌡️",a:"তাপমাত্ৰা আৰু অক্সিজেন সলনি",o:["কোনো প্ৰভাৱ নাই","কেৱল ৰং","কেৱল আকাৰ"]},
+{q:"মাৰিন প্ৰ’টেক্টেড এৰিয়া কি?",e:"🛡️",a:"মাছ ৰক্ষাৰ বাবে সংৰক্ষিত অঞ্চল",o:["মাছ ধৰা ঠাই","প্ৰদূষণ ঠাই","নিৰ্মাণ ঠাই"]},
+{q:"ছাষ্টেইনেবল ফিছিং কি?",e:"♻️",a:"দীৰ্ঘম্যাদীভাৱে মাছ ধৰা",o:["অতি মাছ ধৰা","মাছ নাইকিয়া কৰা","কেৱল খাদ্য"]},
+{q:"একুৱাকালচাৰ কি?",e:"🏞️",a:"মাছ খেতি",o:["মাছ ধৰা","মাছ ৰক্ষা","মাছ বিক্ৰী"]},
+
+/* Level 16 */
+{q:"একুৱাৰিয়াম মাছৰ উদাহৰণ:",e:"🐠",a:"গুপী, বিটা, টেট্ৰা",o:["ৱেল শ্বাৰ্ক","ব্লিউ ৱেল","গ্ৰেট হোৱাইট"]},
+{q:"গুপী কিয় জনপ্ৰিয়?",e:"🌈",a:"ৰং আৰু সহজে পোহা",o:["আকাৰ","গতি","বিষ"]},
+{q:"টেট্ৰা মাছ ক’ৰ?",e:"🇧🇷",a:"দক্ষিণ আমেৰিকা",o:["এছিয়া","আফ্ৰিকা","অষ্ট্ৰেলিয়া"]},
+{q:"ৰেইনব’ ফিশ ক’ৰ?",e:"🌈",a:"অষ্ট্ৰেলিয়া/নিউ গিনি",o:["এছিয়া","আফ্ৰিকা","ইউৰোপ"]},
+{q:"চিচলিড কিয় জনপ্ৰিয়?",e:"🦚",a:"ৰং আৰু আচৰণ",o:["কেৱল আকাৰ","কেৱল গতি","বিষ"]},
+{q:"ডিস্কাছ কিয় কঠিন?",e:"💎",a:"পানীৰ মানদণ্ডৰ প্ৰয়োজন",o:["সৰু","ৰং","গতি"]},
+{q:"এংজেলফিশ একুৱাৰিয়ামত কেনেকৈ?",e:"👼",a:"শান্তিপূৰ্ণ কিন্তু ডাঙৰ",o:["অতি আক্ৰমণাত্মক","সৰু","বিষাক্ত"]},
+{q:"ক’ৰীড’ৰাছ কি?",e:"🐱",a:"তলত থকা কেটফিশ",o:["শ্বাৰ্ক","ৰে","ৱেল"]},
+{q:"প্লেটি আৰু মলি কি?",e:"🐟",a:"জীৱন্ত পোৱালি দিয়া মাছ",o:["ডিম পাৰা","শ্বাৰ্ক","ৰে"]},
+{q:"স্কালাৰ কি?",e:"📐",a:"এংজেলফিশৰ আন নাম",o:["শ্বাৰ্ক","ৱেল","অ’ক্ট’পাছ"]},
+
+/* Level 17 */
+{q:"মাছৰ অক্সিজেন ক’ৰ পৰা আহে?",e:"💧",a:"পানীৰ পৰা",o:["বায়ুৰ পৰা","খাদ্যৰ পৰা","পোহৰৰ পৰা"]},
+{q:"কিছুমান মাছে বায়ু শ্বাস ল’ব পাৰেনে?",e:"🫁",a:"হয়, যেনে গুৰামি, আৰাপাইমা",o:["নাই","কেৱল শ্বাৰ্ক","কেৱল ৱেল"]},
+{q:"লেবিৰিন্থ অৰ্গান কি?",e:"🌀",a:"বায়ু শ্বাসৰ বাবে অংগ",o:["গতি","ৰং","খাদ্য"]},
+{q:"আৰাপাইমাই কিয় বায়ু শ্বাস লয়?",e:"💨",a:"অক্সিজেন কম পানীত",o:["সুন্দৰ দেখাবলৈ","গতিৰ বাবে","ৰঙৰ বাবে"]},
+{q:"মাছৰ তেজ কি ৰং?",e:"🩸",a:"ৰঙা (অধিকাংশ)",o:["নীলা","সেউজীয়া","স্বচ্ছ"]},
+{q:"মাছৰ হৃদযন্ত্ৰ কেইটা চেম্বাৰ?",e:"❤️",a:"২ টা",o:["৪ টা","৩ টা","১ টা"]},
+{q:"মাছৰ মগজু কিমান জটিল?",e:"🧠",a:"প্ৰজাতি অনুসৰি ভিন্ন, কিছুমানে শিকে",o:["নাই","কেৱল ৰিফ্লেক্স","মানুহৰ দৰে"]},
+{q:"মাছৰ স্নায়ুতন্ত্ৰ কি কৰে?",e:"⚡",a:"সংবেদন আৰু প্ৰতিক্ৰিয়া",o:["ৰং","খাদ্য","গতি মাত্ৰ"]},
+{q:"মাছৰ পেশী কিয় বগা/ৰঙা?",e:"💪",a:"গতি আৰু স্থায়িত্ব অনুসৰি",o:["ৰং","খাদ্য","বয়স"]},
+{q:"মাছৰ কংকাল কিহৰ?",e:"🦴",a:"হাড় বা কাৰ্টিলেজ",o:["লোহা","কাঠ","প্লাষ্টিক"]},
+
+/* Level 18 */
+{q:"কাৰ্টিলেজিনাছ মাছৰ উদাহৰণ:",e:"🦈",a:"শ্বাৰ্ক, ৰে",o:["টুনা","ছালমন","কই"]},
+{q:"ব’নি মাছৰ উদাহৰণ:",e:"🦴",a:"টুনা, ছালমন, কই",o:["শ্বাৰ্ক","ৰে","স্কোৱিড"]},
+{q:"শ্বাৰ্কৰ কংকাল কিহৰ?",e:"🦈",a:"কাৰ্টিলেজ",o:["হাড়","লোহা","কাঠ"]},
+{q:"ৰে আৰু শ্বাৰ্কৰ সম্পৰ্ক:",e:"蝠",a:"একে গোট (Elasmobranch)",o:["শত্ৰু","নাই","ভিন্ন"]},
+{q:"ম’লা কি গোটৰ?",e:"☀️",a:"ব’নি মাছ",o:["শ্বাৰ্ক","ৰে","ৱেল"]},
+{q:"অ’আৰফিশ কি গোটৰ?",e:"📏",a:"ব’নি মাছ",o:["শ্বাৰ্ক","ৰে","অ’ক্ট’পাছ"]},
+{q:"ক’য়েলাকাণ্থ কি গোটৰ?",e:"🦴",a:"ল’ব-ফিনড মাছ",o:["শ্বাৰ্ক","ৰে","ৱেল"]},
+{q:"লাংফিশ কিয় বিশেষ?",e:"🫁",a:"ফুসফুস আছে",o:["গিল নাই","ৰং","গতি"]},
+{q:"পলিপটেৰাছ কি?",e:"🐍",a:"প্ৰাচীন মাছ",o:["নতুন মাছ","শ্বাৰ্ক","ৱেল"]},
+{q:"ষ্টাৰ্জন কিয় গুৰুত্বপূৰ্ণ?",e:"🥚",a:"কেভিয়াৰ আৰু সংৰক্ষণ",o:["কেৱল খাদ্য","কেৱল একুৱাৰিয়াম","অপ্ৰয়োজনীয়"]},
+
+/* Level 19 */
+{q:"মাছৰ ৰোগ কিয় হয়?",e:"🤒",a:"পৰজীৱী, বেক্টেৰিয়া, প্ৰদূষণ",o:["কেৱল বয়স","কেৱল ৰং","কেৱল গতি"]},
+{q:"ইচথইঅ’ কি?",e:"⚪",a:"হোৱাইট স্পট ডিজিজ",o:["ৰং","গতি","আকাৰ"]},
+{q:"মাছৰ কোৱাৰেণ্টাইন কিয়?",e:"🛡️",a:"ৰোগ প্ৰতিৰোধ",o:["ৰং","খাদ্য","গতি"]},
+{q:"পানীৰ pH কিয় গুৰুত্বপূৰ্ণ?",e:"⚗️",a:"মাছৰ স্বাস্থ্যৰ বাবে",o:["ৰং","গতি","আকাৰ"]},
+{q:"এম’নিয়া মাছৰ বাবে কিয় ক্ষতিকৰ?",e:"☠️",a:"বিষাক্ত",o:["সহায়ক","ৰং","গতি"]},
+{q:"নাইট্ৰাইট কি?",e:"🧪",a:"নাইট্ৰ’জেন চক্ৰৰ অংশ, বিষাক্ত",o:["খাদ্য","ৰং","গতি"]},
+{q:"বায়’লজিকেল ফিল্টাৰ কি কৰে?",e:"🦠",a:"উপকাৰী বেক্টেৰিয়াই বিষাক্ত পদাৰ্থ ভাঙে",o:["ৰং সলায়","গতি বৃদ্ধি","আকাৰ বৃদ্ধি"]},
+{q:"মাছৰ খাদ্যত কি থকা উচিত?",e:"🍽️",a:"প্ৰ’টিন, ভিটামিন, খনিজ",o:["কেৱল শৈবাল","কেৱল মাংস","কেৱল প্লাংকটন"]},
+{q:"অ’ভাৰফিডিং কিয় ক্ষতিকৰ?",e:"🍽️",a:"পানী দূষিত হয়",o:["মাছ ডাঙৰ হয়","ৰং ভাল হয়","গতি বৃদ্ধি"]},
+{q:"মাছৰ চাপ কিয় হয়?",e:"😰",a:"খৰাপ পানী, ভিৰ, ৰোগ",o:["কেৱল খাদ্য","কেৱল ৰং","কেৱল গতি"]},
+
+/* Level 20 */
+{q:"মাছৰ ভৱিষ্যৎ কিয় গুৰুত্বপূৰ্ণ?",e:"🌍",a:"পৰিৱেশ আৰু মানুহৰ খাদ্য",o:["কেৱল একুৱাৰিয়াম","কেৱল ৰং","অপ্ৰয়োজনীয়"]},
+{q:"সাগৰৰ মাছৰ সংখ্যা কিয় কমিছে?",e:"📉",a:"অ’ভাৰফিছিং আৰু প্ৰদূষণ",o:["কেৱল প্ৰাকৃতিক","কেৱল ৰং","কেৱল গতি"]},
+{q:"ক’ৰেল ৰীফ কিয় সংকটত?",e:"🌡️",a:"জলবায়ু পৰিৱৰ্তন আৰু প্ৰদূষণ",o:["কেৱল মাছ ধৰা","কেৱল ৰং","কেৱল গতি"]},
+{q:"মাছ ৰক্ষাৰ বাবে কি কৰিব পাৰি?",e:"♻️",a:"ছাষ্টেইনেবল বাছনি, প্লাষ্টিক কমোৱা",o:["অধিক মাছ ধৰা","প্ৰদূষণ","নিৰ্মাণ"]},
+{q:"মাৰিন ৰিজাৰ্ভ কিয় প্ৰয়োজন?",e:"🛡️",a:"প্ৰজাতি পুনৰুদ্ধাৰ",o:["মাছ ধৰা","প্ৰদূষণ","নিৰ্মাণ"]},
+{q:"মাছৰ গৱেষণা কিয় গুৰুত্বপূৰ্ণ?",e:"🔬",a:"নতুন জ্ঞান আৰু সংৰক্ষণ",o:["কেৱল খাদ্য","কেৱল ৰং","অপ্ৰয়োজনীয়"]},
+{q:"নতুন মাছৰ প্ৰজাতি এতিয়াও আৱিষ্কাৰ হৈছেনে?",e:"🔍",a:"হয়, প্ৰতি বছৰে",o:["নাই","কেৱল পুৰণি","কেৱল একুৱাৰিয়াম"]},
+{q:"অসমৰ নদীৰ মাছ কিয় গুৰুত্বপূৰ্ণ?",e:"🇮🇳",a:"জৈৱ বৈচিত্ৰ্য আৰু সংস্কৃতি",o:["কেৱল খাদ্য","কেৱল ৰং","অপ্ৰয়োজনীয়"]},
+{q:"মাছৰ বিষয়ে শিকা কিয় ভাল?",e:"📚",a:"পৰিৱেশ আৰু জীৱন বুজিবলৈ",o:["কেৱল পৰীক্ষা","কেৱল ৰং","অপ্ৰয়োজনীয়"]},
+{q:"এই কুইজৰ মূল বিষয় কি?",e:"🐠",a:"বিশ্বৰ মাছ আৰু জলজ প্ৰাণী",o:["আৱিষ্কাৰ","ইতিহাস","বিজ্ঞান মাত্ৰ"]}
+];
+
+/* প্ৰশ্ন মিহলোৱা আৰু ইনডেক্স */
+const questions = quiz.map((item, index) => {
+  const options = [...item.o, item.a];
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (index * 17 + i * 13 + 7) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q: item.q, o: options, a: options.indexOf(item.a), e: item.e };
+});
+
+const LEVELS = 20, PER_LEVEL = 10, STORAGE_KEY = "fishQuizAssamese_v1";
+let saved = { completed: [], best: {}, inProgress: null };
+try { saved = { ...saved, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; } catch (e) {}
+let level = 0, questionIndex = 0, score = 0, answered = false;
+const $ = id => document.getElementById(id);
+
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {} }
+
+function sound(kind) {
+  try {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return;
+    const ctx = new C(), now = ctx.currentTime;
+    let tones, type, volume, duration, spacing;
+    if (kind === "correct") { tones = [523.25, 659.25, 783.99, 1046.5]; type = "sine"; volume = .13; duration = .23; spacing = .13; }
+    else if (kind === "wrong") { tones = [220, 165]; type = "triangle"; volume = .07; duration = .23; spacing = .08; }
+    else { tones = [587.33, 880]; type = "sine"; volume = .045; duration = .12; spacing = .045; }
+    tones.forEach((f, i) => {
+      const t = now + i * spacing, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(volume, t + .018);
+      g.gain.exponentialRampToValueAtTime(.0001, t + duration);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + duration + .02);
+    });
+    setTimeout(() => ctx.close(), 1200);
+  } catch (e) {}
+}
+document.addEventListener("click", () => sound("tap"), true);
+
+function isUnlocked(n) { return n === 0 || saved.completed.includes(n - 1); }
+
+function renderLevels() {
+  $("levelScreen").style.display = "flex";
+  $("gameScreen").style.display = "none";
+  const menu = $("levelMenu");
+  menu.innerHTML = "";
+  for (let i = 0; i < LEVELS; i++) {
+    const done = saved.completed.includes(i), unlocked = isUnlocked(i);
+    const b = document.createElement("button");
+    b.className = "level-btn" + (done ? " done" : "") + (i === level ? " current" : "") + (!unlocked ? " locked" : "");
+    b.textContent = done ? "✓ " + (i + 1) : (!unlocked ? "🔒 " : "") + (i + 1);
+    b.disabled = !unlocked;
+    if (unlocked) b.onclick = () => startLevel(i);
+    menu.appendChild(b);
+  }
+  const next = saved.completed.length >= LEVELS ? "সকলো ২০টা লেভেল সম্পূৰ্ণ হৈছে!" : `লেভেল ${Math.min(LEVELS, saved.completed.length + 1)} খোলা আছে`;
+  $("unlockNote").textContent = next;
+}
+
+function makeFishSVG(idx) {
+  const hues = [200, 30, 160, 280, 50, 340, 120, 20, 190, 300];
+  const h = hues[idx % hues.length];
+  const body = `hsl(${h},70%,55%)`;
+  const fin = `hsl(${h},60%,40%)`;
+  const eye = "#fff";
+  const pupil = "#111";
+  const variants = [
+    // classic fish
+    `<ellipse cx="55" cy="40" rx="32" ry="18" fill="${body}"/><polygon points="20,40 5,25 5,55" fill="${fin}"/><polygon points="70,25 85,15 80,40" fill="${fin}"/><polygon points="70,55 85,65 80,40" fill="${fin}"/><circle cx="75" cy="35" r="5" fill="${eye}"/><circle cx="76" cy="35" r="2.5" fill="${pupil}"/>`,
+    // round fish
+    `<ellipse cx="60" cy="40" rx="28" ry="24" fill="${body}"/><polygon points="30,40 12,28 12,52" fill="${fin}"/><circle cx="75" cy="35" r="5" fill="${eye}"/><circle cx="76" cy="35" r="2.5" fill="${pupil}"/><ellipse cx="50" cy="48" rx="6" ry="3" fill="${fin}"/>`,
+    // long fish
+    `<ellipse cx="50" cy="40" rx="38" ry="14" fill="${body}"/><polygon points="12,40 0,28 0,52" fill="${fin}"/><polygon points="70,28 90,20 85,40" fill="${fin}"/><polygon points="70,52 90,60 85,40" fill="${fin}"/><circle cx="78" cy="36" r="4" fill="${eye}"/><circle cx="79" cy="36" r="2" fill="${pupil}"/>`,
+    // shark-ish
+    `<path d="M15,40 Q40,15 85,35 L95,40 L85,45 Q40,65 15,40" fill="${body}"/><polygon points="50,18 55,5 65,20" fill="${fin}"/><circle cx="80" cy="35" r="4" fill="${eye}"/><circle cx="81" cy="35" r="2" fill="${pupil}"/>`,
+    // ray-ish
+    `<ellipse cx="60" cy="42" rx="40" ry="16" fill="${body}"/><ellipse cx="60" cy="42" rx="18" ry="8" fill="${fin}"/><circle cx="85" cy="40" r="3" fill="${eye}"/><circle cx="86" cy="40" r="1.5" fill="${pupil}"/>`,
+    // seahorse-ish vertical
+    `<ellipse cx="55" cy="45" rx="12" ry="28" fill="${body}"/><ellipse cx="55" cy="20" rx="10" ry="8" fill="${body}"/><path d="M55,70 Q65,80 55,85" stroke="${fin}" stroke-width="4" fill="none"/><circle cx="60" cy="18" r="3" fill="${eye}"/><circle cx="61" cy="18" r="1.5" fill="${pupil}"/>`,
+    // puffer
+    `<circle cx="60" cy="40" r="26" fill="${body}"/><circle cx="72" cy="34" r="5" fill="${eye}"/><circle cx="73" cy="34" r="2.5" fill="${pupil}"/><circle cx="45" cy="30" r="2" fill="${fin}"/><circle cx="50" cy="50" r="2" fill="${fin}"/><circle cx="70" cy="52" r="2" fill="${fin}"/>`,
+    // angelfish
+    `<ellipse cx="55" cy="40" rx="22" ry="16" fill="${body}"/><polygon points="55,15 45,5 65,5" fill="${fin}"/><polygon points="55,65 45,75 65,75" fill="${fin}"/><polygon points="30,40 15,30 15,50" fill="${fin}"/><circle cx="70" cy="36" r="4" fill="${eye}"/><circle cx="71" cy="36" r="2" fill="${pupil}"/>`
+  ];
+  return variants[idx % variants.length];
+}
+
+function startLevel(n) {
+  if (!isUnlocked(n)) return;
+  level = n; questionIndex = 0; score = 0; answered = false;
+  saved.inProgress = { level: n, index: 0, score: 0 }; save();
+  $("levelScreen").style.display = "none";
+  $("gameScreen").style.display = "flex";
+  $("result").style.display = "none";
+  $("question").style.display = "flex";
+  $("answers").style.display = "grid";
+  $("next").style.display = "block";
+  $("backBtn").style.display = "inline-block";
+  $("qMedia").style.display = "flex";
+  document.querySelector("#gameScreen .bottom").style.display = "flex";
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const gi = level * 10 + questionIndex;
+  const item = questions[gi];
+  $("levelLabel").textContent = String(level + 1);
+  $("counter").textContent = `প্ৰশ্ন ${questionIndex + 1} / 10`;
+  $("scoreTop").textContent = score;
+  $("scoreBottom").textContent = score;
+  $("totalProgress").textContent = `মুঠ ${gi + 1} / 200`;
+  $("progressBar").style.width = (questionIndex / 10 * 100) + "%";
+  $("question").textContent = item.q;
+  $("answers").innerHTML = "";
+  item.o.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.className = "answer";
+    b.textContent = String.fromCharCode(65 + i) + ". " + v;
+    b.onclick = () => choose(i);
+    $("answers").appendChild(b);
+  });
+  $("next").disabled = true;
+  $("next").classList.remove("ready");
+  $("next").textContent = questionIndex === 9 ? "লেভেল সম্পূৰ্ণ কৰক" : "পৰৱৰ্তী প্ৰশ্ন";
+  // update media
+  $("mediaEmoji").textContent = item.e;
+  $("qSvg").innerHTML = makeFishSVG(gi);
+  $("mediaSub").textContent = "মাছ আৰু জলজ জীৱ";
+}
+
+function choose(choice) {
+  if (answered) return;
+  answered = true;
+  const correct = questions[level * 10 + questionIndex].a;
+  [...$("answers").children].forEach((b, i) => {
+    b.disabled = true;
+    if (i === correct) b.classList.add("correct");
+    else if (i === choice) b.classList.add("wrong");
+  });
+  if (choice === correct) { score++; sound("correct"); }
+  else sound("wrong");
+  $("scoreTop").textContent = score;
+  $("scoreBottom").textContent = score;
+  $("next").disabled = false;
+  $("next").classList.add("ready");
+  saved.inProgress = { level, index: questionIndex, score }; save();
+}
+
+$("next").onclick = () => {
+  if (!answered) return;
+  if (questionIndex < 9) {
+    questionIndex++;
+    saved.inProgress = { level, index: questionIndex, score }; save();
+    renderQuestion();
+  } else completeLevel();
+};
+
+function completeLevel() {
+  const required = level + 1;
+  const passed = score >= required;
+  saved.best[level] = Math.max(saved.best[level] || 0, score);
+  if (passed && !saved.completed.includes(level)) saved.completed.push(level);
+  saved.inProgress = null; save();
+  $("progressBar").style.width = "100%";
+  $("question").style.display = "none";
+  $("answers").style.display = "none";
+  $("qMedia").style.display = "none";
+  document.querySelector("#gameScreen .bottom").style.display = "none";
+  $("next").style.display = "none";
+  $("backBtn").style.display = "none";
+  $("result").style.display = "flex";
+  $("finalScore").textContent = `আপোনাৰ স্কোৰ: ${score} / 10`;
+  $("resultTitle").textContent = passed ? "লেভেল সম্পূৰ্ণ!" : "চেলেঞ্জ সম্পূৰ্ণ নহ'ল";
+  if (passed) {
+    $("resultMessage").textContent = level === LEVELS - 1
+      ? "অভিনন্দন! আপুনি সকলো ২০টা লেভেল জয় কৰিছে।"
+      : `আপুনি ${required}টা বা তাতকৈ অধিক শুদ্ধ উত্তৰ দিছে। এতিয়া লেভেল ${level + 2} আনলক হৈছে।`;
+    $("retryLevel").style.display = "none";
+  } else {
+    $("resultMessage").textContent = `এই লেভেল খুলিবলৈ কমেও ${required}টা শুদ্ধ উত্তৰ লাগিব। পুনৰ চেষ্টা কৰক!`;
+    $("retryLevel").style.display = "inline-block";
+  }
+}
+
+$("backBtn").onclick = () => { saved.inProgress = null; save(); renderLevels(); };
+$("retryLevel").onclick = () => startLevel(level);
+$("toLevels").onclick = renderLevels;
+renderLevels();
+</script>
+</body>
+</html>

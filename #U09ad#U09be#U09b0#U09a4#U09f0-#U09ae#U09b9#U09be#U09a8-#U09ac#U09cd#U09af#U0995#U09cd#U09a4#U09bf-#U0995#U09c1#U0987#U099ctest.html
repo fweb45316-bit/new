@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ভাৰতৰ মহান ব্যক্তি কুইজ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans Bengali","Noto Sans Assamese","Arial",sans-serif;
+  color:#172033;
+  background:radial-gradient(circle at 15% 10%,#52677c 0,#182b42 48%,#0d1728 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.5vw,18px);
+}
+.app{
+  width:min(100%,1050px);height:100%;max-height:950px;
+  display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);
+}
+.hero{
+  flex:0 0 clamp(112px,25vh,260px);min-height:0;
+  border-radius:clamp(18px,3vw,34px);
+  background:linear-gradient(110deg,#ff9d21,#ffd16a 55%,#ff9d21);
+  box-shadow:0 7px 24px #ffb33d55,inset 0 0 0 2px #ffffff55;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #fff7;border-radius:50%;width:150px;height:150px}
+.hero:before{left:-65px;top:-80px}.hero:after{right:-70px;bottom:-100px}
+.hero h1{
+  font-size:clamp(27px,5vw,55px);font-weight:900;line-height:1.35;
+  color:#182033;text-shadow:0 2px 0 #fff8,0 4px 10px #6c3b1740;
+  position:relative;z-index:1;
+}
+.quiz{
+  flex:1;min-height:0;background:#fff;border-radius:clamp(20px,3vw,34px);
+  padding:clamp(13px,2.4vw,25px);display:flex;flex-direction:column;
+  gap:clamp(8px,1.35vh,14px);box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,2.1vw,22px);font-weight:800}
+.progress{height:clamp(10px,1.7vh,17px);background:#dedfe3;border-radius:99px;overflow:hidden;flex-shrink:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9b20,#ffca55);border-radius:99px;transition:width .3s}
+.question{
+  font-size:clamp(19px,3.2vw,34px);font-weight:900;line-height:1.35;
+  min-height:2.3em;display:flex;align-items:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,14px);flex-shrink:0}
+.answer{
+  min-height:clamp(48px,8.5vh,84px);border:3px solid #dce1eb;border-radius:clamp(13px,2vw,22px);
+  background:#f2f5fb;color:#1d293b;text-align:left;padding:8px clamp(10px,2vw,22px);
+  font-size:clamp(14px,2.3vw,23px);font-weight:750;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.answer:active{transform:scale(.98)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#d9f7e5;border-color:#20a65a;color:#126b37}
+.answer.wrong{background:#ffe0e0;border-color:#e24b4b;color:#a51e1e}
+.media{
+  flex:1;min-height:70px;border-radius:clamp(14px,2vw,24px);overflow:hidden;
+  background:linear-gradient(135deg,#302e68,#48256b);position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
+.media:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff22;border-radius:inherit}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.score{font-size:clamp(15px,2.4vw,23px);font-weight:850}
+.next{
+  min-height:clamp(48px,7.5vh,72px);border:0;border-radius:18px;
+  background:#a9a9a9;color:#fff;font-size:clamp(17px,2.8vw,26px);font-weight:900;
+  width:100%;cursor:not-allowed;flex-shrink:0;
+}
+.next.ready{background:linear-gradient(100deg,#ff9b20,#f6b83c);cursor:pointer;box-shadow:0 5px 14px #ffae3645}
+.result{display:none;text-align:center;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.result h2{font-size:clamp(25px,5vw,46px)}
+.result p{font-size:clamp(19px,3vw,28px);font-weight:800}
+.restart{border:0;border-radius:14px;padding:13px 30px;background:#ff9f26;color:#172033;font-size:20px;font-weight:900}
+@media (max-width:600px){
+  body{padding:6px}
+  .app{gap:7px}
+  .hero{flex-basis:clamp(105px,22vh,205px);border-radius:24px}
+  .quiz{padding:12px;gap:8px;border-radius:24px}
+  .question{min-height:2.25em}
+  .answer{min-height:clamp(46px,7.5vh,66px);border-width:2px}
+  .media{min-height:65px}
+  .next{min-height:48px}
+}
+@media (max-height:650px){
+  .hero{flex-basis:19vh}
+  .quiz{gap:6px;padding:10px}
+  .answer{min-height:42px}
+  .question{font-size:clamp(17px,2.7vw,25px);min-height:1.8em}
+  .media{min-height:55px}
+  .next{min-height:42px}
+}
+
+.hero{justify-content:flex-start;text-align:left;gap:clamp(14px,3vw,34px)}
+.hero h1{text-align:left}
+.portrait-wrap{height:100%;max-height:220px;aspect-ratio:1;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.portrait-wrap:before{content:"";position:absolute;inset:-7px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 10px #fff,0 0 20px #ff8a00;animation:photoRing 2.5s linear infinite}
+.portrait-wrap:after{content:"";position:absolute;inset:-12px;border-radius:35px;border:2px dashed #fff9;animation:photoSpin 9s linear infinite}
+.portrait{width:100%;height:100%;max-height:none;aspect-ratio:1;border:0;position:relative;z-index:1}
+@keyframes photoRing{0%,100%{box-shadow:0 0 8px #fff,0 0 15px #ff8a00}50%{box-shadow:0 0 18px #fff,0 0 32px #ff5a00}}
+@keyframes photoSpin{to{transform:rotate(360deg)}}
+.level-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow:auto;min-height:0;padding:3px}
+.level-btn{border:2px solid #d8deea;border-radius:14px;background:#f3f5fa;padding:10px 4px;font-weight:900;font-size:clamp(13px,2vw,19px);color:#273449}
+.level-btn.done{background:#d9f7e5;border-color:#1eaa58;color:#087b38}
+.level-btn:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.level-btn.locked{background:#e8ebf1;color:#7b8494;border-color:#d4d9e2}
+.unlock-note{font-size:clamp(12px,1.8vw,16px);font-weight:800;color:#a15b08;text-align:center}
+.level-btn.current{border-color:#ff9f26;box-shadow:0 0 0 3px #ffbd6540}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;font-weight:900;font-size:clamp(13px,2vw,21px)}
+.level-tag{color:#07833d;background:#dcf8e7;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.back-btn{border:0;background:#e9edf5;color:#273449;border-radius:10px;padding:7px 12px;font-weight:800}
+#levelScreen{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+#gameScreen{display:none;flex-direction:column;gap:clamp(8px,1.2vh,13px);min-height:0;flex:1}
+.level-heading{text-align:center;font-size:clamp(18px,3vw,28px);font-weight:900}
+.level-note{text-align:center;color:#64748b;font-size:clamp(12px,1.8vw,16px)}
+.quiz{gap:clamp(8px,1.2vh,13px)}
+@media(max-width:600px){.hero{gap:12px}.portrait-wrap{max-width:42%;height:100%}.level-menu{gap:7px}.level-btn{padding:9px 2px}}
+@media(max-height:650px){.hero{flex-basis:19vh}.level-menu{gap:6px}.level-btn{padding:6px 2px}}
+
+.media{flex:1;min-height:58px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#252d68,#54266d);isolation:isolate}
+.media:before,.media:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;z-index:-1;width:clamp(90px,20vw,180px);height:clamp(90px,20vw,180px);animation:orbitGlow 4s ease-in-out infinite}
+.media:before{left:7%;top:5%}.media:after{right:8%;bottom:-40%}
+.media-content{text-align:center;color:#fff;z-index:1;padding:8px}
+.media-title{font-size:clamp(17px,2.8vw,28px);font-weight:900;animation:softPulse 2s ease-in-out infinite}
+.media-subtitle{font-size:clamp(11px,1.5vw,15px);opacity:.85;margin-top:4px}
+.spark{position:absolute;color:#fff;opacity:.8;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.s1{left:22%;top:18%}.spark.s2{right:20%;top:18%;animation-delay:.7s}.spark.s3{right:10%;bottom:20%;animation-delay:1.2s}
+.equalizer{position:absolute;left:10%;right:10%;bottom:9%;height:20px;display:flex;align-items:center;justify-content:center;gap:5px}
+.equalizer i{display:block;width:5px;height:var(--h,12px);border-radius:20px;background:#f3c66b;animation:bars .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.equalizer i:nth-child(3n){--h:18px;--d:.2s}.equalizer i:nth-child(3n+1){--h:10px;--d:.4s}.equalizer i:nth-child(3n+2){--h:23px;--d:.1s}
+@keyframes bars{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1.15);opacity:1}}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.2);opacity:1}}
+@keyframes orbitGlow{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="portrait-wrap"><img class="portrait" src="https://i.supaimg.com/ad054955-8497-4a46-a57a-d32ab8732ea1/a552ef48-8222-408b-879b-ad9d705d917e.png" alt="ভাৰতৰ মহান ব্যক্তি"></div><h1>ভাৰতৰ মহান<br>ব্যক্তি কুইজ</h1></header>
+<section class="quiz">
+<div id="levelScreen"><div class="level-heading">কুইজৰ ১০টা লেভেল</div><div class="level-note">প্ৰতিটো লেভেলত ১০টা প্ৰশ্ন আছে। পৰৱৰ্তী লেভেল খুলিবলৈ ক্ৰমে ১, ২, ৩...টা শুদ্ধ উত্তৰ দিব লাগিব।</div><div class="unlock-note" id="unlockNote">লেভেল ১ খোলা আছে</div><div class="level-menu" id="levelMenu"></div>
+<div class="media"><div class="media-content"><div class="media-title">🇮🇳 ভাৰতৰ মহান ব্যক্তি 🇮🇳</div><div class="media-subtitle">জাতিৰ গৌৰৱময় ইতিহাস</div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="gameScreen">
+<div class="game-head"><button class="back-btn" id="backBtn">← লেভেল</button><span class="level-tag" id="levelLabel">1</span><span id="counter">প্ৰশ্ন 1 / 10</span></div>
+<div class="topline"><span>স্কোৰ: <b id="scoreTop">0</b></span><span id="totalProgress">মুঠ 0 / 100</span></div><div class="progress"><span id="progressBar"></span></div>
+<h2 class="question" id="question"></h2><div class="answers" id="answers"></div>
+<div class="media"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="media-content"><div class="media-title">🇮🇳 ভাৰতৰ মহান ব্যক্তি 🇮🇳</div><div class="media-subtitle">জাতিৰ গৌৰৱময় ইতিহাস</div></div><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bottom"><div class="score">মুঠ স্কোৰ: <span id="scoreBottom">0</span></div></div><button class="next" id="next" disabled>পৰৱৰ্তী প্ৰশ্ন</button>
+<div class="result" id="result"><h2 id="resultTitle">লেভেল সম্পূৰ্ণ!</h2><p id="finalScore"></p><p id="resultMessage"></p><button class="restart" id="retryLevel">পুনৰ চেষ্টা কৰক</button><button class="restart" id="toLevels">লেভেল বাছনি কৰক</button></div>
+</div></section></main>
+<script>
+const quiz = [
+{q:"মহাত্মা গান্ধীক কোনজনে ‘মহাত্মা’ উপাধি দিছিল?",e:"🌟",a:"ৰবীন্দ্ৰনাথ ঠাকুৰে।",o:["জৱাহৰলাল নেহৰুৱে","সুভাষ চন্দ্ৰ বসুৱে","চৰ্দাৰ বল্লভভাই পেটেলে"]},
+{q:"ভাৰতৰ প্ৰথম প্ৰধানমন্ত্ৰী কোন আছিল?",e:"🇮🇳",a:"জৱাহৰলাল নেহৰু।",o:["চৰ্দাৰ বল্লভভাই পেটেল","ৰাজেন্দ্ৰ প্ৰসাদ","লাল বাহাদুৰ শাস্ত্ৰী"]},
+{q:"‘মিছাইল মেনে অৱ ইণ্ডিয়া’ বুলি কাক জনা যায়?",e:"🚀",a:"এ.পি.জে. আব্দুল কালাম।",o:["হোমি ভাভা","বিক্ৰম সাৰাভাই","চি.ভি. ৰমন"]},
+{q:"ভাৰতৰ সংবিধানৰ প্ৰধান স্থপতি কোন?",e:"📜",a:"ড° বি.আৰ. আম্বেদকাৰ।",o:["জৱাহৰলাল নেহৰু","ৰাজেন্দ্ৰ প্ৰসাদ","চৰ্দাৰ পেটেল"]},
+{q:"‘আইৰণ মেনে অৱ ইণ্ডিয়া’ বুলি কাক কোৱা হয়?",e:"💪",a:"চৰ্দাৰ বল্লভভাই পেটেল।",o:["ভগতত সিং","সুভাষ চন্দ্ৰ বসু","বালা গঙ্গাধৰ তিলক"]},
+{q:"প্ৰথম ভাৰতীয় নোবেল বঁটা বিজয়ী কোন?",e:"🏅",a:"ৰবীন্দ্ৰনাথ ঠাকুৰ।",o:["চি.ভি. ৰমন","মাদাৰ টেৰেছা","অমৰ্ত্য সেন"]},
+{q:"‘নেতাজী’ উপাধি কোনজন স্বাধীনতা সংগ্ৰামীৰ?",e:"🎖️",a:"সুভাষ চন্দ্ৰ বসু।",o:["ভগতত সিং","চন্দ্ৰশেখৰ আজাদ","লালা লাজপত ৰায়"]},
+{q:"ভাৰতৰ প্ৰথম ৰাষ্ট্ৰপতি কোন আছিল?",e:"🏛️",a:"ড° ৰাজেন্দ্ৰ প্ৰসাদ।",o:["ড° এছ. ৰাধাকৃষ্ণণ","জাকিৰ হুছেইন","ভি.ভি. গিৰি"]},
+{q:"‘গীতাঞ্জলি’ কাব্যগ্ৰন্থৰ লেখক কোন?",e:"📖",a:"ৰবীন্দ্ৰনাথ ঠাকুৰ।",o:["বঙ্কিমচন্দ্ৰ চট্টোপাধ্যায়","সৰোজিনী নাইডু","মুন্সী প্ৰেমচাঁদ"]},
+{q:"‘জয় হিন্দ’ স্লোগান কোনে দিছিল?",e:"✊",a:"সুভাষ চন্দ্ৰ বসুৱে।",o:["মহাত্মা গান্ধীয়ে","জৱাহৰলাল নেহৰুৱে","ভগতত সিংয়ে"]},
+{q:"ভাৰতৰ প্ৰথম মহিলা প্ৰধানমন্ত্ৰী কোন?",e:"👩‍💼",a:"ইন্দিৰা গান্ধী।",o:["সৰোজিনী নাইডু","প্ৰতিভা পাতিল","ইন্দিৰা গোস্বামী"]},
+{q:"‘ৰাত্ৰিৰ কোকিলা’ বুলি কাক জনা যায়?",e:"🌙",a:"সৰোজিনী নাইডু।",o:["কস্তুৰবা গান্ধী","কপিল দেৱ","এল.কে. অদ্ভানি"]},
+{q:"চি.ভি. ৰমনে কি বিষয়ত নোবেল বঁটা পাইছিল?",e:"🔬",a:"পদাৰ্থ বিজ্ঞানত।",o:["ৰসায়ন বিজ্ঞানত","চিকিৎসা বিজ্ঞানত","অৰ্থনীতিত"]},
+{q:"‘দ্য ষ্ট’ৰী অৱ মাই এক্সপেৰিমেণ্টছ ৱিথ ট্ৰুথ’ কাৰ আত্মজীৱনী?",e:"📕",a:"মহাত্মা গান্ধীৰ।",o:["জৱাহৰলাল নেহৰুৰ","সুভাষ চন্দ্ৰ বসুৰ","ৰবীন্দ্ৰনাথ ঠাকুৰৰ"]},
+{q:"আজাদ হিন্দ ফৌজৰ নেতা কোন আছিল?",e:"⚔️",a:"সুভাষ চন্দ্ৰ বসু।",o:["ভগতত সিং","চন্দ্ৰশেখৰ আজাদ","ৰাসবিহাৰী বসু"]},
+{q:"‘ডিস্কভাৰী অৱ ইণ্ডিয়া’ গ্ৰন্থৰ লেখক কোন?",e:"📚",a:"জৱাহৰলাল নেহৰু।",o:["মহাত্মা গান্ধী","ৰবীন্দ্ৰনাথ ঠাকুৰ","ড° ৰাধাকৃষ্ণণ"]},
+{q:"ভাৰতৰ প্ৰথম মহিলা ৰাষ্ট্ৰপতি কোন?",e:"👩‍⚖️",a:"প্ৰতিভা পাতিল।",o:["ইন্দিৰা গান্ধী","সৰোজিনী নাইডু","মেহেৰুন্নিছা"]},
+{q:"‘ভগৎ সিং’ক কি বুলি জনা যায়?",e:"🔥",a:"শ্বহীদ-এ-আজম।",o:["নেতাজী","লোকমান্য","দেশবন্ধু"]},
+{q:"হোমি জাহাংগীৰ ভাভা কোন ক্ষেত্ৰৰ বিজ্ঞানী?",e:"⚛️",a:"পাৰমাণৱিক বিজ্ঞান।",o:["মহাকাশ বিজ্ঞান","চিকিৎসা বিজ্ঞান","কৃষি বিজ্ঞান"]},
+{q:"‘লোকমান্য’ উপাধি কোনজনৰ?",e:"🗣️",a:"বালা গঙ্গাধৰ তিলক।",o:["গোপালকৃষ্ণ গোখলে","দাদাভাই নৌৰোজী","লালা লাজপত ৰায়"]},
+{q:"মাদাৰ টেৰেছাই কি বঁটা পাইছিল?",e:"🕊️",a:"নোবেল শান্তি বঁটা।",o:["সাহিত্য নোবেল","পদাৰ্থ বিজ্ঞান নোবেল","অৰ্থনীতি নোবেল"]},
+{q:"ভাৰতৰ প্ৰথম মহাকাশচাৰী কোন?",e:"👨‍🚀",a:"ৰাকেশ শৰ্মা।",o:["কল্পনা চাৱলা","সুনীতা ৱিলিয়ামছ","ৰবিশংকৰ"]},
+{q:"‘চচা নেহৰু’ বুলি কাক জনা যায়?",e:"👶",a:"জৱাহৰলাল নেহৰু।",o:["লাল বাহাদুৰ শাস্ত্ৰী","ৰাজেন্দ্ৰ প্ৰসাদ","মহাত্মা গান্ধী"]},
+{q:"শ্ৰীনিবাস ৰামানুজন কোন ক্ষেত্ৰৰ বিখ্যাত?",e:"🔢",a:"গণিত।",o:["পদাৰ্থ বিজ্ঞান","ৰসায়ন","জীৱবিজ্ঞান"]},
+{q:"‘দেশবন্ধু’ উপাধি কোনজনৰ?",e:"🤝",a:"চিত্তৰঞ্জন দাস।",o:["গোপালকৃষ্ণ গোখলে","মদন মোহন মালৱীয়","লালা লাজপত ৰায়"]},
+{q:"ভাৰতৰ প্ৰথম উপ-ৰাষ্ট্ৰপতি কোন আছিল?",e:"🏛️",a:"ড° এছ. ৰাধাকৃষ্ণণ।",o:["জাকিৰ হুছেইন","ভি.ভি. গিৰি","ফখৰুদ্দিন আলি আহমেদ"]},
+{q:"‘ৱিংছ অৱ ফায়াৰ’ আত্মজীৱনী কাৰ?",e:"📘",a:"এ.পি.জে. আব্দুল কালামৰ।",o:["জৱাহৰলাল নেহৰুৰ","মহাত্মা গান্ধীৰ","ৰাকেশ শৰ্মাৰ"]},
+{q:"সৱিত্ৰীবাই ফুলে কোন ক্ষেত্ৰৰ পথপ্ৰদৰ্শক?",e:"👩‍🏫",a:"মহিলা শিক্ষা।",o:["চিকিৎসা","ৰাজনীতি","সাহিত্য"]},
+{q:"‘পঞ্চতন্ত্ৰ’ গ্ৰন্থৰ লেখক কোন?",e:"📖",a:"বিষ্ণু শৰ্মা।",o:["কালিদাস","ভৰ্তৃহৰি","বাণভট্ট"]},
+{q:"ভাৰতৰ প্ৰথম মহিলা মহাকাশচাৰী কোন?",e:"👩‍🚀",a:"কল্পনা চাৱলা।",o:["সুনীতা ৱিলিয়ামছ","ৰাকেশ শৰ্মা","মেহেৰুন্নিছা"]},
+{q:"‘জাতীয় সংগীত’ৰ ৰচয়িতা কোন?",e:"🎵",a:"ৰবীন্দ্ৰনাথ ঠাকুৰ।",o:["বঙ্কিমচন্দ্ৰ চট্টোপাধ্যায়","সুভাষ চন্দ্ৰ বসু","মহাত্মা গান্ধী"]},
+{q:"‘বন্দে মাতৰম’ গীতৰ ৰচয়িতা কোন?",e:"🎶",a:"বঙ্কিমচন্দ্ৰ চট্টোপাধ্যায়।",o:["ৰবীন্দ্ৰনাথ ঠাকুৰ","সৰোজিনী নাইডু","মুন্সী প্ৰেমচাঁদ"]},
+{q:"লাল বাহাদুৰ শাস্ত্ৰীৰ বিখ্যাত স্লোগান কি?",e:"🌾",a:"জয় জৱান, জয় কিশান।",o:["জয় হিন্দ","বন্দে মাতৰম","ইনকিলাব জিন্দাবাদ"]},
+{q:"‘ইনকিলাব জিন্দাবাদ’ স্লোগান কোনে দিছিল?",e:"✊",a:"ভগতত সিংয়ে।",o:["সুভাষ চন্দ্ৰ বসুৱে","চন্দ্ৰশেখৰ আজাদে","মহাত্মা গান্ধীয়ে"]},
+{q:"ড° এ.পি.জে. আব্দুল কালামৰ জন্ম ক’ত হৈছিল?",e:"📍",a:"ৰামেশ্বৰমত।",o:["দিল্লীত","মুম্বাইত","চেন্নাইত"]},
+{q:"‘গুৰুদেৱ’ বুলি কাক সম্বোধন কৰা হয়?",e:"🌟",a:"ৰবীন্দ্ৰনাথ ঠাকুৰক।",o:["স্বামী বিৱেকানন্দক","মহাত্মা গান্ধীক","গোপালকৃষ্ণ গোখলেক"]},
+{q:"স্বামী বিৱেকানন্দৰ গুৰু কোন আছিল?",e:"🙏",a:"ৰামকৃষ্ণ পৰমহংস।",o:["দয়ানন্দ সৰস্বতী","ৰাজা ৰামমোহন ৰায়","ঈশ্বৰচন্দ্ৰ বিদ্যাসাগৰ"]},
+{q:"‘ৰাজা ৰামমোহন ৰায়’ক কি বুলি জনা যায়?",e:"📜",a:"আধুনিক ভাৰতৰ জনক।",o:["জাতিৰ পিতা","লোকমান্য","নেতাজী"]},
+{q:"ভাৰতৰ প্ৰথম মহিলা কেবিনেট মন্ত্ৰী কোন?",e:"👩‍💼",a:"ৰাজকুমাৰী অমৃত কৌৰ।",o:["সৰোজিনী নাইডু","ইন্দিৰা গান্ধী","বিজয়লক্ষ্মী পণ্ডিত"]},
+{q:"‘সত্যাগ্ৰহ’ শব্দটোৰ সৃষ্টিকৰ্তা কোন?",e:"✊",a:"মহাত্মা গান্ধী।",o:["জৱাহৰলাল নেহৰু","সুভাষ চন্দ্ৰ বসু","ভগতত সিং"]},
+{q:"ড° হোমি ভাভাই কোন প্ৰতিষ্ঠান স্থাপন কৰিছিল?",e:"🔬",a:"টাটা ইনষ্টিটিউট অৱ ফাণ্ডামেণ্টেল ৰিচাৰ্চ।",o:["আই.আই.টি. বোম্বে","ইছৰো","এ.আই.আই.এম.এছ."]},
+{q:"‘কালিদাস’ক কি বুলি জনা যায়?",e:"✍️",a:"ভাৰতৰ শ্বেক্সপীয়েৰ।",o:["ভাৰতৰ নিউটন","ভাৰতৰ আইনষ্টাইন","ভাৰতৰ গোয়েথে"]},
+{q:"বিজয়লক্ষ্মী পণ্ডিত কোন আছিল?",e:"🌐",a:"জৱাহৰলাল নেহৰুৰ ভনীয়েক আৰু কূটনীতিবিদ।",o:["ইন্দিৰা গান্ধীৰ মাক","সৰোজিনী নাইডুৰ ভনী","গান্ধীৰ জীয়েক"]},
+{q:"‘পোখৰান’ পৰীক্ষাৰ সৈতে জড়িত বিজ্ঞানী কোন?",e:"☢️",a:"এ.পি.জে. আব্দুল কালাম।",o:["হোমি ভাভা","বিক্ৰম সাৰাভাই","চি.এন.আৰ. ৰাও"]},
+{q:"সত্যজিৎ ৰায় কোন ক্ষেত্ৰৰ বিখ্যাত?",e:"🎬",a:"চলচ্চিত্ৰ পৰিচালনা।",o:["সাহিত্য","সংগীত","নৃত্য"]},
+{q:"‘পাথৰ পঞ্চালি’ চলচ্চিত্ৰৰ পৰিচালক কোন?",e:"🎥",a:"সত্যজিৎ ৰায়।",o:["মৃণাল সেন","ঋত্বিক ঘটক","গুৰু দত্ত"]},
+{q:"ভাৰতৰ প্ৰথম নোবেল শান্তি বঁটা বিজয়ী কোন?",e:"🕊️",a:"মাদাৰ টেৰেছা।",o:["ৰবীন্দ্ৰনাথ ঠাকুৰ","চি.ভি. ৰমন","অমৰ্ত্য সেন"]},
+{q:"‘অমৰ্ত্য সেন’ কি বিষয়ত নোবেল পাইছিল?",e:"💰",a:"অৰ্থনীতিত।",o:["পদাৰ্থ বিজ্ঞানত","সাহিত্যত","শান্তিত"]},
+{q:"‘ভগৱান দাস’ কোন ক্ষেত্ৰৰ ব্যক্তি?",e:"📚",a:"দৰ্শন আৰু শিক্ষা।",o:["ৰাজনীতি","বিজ্ঞান","সংগীত"]},
+{q:"মদন মোহন মালৱীয়ই কোন বিশ্ববিদ্যালয় স্থাপন কৰিছিল?",e:"🎓",a:"বানাৰস হিন্দু বিশ্ববিদ্যালয়।",o:["আলিগড় মুছলিম বিশ্ববিদ্যালয়","কলিকতা বিশ্ববিদ্যালয়","দিল্লী বিশ্ববিদ্যালয়"]},
+{q:"‘গোপালকৃষ্ণ গোখলে’ গান্ধীজীৰ কি আছিল?",e:"🧑‍🏫",a:"ৰাজনৈতিক গুৰু।",o:["পিতৃ","ভাতৃ","শিক্ষক"]},
+{q:"‘দাদাভাই নৌৰোজী’ক কি বুলি জনা যায়?",e:"👴",a:"ভাৰতৰ গ্ৰেণ্ড অল্ডমেন।",o:["লোকমান্য","নেতাজী","দেশবন্ধু"]},
+{q:"লালা লাজপত ৰায়ক কি বুলি জনা যায়?",e:"🦁",a:"পাঞ্জাব কেশরী।",o:["বিহাৰ কেশরী","বঙ্গ কেশরী","গুজৰাট কেশরী"]},
+{q:"‘চন্দ্ৰশেখৰ আজাদ’ৰ আচল নাম কি আছিল?",e:"🔫",a:"চন্দ্ৰশেখৰ তিৱাৰী।",o:["ভগতত সিং","সুখদেৱ","ৰাজগুৰু"]},
+{q:"ৰাম মনোহৰ লোহিয়াক কোন দলৰ নেতা বুলি জনা যায়?",e:"🚩",a:"সমাজবাদী আন্দোলনৰ।",o:["কংগ্ৰেছ","মুছলিম লীগ","হিন্দু মহাসভা"]},
+{q:"‘জয়প্ৰকাশ নাৰায়ণ’ক কি বুলি জনা যায়?",e:"✊",a:"লোকনায়ক।",o:["নেতাজী","লোকমান্য","দেশবন্ধু"]},
+{q:"ড° জাকিৰ হুছেইন ভাৰতৰ কি আছিল?",e:"🏛️",a:"তৃতীয় ৰাষ্ট্ৰপতি।",o:["প্ৰথম ৰাষ্ট্ৰপতি","দ্বিতীয় ৰাষ্ট্ৰপতি","চতুৰ্থ ৰাষ্ট্ৰপতি"]},
+{q:"‘ফখৰুদ্দিন আলি আহমেদ’ কোন ৰাজ্যৰ সন্তান?",e:"📍",a:"অসমৰ।",o:["পশ্চিমবঙ্গৰ","উত্তৰ প্ৰদেশৰ","বিহাৰৰ"]},
+{q:"বিক্ৰম সাৰাভাইক কি বুলি জনা যায়?",e:"🛰️",a:"ভাৰতীয় মহাকাশ কাৰ্যসূচীৰ জনক।",o:["পাৰমাণৱিক কাৰ্যসূচীৰ জনক","মিছাইল কাৰ্যসূচীৰ জনক","কম্পিউটাৰৰ জনক"]},
+{q:"‘ইছৰো’ৰ প্ৰথম অধ্যক্ষ কোন আছিল?",e:"🚀",a:"বিক্ৰম সাৰাভাই।",o:["এ.পি.জে. আব্দুল কালাম","সতীশ ধৱন","কে. কস্তুৰিৰংগন"]},
+{q:"মেঘনাদ সাহা কোন ক্ষেত্ৰৰ বিজ্ঞানী?",e:"🌌",a:"জ্যোতিৰ্পদাৰ্থ বিজ্ঞান।",o:["ৰসায়ন","জীৱবিজ্ঞান","গণিত"]},
+{q:"‘জগদীশ চন্দ্ৰ বসু’ কি আৱিষ্কাৰৰ বাবে বিখ্যাত?",e:"📡",a:"বেতাৰ যোগাযোগ আৰু উদ্ভিদৰ প্ৰতিক্ৰিয়া।",o:["ৰমন প্ৰভাৱ","পাৰমাণৱিক শক্তি","মিছাইল"]},
+{q:"পি.চি. ৰয় কোন ক্ষেত্ৰৰ বিজ্ঞানী?",e:"🧪",a:"ৰসায়ন বিজ্ঞান।",o:["পদাৰ্থ বিজ্ঞান","গণিত","চিকিৎসা"]},
+{q:"‘চি.এন.আৰ. ৰাও’ কি বঁটা পাইছে?",e:"🏅",a:"ভাৰত ৰত্ন।",o:["নোবেল বঁটা","পদ্মশ্ৰী","অস্কাৰ"]},
+{q:"এম.এছ. স্বামীনাথনক কি বুলি জনা যায়?",e:"🌾",a:"ভাৰতীয় সেউজ বিপ্লৱৰ জনক।",o:["শ্বেত বিপ্লৱৰ জনক","নীল বিপ্লৱৰ জনক","হালধীয়া বিপ্লৱৰ জনক"]},
+{q:"‘বৰ্গিছ কুৰিয়ান’ক কি বুলি জনা যায়?",e:"🥛",a:"শ্বেত বিপ্লৱৰ জনক।",o:["সেউজ বিপ্লৱৰ জনক","নীল বিপ্লৱৰ জনক","ৰঙা বিপ্লৱৰ জনক"]},
+{q:"‘টিপু চুলতান’ক কি বুলি জনা যায়?",e:"🐯",a:"মহীশূৰৰ বাঘ।",o:["দিল্লীৰ সিংহ","পাঞ্জাবৰ বাঘ","বঙ্গৰ বাঘ"]},
+{q:"ৰাণী লক্ষ্মীবাই কোন ৰাজ্যৰ ৰাণী আছিল?",e:"⚔️",a:"ঝাঁসিৰ।",o:["গৱালিয়ৰৰ","ইন্দোৰৰ","বৰোদাৰ"]},
+{q:"‘তাণ্টিয়া টোপে’ কোন আন্দোলনৰ নেতা?",e:"🔥",a:"১৮৫৭ চনৰ স্বাধীনতা সংগ্ৰামৰ।",o:["অসহযোগ আন্দোলনৰ","ভাৰত ত্যাগ আন্দোলনৰ","সত্যাগ্ৰহৰ"]},
+{q:"‘কুঁৱৰ সিং’ কোন আন্দোলনৰ বীৰ?",e:"🗡️",a:"১৮৫৭ চনৰ বিদ্ৰোহৰ।",o:["চম্পাৰণ সত্যাগ্ৰহৰ","দাণ্ডী যাত্ৰাৰ","অসহযোগ আন্দোলনৰ"]},
+{q:"‘মঙ্গল পাণ্ডে’ক কিৰ বাবে মনত ৰখা হয়?",e:"💥",a:"১৮৫৭ চনৰ বিদ্ৰোহৰ প্ৰথম বীৰ।",o:["দাণ্ডী যাত্ৰা","ভাৰত ত্যাগ","চৌৰী-চৌৰা"]},
+{q:"‘বাহাদুৰ শ্বাহ জাফৰ’ কোন বংশৰ শেষ সম্ৰাট?",e:"👑",a:"মুঘল বংশৰ।",o:["মৰাঠা বংশৰ","আহোম বংশৰ","ৰাজপুত বংশৰ"]},
+{q:"শ্বিৱাজী মহাৰাজক কি বুলি জনা যায়?",e:"🛡️",a:"মৰাঠা সাম্ৰাজ্যৰ প্ৰতিষ্ঠাতা।",o:["মুঘল সম্ৰাট","আহোম ৰজা","ৰাজপুত ৰজা"]},
+{q:"‘অশোক মহান’ কোন বংশৰ সম্ৰাট?",e:"🏛️",a:"মৌৰ্য বংশৰ।",o:["গুপ্ত বংশৰ","কুষাণ বংশৰ","শক বংশৰ"]},
+{q:"‘চন্দ্ৰগুপ্ত মৌৰ্য’ৰ গুৰু কোন আছিল?",e:"🧠",a:"চাণক্য (কৌটিল্য)।",o:["বৌদ্ধ","জৈন","ব্ৰাহ্মণ"]},
+{q:"‘অৰ্থশাস্ত্ৰ’ গ্ৰন্থৰ লেখক কোন?",e:"📜",a:"কৌটিল্য (চাণক্য)।",o:["কালিদাস","বাণভট্ট","বিষ্ণু শৰ্মা"]},
+{q:"‘হৰ্ষবৰ্ধন’ কোন বংশৰ ৰজা?",e:"👑",a:"পুষ্যভূতি বংশৰ।",o:["গুপ্ত বংশৰ","মৌৰ্য বংশৰ","পাল বংশৰ"]},
+{q:"‘সমুদ্ৰগুপ্ত’ক কি বুলি জনা যায়?",e:"🎵",a:"ভাৰতৰ নেপোলিয়ন।",o:["ভাৰতৰ আলেকজেণ্ডাৰ","ভাৰতৰ চিজাৰ","ভাৰতৰ একেছ"]},
+{q:"‘কালিদাস’ৰ বিখ্যাত নাটক কোনখন?",e:"🎭",a:"অভিজ্ঞান শকুন্তলম।",o:["মেঘদূত","ৰঘুবংশ","কুমাৰসম্ভৱ"]},
+{q:"‘তানসেন’ কোন সম্ৰাটৰ সভাত আছিল?",e:"🎶",a:"আকবৰৰ।",o:["বাবৰৰ","হুমায়ুনৰ","শাহজাহানৰ"]},
+{q:"‘মিৰ্জা গালিব’ কোন ক্ষেত্ৰৰ বিখ্যাত?",e:"✍️",a:"উৰ্দু কবিতা।",o:["হিন্দী সাহিত্য","সংগীত","নৃত্য"]},
+{q:"‘কবীৰ দাস’ কোন পন্থাৰ সন্ত?",e:"🙏",a:"নিৰ্গুণ ভক্তি পন্থাৰ।",o:["সগুণ ভক্তি","শাক্ত","শৈৱ"]},
+{q:"‘তুলসীদাস’ কোন গ্ৰন্থৰ লেখক?",e:"📕",a:"ৰামচৰিতমানস।",o:["গীতা","মহাভাৰত","পুৰাণ"]},
+{q:"‘সুৰদাস’ কোন দেৱতাৰ ভক্ত?",e:"👶",a:"শ্ৰীকৃষ্ণৰ।",o:["ৰামৰ","শিৱৰ","দুৰ্গাৰ"]},
+{q:"‘মীৰাবাঈ’ কোন ৰাজ্যৰ ৰাণী আছিল?",e:"🎵",a:"মেৱাৰৰ।",o:["মাৰৱাৰৰ","আমেৰৰ","জয়পুৰৰ"]},
+{q:"‘গুৰু নানক’ কোন ধৰ্মৰ প্ৰতিষ্ঠাতা?",e:"☬",a:"শিখ ধৰ্মৰ।",o:["জৈন ধৰ্মৰ","বৌদ্ধ ধৰ্মৰ","ব্ৰাহ্ম সমাজৰ"]},
+{q:"‘মহাত্মা জ্যোতিৰাও ফুলে’ কোন ক্ষেত্ৰৰ সংস্কাৰক?",e:"👨‍🏫",a:"সমাজ সংস্কাৰ আৰু শিক্ষা।",o:["ৰাজনীতি","বিজ্ঞান","সাহিত্য"]},
+{q:"‘ঈশ্বৰচন্দ্ৰ বিদ্যাসাগৰ’ক কিৰ বাবে মনত ৰখা হয়?",e:"📚",a:"বিধৱা বিবাহ আৰু শিক্ষা সংস্কাৰ।",o:["সত্যাগ্ৰহ","স্বাধীনতা সংগ্ৰাম","মহাকাশ গৱেষণা"]},
+{q:"‘দয়ানন্দ সৰস্বতী’ কোন সংগঠনৰ প্ৰতিষ্ঠাতা?",e:"🕉️",a:"আৰ্য সমাজৰ।",o:["ব্ৰাহ্ম সমাজ","প্ৰাৰ্থনা সমাজ","থিয়’ছ’ফিকেল ছ’চাইটি"]},
+{q:"‘ৰাজা ৰামমোহন ৰায়’ কোন সংগঠনৰ প্ৰতিষ্ঠাতা?",e:"📜",a:"ব্ৰাহ্ম সমাজৰ।",o:["আৰ্য সমাজ","প্ৰাৰ্থনা সমাজ","ৰাষ্ট্ৰীয় কংগ্ৰেছ"]},
+{q:"‘এনি বেচাণ্ট’ কোন আন্দোলনৰ সৈতে জড়িত?",e:"🌐",a:"হোম ৰুল আন্দোলন।",o:["অসহযোগ আন্দোলন","ভাৰত ত্যাগ","চম্পাৰণ সত্যাগ্ৰহ"]},
+{q:"‘গোপালকৃষ্ণ গোখলে’ কোন সংগঠনৰ সৈতে জড়িত?",e:"🏛️",a:"ভাৰতীয় জাতীয় কংগ্ৰেছ আৰু চাৰ্ভাণ্টছ অৱ ইণ্ডিয়া ছ’চাইটি।",o:["মুছলিম লীগ","হিন্দু মহাসভা","আৰ্য সমাজ"]},
+{q:"‘বিপিন চন্দ্ৰ পাল’ কোন ত্ৰয়ীৰ অংশ?",e:"🔥",a:"লাল-বাল-পাল।",o:["গান্ধী-নেহৰু-পটেল","বসু-নেহৰু-গান্ধী","তিলক-গোখলে-নাউৰোজী"]},
+{q:"‘অৰবিন্দ ঘোষ’ পিছত কি হৈ পৰিছিল?",e:"🙏",a:"যোগী আৰু দাৰ্শনিক।",o:["ৰাজনীতিবিদ","বিজ্ঞানী","চলচ্চিত্ৰকাৰ"]},
+{q:"‘বি.আৰ. আম্বেদকাৰ’ কোন ধৰ্ম গ্ৰহণ কৰিছিল?",e:"☸️",a:"বৌদ্ধ ধৰ্ম।",o:["খ্ৰীষ্টান","মুছলিম","শিখ"]},
+{q:"‘পৰমহংস যোগানন্দ’ কোন গ্ৰন্থৰ লেখক?",e:"📖",a:"অট’বায়’গ্ৰাফী অৱ এ যোগী।",o:["গীতাঞ্জলি","হিন্দু স্বৰাজ","ডিস্কভাৰী অৱ ইণ্ডিয়া"]},
+{q:"‘ৰমণ মহৰ্ষি’ কোন ঠাইৰ সৈতে জড়িত?",e:"🏔️",a:"তিৰুৱন্নমলাই (অৰুণাচল)।",o:["ৰিশিকেশ","হাৰিদ্বাৰ","কাশী"]},
+{q:"‘শ্রী অৰবিন্দ’ৰ আশ্ৰম ক’ত?",e:"🏡",a:"পুদুচেৰীত।",o:["সাবৰমতীত","ৱাৰ্ধাত","শান্তিনিকেতনত"]},
+{q:"‘ৰবীন্দ্ৰনাথ ঠাকুৰ’ৰ বিশ্ববিদ্যালয়ৰ নাম কি?",e:"🎓",a:"বিশ্বভাৰতী।",o:["বানাৰস হিন্দু বিশ্ববিদ্যালয়","আলিগড়","কলিকতা"]},
+{q:"‘মহাত্মা গান্ধী’ৰ প্ৰথম সত্যাগ্ৰহ ক’ত হৈছিল?",e:"📍",a:"চম্পাৰণত।",o:["খেডাত","দাণ্ডীত","আহমেদাবাদত"]}];
+const questions = quiz.map((item, index) => {
+  const options = [...item.o, item.a];
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (index * 17 + i * 13 + 7) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q: item.q, o: options, a: options.indexOf(item.a) };
+});
+const LEVELS=10,PER_LEVEL=10,STORAGE_KEY="bharatMahanByaktiQuiz_v1";
+let saved={completed:[],best:{},inProgress:null};try{saved={...saved,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch(e){}
+let level=0,questionIndex=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){}}
+function sound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;let tones,type,volume,duration,spacing;if(kind==="correct"){tones=[523.25,659.25,783.99,1046.5];type="sine";volume=.13;duration=.23;spacing=.13}else if(kind==="wrong"){tones=[220,165];type="triangle";volume=.07;duration=.23;spacing=.08}else{tones=[587.33,880];type="sine";volume=.045;duration=.12;spacing=.045}tones.forEach((f,i)=>{const t=now+i*spacing,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.02)});setTimeout(()=>ctx.close(),1200)}catch(e){}}
+document.addEventListener("click",()=>sound("tap"),true);
+function isUnlocked(n){return n===0||saved.completed.includes(n-1)}
+function renderLevels(){
+  $("levelScreen").style.display="flex";$("gameScreen").style.display="none";
+  const menu=$("levelMenu");menu.innerHTML="";
+  for(let i=0;i<LEVELS;i++){
+    const done=saved.completed.includes(i),unlocked=isUnlocked(i);
+    const b=document.createElement("button");
+    b.className="level-btn"+(done?" done":"")+(i===level?" current":"")+(!unlocked?" locked":"");
+    b.textContent=done?"✓ "+(i+1):(!unlocked?"🔒 ":"")+(i+1);
+    b.disabled=!unlocked;
+    if(unlocked)b.onclick=()=>startLevel(i);
+    menu.appendChild(b);
+  }
+  const next=saved.completed.length>=LEVELS? "সকলো ১০টা লেভেল সম্পূৰ্ণ হৈছে!":`লেভেল ${Math.min(LEVELS,saved.completed.length+1)} খোলা আছে`;
+  $("unlockNote").textContent=next;
+}
+function startLevel(n){
+  if(!isUnlocked(n))return;
+  level=n;questionIndex=0;score=0;answered=false;
+  saved.inProgress={level:n,index:0,score:0};save();
+  $("levelScreen").style.display="none";$("gameScreen").style.display="flex";
+  $("result").style.display="none";$("question").style.display="flex";
+  $("answers").style.display="grid";$("next").style.display="block";
+  $("backBtn").style.display="inline-block";
+  document.querySelector("#gameScreen .media").style.display="flex";
+  document.querySelector("#gameScreen .bottom").style.display="flex";
+  renderQuestion();
+}
+function renderQuestion(){answered=false;const gi=level*10+questionIndex,item=questions[gi];$("levelLabel").textContent=String(level+1);$("counter").textContent=`প্ৰশ্ন ${questionIndex+1} / 10`;$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("totalProgress").textContent=`মুঠ ${gi+1} / 100`;$("progressBar").style.width=(questionIndex/10*100)+"%";$("question").textContent=item.q;$("answers").innerHTML="";item.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)});$("next").disabled=true;$("next").classList.remove("ready");$("next").textContent=questionIndex===9?"লেভেল সম্পূৰ্ণ কৰক":"পৰৱৰ্তী প্ৰশ্ন"}
+function choose(choice){if(answered)return;answered=true;const correct=questions[level*10+questionIndex].a;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});if(choice===correct){score++;sound("correct")}else sound("wrong");$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("next").disabled=false;$("next").classList.add("ready");saved.inProgress={level,index:questionIndex,score};save()}
+$("next").onclick=()=>{if(!answered)return;if(questionIndex<9){questionIndex++;saved.inProgress={level,index:questionIndex,score};save();renderQuestion()}else completeLevel()};
+function completeLevel(){
+  const required=level+1;
+  const passed=score>=required;
+  saved.best[level]=Math.max(saved.best[level]||0,score);
+  if(passed&&!saved.completed.includes(level))saved.completed.push(level);
+  saved.inProgress=null;save();
+  $("progressBar").style.width="100%";
+  $("question").style.display="none";$("answers").style.display="none";
+  document.querySelector("#gameScreen .media").style.display="none";
+  document.querySelector("#gameScreen .bottom").style.display="none";
+  $("next").style.display="none";$("backBtn").style.display="none";
+  $("result").style.display="flex";
+  $("finalScore").textContent=`আপোনাৰ স্কোৰ: ${score} / 10`;
+  $("resultTitle").textContent=passed?"লেভেল সম্পূৰ্ণ!":"চেলেঞ্জ সম্পূৰ্ণ নহ'ল";
+  if(passed){
+    $("resultMessage").textContent=level===LEVELS-1
+      ?"অভিনন্দন! আপুনি সকলো ১০টা লেভেল জয় কৰিছে।"
+      :`আপুনি ${required}টা বা তাতকৈ অধিক শুদ্ধ উত্তৰ দিছে। এতিয়া লেভেল ${level+2} আনলক হৈছে।`;
+    $("retryLevel").style.display="none";
+  }else{
+    $("resultMessage").textContent=`এই লেভেল খুলিবলৈ কমেও ${required}টা শুদ্ধ উত্তৰ লাগিব। পুনৰ চেষ্টা কৰক!`;
+    $("retryLevel").style.display="inline-block";
+  }
+}
+$("backBtn").onclick=()=>{saved.inProgress=null;save();renderLevels()};
+$("retryLevel").onclick=()=>startLevel(level);
+$("toLevels").onclick=renderLevels;
+renderLevels();
+</script></body></html>

@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Class Now</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e9f5ff;
+    min-height: 100vh;
+}
+
+/* Main Header */
+.header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        180deg,
+        #55c8ff 0%,
+        #d9f4ff 65%,
+        #a8e7ff 100%
+    );
+    padding: 35px 15px 30px;
+    text-align: center;
+}
+
+/* Clouds */
+.cloud {
+    position: absolute;
+    font-size: 65px;
+    opacity: .8;
+    pointer-events: none;
+}
+
+.cloud-left {
+    top: 5px;
+    left: -10px;
+}
+
+.cloud-right {
+    top: 0;
+    right: -10px;
+}
+
+.cap {
+    font-size: 70px;
+    margin-bottom: 5px;
+}
+
+.header h1 {
+    font-size: 38px;
+    color: #0753b9;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: #153c70;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* Main Content */
+.container {
+    background: linear-gradient(
+        to bottom,
+        #eaf8ff,
+        #d9f0ff
+    );
+    max-width: 750px;
+    margin: auto;
+    padding: 30px 18px 45px;
+}
+
+/* Semester Grid */
+.class-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.class-card {
+    background: #ffffff;
+    border: 2px solid #1683ff;
+    border-radius: 18px;
+    min-height: 135px;
+    text-decoration: none;
+    color: #073d96;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 12px rgba(0, 80, 180, .13);
+    transition: .2s;
+}
+
+.class-card:active {
+    transform: scale(.95);
+    background: #e5f3ff;
+}
+
+.book {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.class-card h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* Green Grass Footer Decoration */
+.grass {
+    background: linear-gradient(
+        180deg,
+        #a9e86e,
+        #42bd39
+    );
+    height: 45px;
+    border-radius: 50% 50% 0 0;
+    margin-top: 30px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background: #42bd39;
+    color: white;
+    padding: 18px 10px;
+    font-size: 14px;
+}
+
+/* Mobile */
+@media(max-width: 400px) {
+    .header h1 {
+        font-size: 31px;
+    }
+
+    .header p {
+        font-size: 14px;
+    }
+
+    .class-grid {
+        gap: 12px;
+    }
+
+    .class-card {
+        min-height: 115px;
+    }
+
+    .class-card h2 {
+        font-size: 18px;
+    }
+
+    .book {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="header">
+
+    <div class="cloud cloud-left">☁️</div>
+    <div class="cloud cloud-right">☁️</div>
+
+    <div class="cap">🎓</div>
+
+    <h1>Class Now</h1>
+
+    <p>Study • Practice • Excel</p>
+
+</header>
+
+<!-- BA Semesters -->
+<main class="container">
+
+    <div class="class-grid">
+
+        <a href="BA1pdf.html" class="class-card">
+            <div class="book">📖</div>
+            <h2>BA 1st Semester</h2>
+        </a>
+
+        <a href="BA2pdf.html" class="class-card">
+            <div class="book">📖</div>
+            <h2>BA 2nd Semester</h2>
+        </a>
+
+        <a href="BA3pdf.html" class="class-card">
+            <div class="book">📖</div>
+            <h2>BA 3rd Semester</h2>
+        </a>
+
+        <a href="BA4pdf.html" class="class-card">
+            <div class="book">📖</div>
+            <h2>BA 4th Semester</h2>
+        </a>
+
+        <a href="BA5pdf.html" class="class-card">
+            <div class="book">📖</div>
+            <h2>BA 5th Semester</h2>
+        </a>
+
+    </div>
+
+    <div class="grass"></div>
+
+</main>
+
+<footer>
+    © 2026 Class Now. All Rights Reserved.
+</footer>
+
+<script>
+
+// Semester button click
+document.querySelectorAll(".class-card").forEach(function(card) {
+
+    card.addEventListener("click", function() {
+
+        console.log("Selected: " + this.innerText);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

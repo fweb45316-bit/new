@@ -1,0 +1,1114 @@
+
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assamese Medium</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffb6d9, #d8b4fe, #a5f3fc);
+  min-height: 100vh;
+  transition: 0.4s;
+}
+
+body.dark {
+  background: linear-gradient(135deg, #17152e, #35205a, #182c46);
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+header h1 {
+  font-size: 27px;
+  color: #7134a8;
+}
+
+.dark header h1 {
+  color: #f0c8ff;
+}
+
+header p {
+  margin-top: 8px;
+}
+
+/* Animated Facts */
+.facts-box {
+  width: 92%;
+  max-width: 650px;
+  min-height: 75px;
+  margin: 5px auto 20px;
+  padding: 14px 12px;
+  border-radius: 15px;
+  background: linear-gradient(120deg, #ffffff, #fce7f3, #ede9fe);
+  box-shadow: 0 5px 15px #0002;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.dark .facts-box {
+  background: linear-gradient(120deg, #35205a, #49316b, #183b55);
+}
+
+#factText {
+  font-size: 16px;
+  font-weight: bold;
+  color: #9333ea;
+  line-height: 1.7;
+}
+
+.dark #factText {
+  filter: brightness(1.2);
+}
+
+/* Different Animations */
+.anim-slide {
+  animation: slideIn 0.8s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.anim-zoom {
+  animation: zoomIn 0.8s ease;
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.anim-fade {
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.anim-rotate {
+  animation: rotateIn 0.8s ease;
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-15deg) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+.anim-bounce {
+  animation: bounceIn 0.9s ease;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(10px);
+  }
+  80% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.anim-flip {
+  animation: flipIn 0.8s ease;
+}
+
+@keyframes flipIn {
+  from {
+    opacity: 0;
+    transform: perspective(400px) rotateY(90deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(400px) rotateY(0);
+  }
+}
+
+.mode {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 10;
+  background: white;
+}
+
+.container {
+  width: 94%;
+  max-width: 900px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.book-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px #0002;
+  transition: 0.3s;
+}
+
+.dark .book-card {
+  background: #292344;
+  color: white;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+}
+
+.book-image {
+  height: 240px;
+  overflow: hidden;
+  background: #f3e8ff;
+}
+
+.book-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.book-info {
+  padding: 12px;
+  text-align: center;
+}
+
+.open-btn {
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  background: linear-gradient(90deg, #9333ea, #ec4899);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 14px;
+}
+
+@media (max-width: 500px) {
+  .book-image {
+    height: 190px;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
+  .container {
+    gap: 12px;
+  }
+
+  #factText {
+    font-size: 14px;
+  }
+}
+
+
+/* Desktop / Laptop layout: show the complete image without cropping.
+   Mobile styles above remain unchanged. */
+@media (min-width: 900px) {
+  .container {
+    width: min(94%, 1240px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 28px auto;
+  }
+
+  .book-card {
+    min-width: 0;
+  }
+
+  .book-image {
+    height: clamp(300px, 28vw, 390px);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .book-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .book-info {
+    padding: 15px;
+  }
+}
+
+/* Smaller laptops and tablets in landscape */
+@media (min-width: 501px) and (max-width: 899px) {
+  .container {
+    width: 94%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .book-image {
+    height: 280px;
+    padding: 8px;
+  }
+
+  .book-image img {
+    object-fit: contain;
+  }
+}
+
+
+/* Animated PDF popup design */
+/* Animated Background Particles */
+.particles span{
+    position:fixed;
+    bottom:-50px;
+    width:8px;
+    height:8px;
+    background:#00eaff;
+    border-radius:50%;
+    opacity:.5;
+    animation:floatUp 9s linear infinite;
+    pointer-events:none;
+}
+
+.particles span:nth-child(1){left:10%;animation-delay:0s;}
+.particles span:nth-child(2){left:25%;animation-delay:2s;}
+.particles span:nth-child(3){left:40%;animation-delay:4s;}
+.particles span:nth-child(4){left:60%;animation-delay:1s;}
+.particles span:nth-child(5){left:80%;animation-delay:3s;}
+.particles span:nth-child(6){left:92%;animation-delay:5s;}
+
+@keyframes floatUp{
+    0%{transform:translateY(0) scale(.5);opacity:0;}
+    30%{opacity:.7;}
+    100%{transform:translateY(-110vh) scale(1.5);opacity:0;}
+}
+
+/* Popup Background */
+.popup-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:999;
+    backdrop-filter:blur(0px);
+}
+
+.popup-overlay.show{
+    display:flex;
+    animation:overlayIn .4s ease forwards;
+}
+
+@keyframes overlayIn{
+    from{opacity:0;backdrop-filter:blur(0px);}
+    to{opacity:1;backdrop-filter:blur(9px);}
+}
+
+/* Popup Box */
+.popup-box{
+    width:100%;
+    max-width:420px;
+    background:linear-gradient(145deg,#101d3b,#211447);
+    border:1px solid #665dff;
+    border-radius:22px;
+    padding:28px 22px;
+    text-align:center;
+    position:relative;
+    box-shadow:0 0 20px #655cff66;
+    overflow:hidden;
+}
+
+.popup-overlay.show .popup-box{
+    animation:popup .65s cubic-bezier(.18,.89,.32,1.28);
+}
+
+@keyframes popup{
+    0%{
+        opacity:0;
+        transform:scale(.55) translateY(70px) rotateX(18deg);
+    }
+    65%{
+        opacity:1;
+        transform:scale(1.04) translateY(-5px);
+    }
+    100%{
+        transform:scale(1) translateY(0) rotateX(0);
+    }
+}
+
+/* Glowing Border */
+.popup-box::before{
+    content:"";
+    position:absolute;
+    inset:-3px;
+    border-radius:24px;
+    background:conic-gradient(
+        #00eaff,
+        #765cff,
+        #ff3e9d,
+        #00eaff
+    );
+    z-index:-1;
+    animation:borderGlow 4s linear infinite;
+}
+
+@keyframes borderGlow{
+    to{transform:rotate(360deg);}
+}
+
+.popup-box::after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    top:-100px;
+    left:-100px;
+    background:#00eaff;
+    filter:blur(90px);
+    opacity:.25;
+    animation:lightMove 5s ease-in-out infinite alternate;
+    pointer-events:none;
+}
+
+@keyframes lightMove{
+    from{transform:translate(0,0);}
+    to{transform:translate(250px,220px);}
+}
+
+/* Close Button */
+.close-btn{
+    position:absolute;
+    top:12px;
+    right:15px;
+    width:34px;
+    height:34px;
+    border:none;
+    border-radius:50%;
+    background:#ff405b;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    transition:.3s;
+    z-index:2;
+}
+
+.close-btn:hover{
+    transform:rotate(90deg) scale(1.15);
+    background:#ff1744;
+    box-shadow:0 0 15px #ff405b;
+}
+
+.popup-title{
+    font-size:27px;
+    margin-bottom:8px;
+    color:#fff;
+    animation:titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow{
+    from{text-shadow:0 0 5px #00eaff;}
+    to{text-shadow:0 0 18px #00eaff,0 0 30px #765cff;}
+}
+
+.popup-subtitle{
+    color:#b9c8ef;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+/* PDF Options */
+.pdf-option{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:17px;
+    margin:14px 0;
+    border-radius:15px;
+    text-align:left;
+    text-decoration:none;
+    color:white;
+    border:1px solid #ffffff30;
+    background:#ffffff0c;
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.popup-overlay.show .pdf-option{
+    animation:optionEnter .7s ease backwards;
+}
+
+.popup-overlay.show .pdf-option:nth-of-type(2){
+    animation-delay:.15s;
+}
+
+.popup-overlay.show .pdf-option:nth-of-type(3){
+    animation-delay:.3s;
+}
+
+@keyframes optionEnter{
+    from{
+        opacity:0;
+        transform:translateX(-45px) scale(.9);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0) scale(1);
+    }
+}
+
+.pdf-option::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:70%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #ffffff25,
+        transparent
+    );
+    transform:skewX(-20deg);
+}
+
+.pdf-option:hover::before{
+    animation:shine .7s ease;
+}
+
+@keyframes shine{
+    to{left:150%;}
+}
+
+.pdf-option:hover{
+    transform:translateY(-5px) scale(1.025);
+    border-color:#00d9ff;
+    background:#00cfff20;
+    box-shadow:0 0 22px #00d9ff45;
+}
+
+.pdf-icon{
+    width:55px;
+    height:55px;
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    flex-shrink:0;
+    animation:iconFloat 2.5s ease-in-out infinite;
+}
+
+.pdf-option:nth-child(2) .pdf-icon{
+    animation-delay:.5s;
+}
+
+@keyframes iconFloat{
+    0%,100%{transform:translateY(0) rotate(0);}
+    50%{transform:translateY(-5px) rotate(4deg);}
+}
+
+.model-icon{
+    background:linear-gradient(135deg,#ff9d00,#ff405b);
+    box-shadow:0 0 15px #ff7a3550;
+}
+
+.book-icon{
+    background:linear-gradient(135deg,#00c9a7,#087cff);
+    box-shadow:0 0 15px #00c9ff50;
+}
+
+.option-text h3{
+    font-size:19px;
+    margin-bottom:5px;
+}
+
+.option-text p{
+    font-size:12px;
+    color:#b9c8ef;
+}
+
+.arrow{
+    margin-left:auto;
+    font-size:23px;
+    color:#00e5ff;
+    transition:.3s;
+}
+
+.pdf-option:hover .arrow{
+    transform:translateX(6px);
+    color:white;
+}
+
+/* Responsive */
+@media(max-width:400px){
+    .popup-box{
+        padding:25px 16px;
+    }
+    .popup-title{
+        font-size:23px;
+    }
+}
+
+/* Keep popup above the website header and cards */
+#pdfPopup { z-index: 9999; }
+
+</style>
+</head>
+
+<body>
+
+<button class="mode" onclick="toggleMode()" id="modeBtn">🌙</button>
+
+<header>
+  <h1>📚অসমীয়া মাধ্যম</h1>
+  <p>জ্ঞানৰ পৃথিৱীলৈ আপোনাক স্বাগতম</p>
+</header>
+
+<!-- Animated Facts -->
+<div class="facts-box" id="factsBox">
+  <div id="factText">❤️ মানুহৰ হৃদযন্ত্ৰত চাৰিটা কোঠা থাকে।</div>
+</div>
+
+<main class="container">
+
+  <!-- Photo 1 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/333ecc58-1573-4d86-a208-5e1793011e61.png" alt="Photo 1">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">AEC</button>
+    </div>
+  </div>
+
+  <!-- Photo 2 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/e669c384-ef7b-47e0-a9bc-3d8d8a0a7b68.png" alt="Photo 2">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">POL.SCI. </button>
+    </div>
+  </div>
+
+  <!-- Photo 3 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/09cc50ef-9aa1-4a57-9891-7e7f98520c75.png" alt="Photo 3">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">VAC</button>
+    </div>
+  </div>
+
+  <!-- Photo 4 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="https://www.photo-pick.com/online/vXm7OE4C.link" alt="Photo 4">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">4</button>
+    </div>
+  </div>
+
+  <!-- Photo 5 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_5" alt="Photo 5">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">5</button>
+    </div>
+  </div>
+
+  <!-- Photo 6 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_6" alt="Photo 6">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">6</button>
+    </div>
+  </div>
+
+  <!-- Photo 7 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_7" alt="Photo 7">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">7</button>
+    </div>
+  </div>
+
+  <!-- Photo 8 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_8" alt="Photo 8">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">8</button>
+    </div>
+  </div>
+
+  <!-- Photo 9 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_9" alt="Photo 9">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">9</button>
+    </div>
+  </div>
+
+  <!-- Photo 10 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_10" alt="Photo 10">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">10</button>
+    </div>
+  </div>
+
+  <!-- Photo 11 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_11" alt="Photo 11">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">11</button>
+    </div>
+  </div>
+
+  <!-- Photo 12 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_12" alt="Photo 12">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">12</button>
+    </div>
+  </div>
+
+  <!-- Photo 13 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_13" alt="Photo 13">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">13</button>
+    </div>
+  </div>
+
+  <!-- Photo 14 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_14" alt="Photo 14">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">14</button>
+    </div>
+  </div>
+
+  <!-- Photo 15 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_15" alt="Photo 15">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">15</button>
+    </div>
+  </div>
+
+  <!-- Photo 16 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_16" alt="Photo 16">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">16</button>
+    </div>
+  </div>
+
+  <!-- Photo 17 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_17" alt="Photo 17">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">17</button>
+    </div>
+  </div>
+
+  <!-- Photo 18 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_18" alt="Photo 18">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">18</button>
+    </div>
+  </div>
+
+  <!-- Photo 19 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_19" alt="Photo 19">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">19</button>
+    </div>
+  </div>
+
+  <!-- Photo 20 -->
+  <div class="book-card" onclick="window.location.href='hh.html'">
+    <div class="book-image">
+      <img src="PHOTO_LINK_20" alt="Photo 20">
+    </div>
+    <div class="book-info">
+      <button class="open-btn" type="button" onclick="event.stopPropagation(); openPdfPopup()">20</button>
+    </div>
+  </div>
+
+</main>
+
+
+
+<!-- Animated PDF Popup Background -->
+<div class="particles" aria-hidden="true">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+</div>
+
+<!-- Shared PDF Popup for all 20 subject buttons -->
+<div class="popup-overlay" id="pdfPopup" aria-hidden="true">
+    <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="pdfPopupTitle">
+        <button class="close-btn" type="button" onclick="closePdfPopup()" aria-label="Close popup">×</button>
+        <h2 class="popup-title" id="pdfPopupTitle">📚 Select PDF</h2>
+        <p class="popup-subtitle">अपनी पसंद की PDF चुनें</p>
+
+        <a href="Model.pdf" target="_blank" rel="noopener" class="pdf-option">
+            <div class="pdf-icon model-icon">📄</div>
+            <div class="option-text">
+                <h3>Model PDF</h3>
+                <p>Open Model Question Paper</p>
+            </div>
+            <div class="arrow">›</div>
+        </a>
+
+        <a href="AEC_Books_pdf.html" target="_blank" rel="noopener" class="pdf-option">
+            <div class="pdf-icon book-icon">📚</div>
+            <div class="option-text">
+                <h3>Book PDF</h3>
+                <p>Open Study Book PDF</p>
+            </div>
+            <div class="arrow">›</div>
+        </a>
+    </div>
+</div>
+
+<footer>
+  Made with ❤️ for Assamese Students
+</footer>
+
+<script>
+
+
+function openPdfPopup() {
+  const popup = document.getElementById("pdfPopup");
+  popup.classList.add("show");
+  popup.setAttribute("aria-hidden", "false");
+}
+
+function closePdfPopup() {
+  const popup = document.getElementById("pdfPopup");
+  popup.classList.remove("show");
+  popup.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("pdfPopup").addEventListener("click", function(event) {
+  if (event.target === this) closePdfPopup();
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closePdfPopup();
+});
+
+
+function toggleMode() {
+  document.body.classList.toggle("dark");
+
+  const dark = document.body.classList.contains("dark");
+
+  document.getElementById("modeBtn").textContent =
+    dark ? "☀️" : "🌙";
+}
+
+// All 79 Mixed Facts with Emojis
+const facts = [
+  "🛰️ ভাৰতৰ প্ৰথম উপগ্ৰহৰ নাম — আৰ্যভট্ট।",
+  "🎤 ভূপেন হাজৰিকাক সুধাকণ্ঠ বুলি কোৱা হয়।",
+  "🐬 ডলফিনে শব্দৰ সহায়ত ইজনে সিজনৰ সৈতে যোগাযোগ কৰে।",
+  "🇩🇪 জাৰ্মানীৰ ৰাজধানী — বাৰ্লিন।",
+  "🧬 DNA-ত বংশগত তথ্য সংৰক্ষিত থাকে।",
+  "🌺 পৃথিৱীৰ আটাইতকৈ ডাঙৰ ফুল — ৰেফ্লেছিয়া।",
+  "⚔️ শৰাইঘাটৰ যুদ্ধ ১৬৭১ চনত হৈছিল।",
+  "🩸 মানুহৰ তেজ ৰঙা হয় হিম'গ্লবিনৰ বাবে।",
+  "🇸🇬 ছিংগাপুৰ এখন দ্বীপ-ৰাষ্ট্ৰ।",
+  "🦋 পখিলাই ভৰিৰে সোৱাদ অনুভৱ কৰিব পাৰে।",
+  "☀️ সূৰ্যৰ শক্তিৰ মূল উৎস — নিউক্লীয় সংযোজন।",
+  "👩‍⚖️ ভাৰতৰ প্ৰথম মহিলা ৰাষ্ট্ৰপতি — প্ৰতিভা পাটিল।",
+  "🧍 মানুহৰ শৰীৰৰ আটাইতকৈ ডাঙৰ অংগ — ছাল।",
+  "🌱 উদ্ভিদৰ পাতত ক্ল'ৰফিল থাকে।",
+  "🇮🇳 ভাৰতৰ প্ৰথম মহিলা প্ৰধানমন্ত্ৰী আছিল ইন্দিৰা গান্ধী।",
+  "🦇 বাদুলিয়ে প্ৰতিধ্বনিৰ সহায়ত পথ বিচাৰি পায়।",
+  "🧪 পেনিচিলিন আৱিষ্কাৰ কৰিছিল আলেকজেণ্ডাৰ ফ্লেমিঙে।",
+  "🚇 ভাৰতৰ প্ৰথম মেট্ৰ' ৰে'ল কলকাতাত আৰম্ভ হৈছিল।",
+  "🐝 মৌমাখিৰ ৰাণীয়ে কণী পাৰে।",
+  "🌍 বায়ুত আটাইতকৈ বেছি নাইট্ৰজেন থাকে।",
+  "🦴 মানুহৰ শৰীৰত ২০৬ ডাল হাড় থাকে।",
+  "🇨🇭 ছুইজাৰলেণ্ডৰ ৰাজধানী — বাৰ্ন।",
+  "🪐 পৃথিৱীৰ আটাইতকৈ ডাঙৰ গ্ৰহ হৈছে বৃহস্পতি।",
+  "🧠 মানুহৰ শৰীৰৰ স্বাভাৱিক উষ্ণতা প্ৰায় ৩৭°C।",
+  "🐆 চিতা পৃথিৱীৰ দ্ৰুততম স্থলজ প্ৰাণী।",
+  "🪱 কেঁচুৱে মাটিৰ উৰ্বৰতা বৃদ্ধিত সহায় কৰে।",
+  "🇸🇦 ছৌদি আৰৱৰ ৰাজধানী — ৰিয়াধ।",
+  "👂 মানুহৰ শৰীৰৰ আটাইতকৈ সৰু হাড় — ষ্টেপিছ (কাণত থাকে)।",
+  "📚 বিশ্ব কিতাপ দিৱস — ২৩ এপ্ৰিল।",
+  "🧑‍✈️ লাচিত বৰফুকন শৰাইঘাটৰ যুদ্ধৰ মহান সেনাপতি আছিল।",
+  "🔌 বিদ্যুতৰ ভাল পৰিবাহী — তাম।",
+  "🇯🇵 জাপান বহুতো দ্বীপেৰে গঠিত দেশ।",
+  "🐋 তিমি মাছ নহয়, স্তন্যপায়ী প্ৰাণী।",
+  "🌏 বিশ্ব পৰিৱেশ দিৱস — ৫ জুন।",
+  "🇮🇳 ভাৰতৰ প্ৰথম ৰাষ্ট্ৰপতি — ড° ৰাজেন্দ্ৰ প্ৰসাদ।",
+  "🐨 কোয়ালা অষ্ট্ৰেলিয়াত পোৱা যায়।",
+  "🚂 ভাৰতৰ প্ৰথম ৰে'লগাড়ী ১৮৫৩ চনত চলিছিল।",
+  "🌻 মৌমাখিয়ে ফুলৰ পৰাগযোগত সহায় কৰে।",
+  "🔤 ইংৰাজী FACETIOUS শব্দটোত পাঁচোটা Vowel আছে।",
+  "🏛️ অলিম্পিকৰ জন্ম হৈছিল প্ৰাচীন গ্ৰীচত।",
+  "🌼 মৌমাখিয়ে ফুলৰ পৰা মকৰন্দ সংগ্ৰহ কৰে।",
+  "☀️ সূৰ্য এটা তৰা, গ্ৰহ নহয়।",
+  "☢️ ভাৰতৰ প্ৰথম পাৰমাণৱিক পৰীক্ষা ১৯৭৪ চনত হৈছিল।",
+  "💻 কম্পিউটাৰৰ CPU-ৰ সম্পূৰ্ণ নাম Central Processing Unit।",
+  "🌿 কিছুমান উদ্ভিদে পতংগ খায়, যেনে ভেনাছ ফ্লাইট্ৰেপ।",
+  "🇮🇳 ভাৰতীয় জাতীয় কংগ্ৰেছ ১৮৮৫ চনত প্ৰতিষ্ঠা হৈছিল।",
+  "👩‍🔬 বিশ্বৰ প্ৰথম মহিলা প্ৰধানমন্ত্ৰী — ছিৰিমাভো বন্দাৰনায়েকে।",
+  "🏫 গুৱাহাটী বিশ্ববিদ্যালয় ১৯৪৮ চনত স্থাপিত হৈছিল।",
+  "🛢️ অসমৰ প্ৰথম তেল শোধনাগাৰ — ডিগবৈ।",
+  "🏛️ শিৱসাগৰৰ ৰংঘৰ আহোম যুগৰ ঐতিহাসিক স্থাপত্য।",
+  "🏙️ অসমৰ ৰাজধানী — দিছপুৰ।",
+  "🏰 কাৰেংঘৰ শিৱসাগৰত অৱস্থিত।",
+  "🛢️ ডিগবৈক অসমৰ তেল নগৰী বুলি জনা যায়।",
+  "📘 SEBA — Board of Secondary Education, Assam",
+  "📗 AHSEC — Assam Higher Secondary Education Council",
+  "🔢 PIN — Personal Identification Number",
+  "📱 SIM — Subscriber Identity Module",
+  "🌐 WHO — World Health Organization",
+  "📍 GPS — Global Positioning System",
+  "💾 RAM — Random Access Memory",
+  "🏔️ অৰুণাচল প্ৰদেশৰ ৰাজধানী — ইটানগৰ।",
+  "🏞️ নাগালেণ্ডৰ ৰাজধানী — কহিমা।",
+  "🌧️ মেঘালয়ৰ ৰাজধানী — শ্বিলং।",
+  "🏞️ মণিপুৰৰ ৰাজধানী — ইম্ফল।",
+  "🌳 মিজোৰামৰ ৰাজধানী — আইজল।",
+  "🏝️ ত্ৰিপুৰাৰ ৰাজধানী — আগৰতলা।",
+  "🏔️ ছিক্কিমৰ ৰাজধানী — গেংটক।",
+  "🌉 পশ্চিম বংগৰ ৰাজধানী — কলকাতা।",
+  "🏛️ বিহাৰৰ ৰাজধানী — পাটনা।",
+  "🌲 ঝাৰখণ্ডৰ ৰাজধানী — ৰাঁচী।",
+  "🛕 ওড়িশাৰ ৰাজধানী — ভুৱনেশ্বৰ।",
+  "🏙️ উত্তৰ প্ৰদেশৰ ৰাজধানী — লক্ষ্ণৌ।",
+  "🏰 ৰাজস্থানৰ ৰাজধানী — জয়পুৰ।",
+  "☀️ গুজৰাটৰ ৰাজধানী — গান্ধীনগৰ।",
+  "🏙️ মহাৰাষ্ট্ৰৰ ৰাজধানী — মুম্বাই।",
+  "🏖️ গোৱাৰ ৰাজধানী — পানাজী।",
+  "🌆 কৰ্ণাটকৰ ৰাজধানী — বেংগালুৰু।",
+  "🌴 কেৰালাৰ ৰাজধানী — তিৰুৱনন্তপুৰম।",
+  "🏛️ তামিলনাডুৰ ৰাজধানী — চেন্নাই।"
+];
+
+let factIndex = 0;
+let factTimer;
+let isPressed = false;
+
+const factText = document.getElementById("factText");
+const factsBox = document.getElementById("factsBox");
+
+const factColors = [
+  "#9333ea",
+  "#e11d48",
+  "#0891b2",
+  "#16a34a",
+  "#d97706",
+  "#7c3aed",
+  "#db2777",
+  "#0284c7",
+  "#ea580c",
+  "#059669",
+  "#2563eb",
+  "#be123c",
+  "#0f766e",
+  "#9333ea",
+  "#c2410c",
+  "#0369a1",
+  "#15803d",
+  "#be185d",
+  "#4338ca",
+  "#b45309",
+  "#0e7490"
+];
+
+const animations = [
+  "anim-slide",
+  "anim-zoom",
+  "anim-fade",
+  "anim-rotate",
+  "anim-bounce",
+  "anim-flip"
+];
+
+function showFactStyle() {
+  factText.classList.remove(...animations);
+
+  void factText.offsetWidth;
+
+  factText.style.color = factColors[factIndex % factColors.length];
+
+  const animation = animations[factIndex % animations.length];
+
+  factText.classList.add(animation);
+}
+
+// Random fact selection
+function changeFact() {
+  let newIndex;
+
+  do {
+    newIndex = Math.floor(Math.random() * facts.length);
+  } while (newIndex === factIndex);
+
+  factIndex = newIndex;
+
+  factText.textContent = facts[factIndex];
+
+  showFactStyle();
+}
+
+function startFactTimer() {
+  clearTimeout(factTimer);
+
+  if (!isPressed && !document.hidden) {
+    factTimer = setTimeout(function() {
+      changeFact();
+      startFactTimer();
+    }, 7000);
+  }
+}
+
+// Press and Hold System
+factsBox.addEventListener("pointerdown", function() {
+  isPressed = true;
+  clearTimeout(factTimer);
+});
+
+function releaseFact() {
+  if (!isPressed) return;
+
+  isPressed = false;
+  startFactTimer();
+}
+
+window.addEventListener("pointerup", releaseFact);
+window.addEventListener("pointercancel", releaseFact);
+
+document.addEventListener("visibilitychange", function() {
+  if (document.hidden) {
+    clearTimeout(factTimer);
+  } else if (!isPressed) {
+    startFactTimer();
+  }
+});
+
+// Every phone gets a random first fact
+factIndex = Math.floor(Math.random() * facts.length);
+
+factText.textContent = facts[factIndex];
+showFactStyle();
+
+// Start automatic changing
+startFactTimer();
+</script>
+
+</body>
+</html>

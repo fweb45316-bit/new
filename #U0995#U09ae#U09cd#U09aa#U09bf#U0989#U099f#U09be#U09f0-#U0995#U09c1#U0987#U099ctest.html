@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>কম্পিউটাৰ কুইজ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans Bengali","Noto Sans Assamese","Arial",sans-serif;
+  color:#172033;
+  background:radial-gradient(circle at 15% 10%,#52677c 0,#182b42 48%,#0d1728 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.5vw,18px);
+}
+.app{
+  width:min(100%,1050px);height:100%;max-height:950px;
+  display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);
+}
+.hero{
+  flex:0 0 clamp(112px,25vh,260px);min-height:0;
+  border-radius:clamp(18px,3vw,34px);
+  background:linear-gradient(110deg,#ff9d21,#ffd16a 55%,#ff9d21);
+  box-shadow:0 7px 24px #ffb33d55,inset 0 0 0 2px #ffffff55;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #fff7;border-radius:50%;width:150px;height:150px}
+.hero:before{left:-65px;top:-80px}.hero:after{right:-70px;bottom:-100px}
+.hero h1{
+  font-size:clamp(27px,5vw,55px);font-weight:900;line-height:1.35;
+  color:#182033;text-shadow:0 2px 0 #fff8,0 4px 10px #6c3b1740;
+  position:relative;z-index:1;
+}
+.quiz{
+  flex:1;min-height:0;background:#fff;border-radius:clamp(20px,3vw,34px);
+  padding:clamp(13px,2.4vw,25px);display:flex;flex-direction:column;
+  gap:clamp(8px,1.35vh,14px);box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,2.1vw,22px);font-weight:800}
+.progress{height:clamp(10px,1.7vh,17px);background:#dedfe3;border-radius:99px;overflow:hidden;flex-shrink:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9b20,#ffca55);border-radius:99px;transition:width .3s}
+.question{
+  font-size:clamp(19px,3.2vw,34px);font-weight:900;line-height:1.35;
+  min-height:2.3em;display:flex;align-items:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,14px);flex-shrink:0}
+.answer{
+  min-height:clamp(48px,8.5vh,84px);border:3px solid #dce1eb;border-radius:clamp(13px,2vw,22px);
+  background:#f2f5fb;color:#1d293b;text-align:left;padding:8px clamp(10px,2vw,22px);
+  font-size:clamp(14px,2.3vw,23px);font-weight:750;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.answer:active{transform:scale(.98)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#d9f7e5;border-color:#20a65a;color:#126b37}
+.answer.wrong{background:#ffe0e0;border-color:#e24b4b;color:#a51e1e}
+.media{
+  flex:1;min-height:70px;border-radius:clamp(14px,2vw,24px);overflow:hidden;
+  background:linear-gradient(135deg,#302e68,#48256b);position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
+.media:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff22;border-radius:inherit}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.score{font-size:clamp(15px,2.4vw,23px);font-weight:850}
+.next{
+  min-height:clamp(48px,7.5vh,72px);border:0;border-radius:18px;
+  background:#a9a9a9;color:#fff;font-size:clamp(17px,2.8vw,26px);font-weight:900;
+  width:100%;cursor:not-allowed;flex-shrink:0;
+}
+.next.ready{background:linear-gradient(100deg,#ff9b20,#f6b83c);cursor:pointer;box-shadow:0 5px 14px #ffae3645}
+.result{display:none;text-align:center;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.result h2{font-size:clamp(25px,5vw,46px)}
+.result p{font-size:clamp(19px,3vw,28px);font-weight:800}
+.restart{border:0;border-radius:14px;padding:13px 30px;background:#ff9f26;color:#172033;font-size:20px;font-weight:900}
+@media (max-width:600px){
+  body{padding:6px}
+  .app{gap:7px}
+  .hero{flex-basis:clamp(105px,22vh,205px);border-radius:24px}
+  .quiz{padding:12px;gap:8px;border-radius:24px}
+  .question{min-height:2.25em}
+  .answer{min-height:clamp(46px,7.5vh,66px);border-width:2px}
+  .media{min-height:65px}
+  .next{min-height:48px}
+}
+@media (max-height:650px){
+  .hero{flex-basis:19vh}
+  .quiz{gap:6px;padding:10px}
+  .answer{min-height:42px}
+  .question{font-size:clamp(17px,2.7vw,25px);min-height:1.8em}
+  .media{min-height:55px}
+  .next{min-height:42px}
+}
+
+.hero{justify-content:flex-start;text-align:left;gap:clamp(14px,3vw,34px)}
+.hero h1{text-align:left}
+.portrait-wrap{height:100%;max-height:220px;aspect-ratio:1;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.portrait-wrap:before{content:"";position:absolute;inset:-7px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 10px #fff,0 0 20px #ff8a00;animation:photoRing 2.5s linear infinite}
+.portrait-wrap:after{content:"";position:absolute;inset:-12px;border-radius:35px;border:2px dashed #fff9;animation:photoSpin 9s linear infinite}
+.portrait{width:100%;height:100%;max-height:none;aspect-ratio:1;border:0;position:relative;z-index:1;object-fit:cover;border-radius:20px}
+@keyframes photoRing{0%,100%{box-shadow:0 0 8px #fff,0 0 15px #ff8a00}50%{box-shadow:0 0 18px #fff,0 0 32px #ff5a00}}
+@keyframes photoSpin{to{transform:rotate(360deg)}}
+.level-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow:auto;min-height:0;padding:3px}
+.level-btn{border:2px solid #d8deea;border-radius:14px;background:#f3f5fa;padding:10px 4px;font-weight:900;font-size:clamp(13px,2vw,19px);color:#273449}
+.level-btn.done{background:#d9f7e5;border-color:#1eaa58;color:#087b38}
+.level-btn:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.level-btn.locked{background:#e8ebf1;color:#7b8494;border-color:#d4d9e2}
+.unlock-note{font-size:clamp(12px,1.8vw,16px);font-weight:800;color:#a15b08;text-align:center}
+.level-btn.current{border-color:#ff9f26;box-shadow:0 0 0 3px #ffbd6540}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;font-weight:900;font-size:clamp(13px,2vw,21px)}
+.level-tag{color:#07833d;background:#dcf8e7;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.back-btn{border:0;background:#e9edf5;color:#273449;border-radius:10px;padding:7px 12px;font-weight:800}
+#levelScreen{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+#gameScreen{display:none;flex-direction:column;gap:clamp(8px,1.2vh,13px);min-height:0;flex:1}
+.level-heading{text-align:center;font-size:clamp(18px,3vw,28px);font-weight:900}
+.level-note{text-align:center;color:#64748b;font-size:clamp(12px,1.8vw,16px)}
+.quiz{gap:clamp(8px,1.2vh,13px)}
+@media(max-width:600px){.hero{gap:12px}.portrait-wrap{max-width:42%;height:100%}.level-menu{gap:7px}.level-btn{padding:9px 2px}}
+@media(max-height:650px){.hero{flex-basis:19vh}.level-menu{gap:6px}.level-btn{padding:6px 2px}}
+
+.media{flex:1;min-height:58px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#252d68,#54266d);isolation:isolate}
+.media:before,.media:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;z-index:-1;width:clamp(90px,20vw,180px);height:clamp(90px,20vw,180px);animation:orbitGlow 4s ease-in-out infinite}
+.media:before{left:7%;top:5%}.media:after{right:8%;bottom:-40%}
+.media-content{text-align:center;color:#fff;z-index:1;padding:8px}
+.media-title{font-size:clamp(17px,2.8vw,28px);font-weight:900;animation:softPulse 2s ease-in-out infinite}
+.media-subtitle{font-size:clamp(11px,1.5vw,15px);opacity:.85;margin-top:4px}
+.spark{position:absolute;color:#fff;opacity:.8;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.s1{left:22%;top:18%}.spark.s2{right:20%;top:18%;animation-delay:.7s}.spark.s3{right:10%;bottom:20%;animation-delay:1.2s}
+.equalizer{position:absolute;left:10%;right:10%;bottom:9%;height:20px;display:flex;align-items:center;justify-content:center;gap:5px}
+.equalizer i{display:block;width:5px;height:var(--h,12px);border-radius:20px;background:#f3c66b;animation:bars .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.equalizer i:nth-child(3n){--h:18px;--d:.2s}.equalizer i:nth-child(3n+1){--h:10px;--d:.4s}.equalizer i:nth-child(3n+2){--h:23px;--d:.1s}
+@keyframes bars{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1.15);opacity:1}}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.2);opacity:1}}
+@keyframes orbitGlow{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="portrait-wrap"><img class="portrait" src="https://i.supaimg.com/ad054955-8497-4a46-a57a-d32ab8732ea1/75064bdc-b7fb-469a-9a25-4297825b81d0.png" alt="কম্পিউটাৰ"></div><h1>কম্পিউটাৰ<br>কুইজ</h1></header>
+<section class="quiz">
+<div id="levelScreen"><div class="level-heading">কুইজৰ ১০টা লেভেল</div><div class="level-note">প্ৰতিটো লেভেলত ১০টা প্ৰশ্ন আছে। পৰৱৰ্তী লেভেল খুলিবলৈ ক্ৰমে ১, ২, ৩...টা শুদ্ধ উত্তৰ দিব লাগিব।</div><div class="unlock-note" id="unlockNote">লেভেল ১ খোলা আছে</div><div class="level-menu" id="levelMenu"></div>
+<div class="media"><div class="media-content"><div class="media-title">💻 জ্ঞানৰ ডিজিটেল যাত্ৰা 💻</div><div class="media-subtitle">কম্পিউটাৰ শিক্ষাৰ আনন্দ</div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="gameScreen">
+<div class="game-head"><button class="back-btn" id="backBtn">← লেভেল</button><span class="level-tag" id="levelLabel">1</span><span id="counter">প্ৰশ্ন 1 / 10</span></div>
+<div class="topline"><span>স্কোৰ: <b id="scoreTop">0</b></span><span id="totalProgress">মুঠ 0 / 100</span></div><div class="progress"><span id="progressBar"></span></div>
+<h2 class="question" id="question"></h2><div class="answers" id="answers"></div>
+<div class="media"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="media-content"><div class="media-title">💻 জ্ঞানৰ ডিজিটেল যাত্ৰা 💻</div><div class="media-subtitle">কম্পিউটাৰ শিক্ষাৰ আনন্দ</div></div><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bottom"><div class="score">মুঠ স্কোৰ: <span id="scoreBottom">0</span></div></div><button class="next" id="next" disabled>পৰৱৰ্তী প্ৰশ্ন</button>
+<div class="result" id="result"><h2 id="resultTitle">লেভেল সম্পূৰ্ণ!</h2><p id="finalScore"></p><p id="resultMessage"></p><button class="restart" id="retryLevel">পুনৰ চেষ্টা কৰক</button><button class="restart" id="toLevels">লেভেল বাছনি কৰক</button></div>
+</div></section></main>
+<script>
+const quiz = [{q:"কাক কম্পিউটাৰৰ জনক বুলি কোৱা হয়?",e:"👨‍💻",a:"চাৰ্লছ বেবেজ।",o:["অ্যালান ট্যুৰিং","বিল গেটছ","ষ্টিভ জবছ"]},
+{q:"কম্পিউটাৰৰ মগজু কি বুলি জনা যায়?",e:"🧠",a:"চিপিইউ (CPU)।",o:["ৰেম (RAM)","হাৰ্ড ডিস্ক","মনিটৰ"]},
+{q:"চিপিইউ-ৰ সম্পূৰ্ণ ৰূপ কি?",e:"⚙️",a:"Central Processing Unit।",o:["Computer Personal Unit","Central Personal Unit","Control Processing Unit"]},
+{q:"কোনটো এটা ইনপুট ডিভাইচ?",e:"⌨️",a:"কীবৰ্ড।",o:["মনিটৰ","প্ৰিণ্টাৰ","স্পীকাৰ"]},
+{q:"কোনটো এটা আউটপুট ডিভাইচ?",e:"🖨️",a:"প্ৰিণ্টাৰ।",o:["মাউছ","কীবৰ্ড","স্ক্যানাৰ"]},
+{q:"ৰেম (RAM) কি ধৰণৰ মেমৰী?",e:"💾",a:"ভলাটাইল (Volatile) মেমৰী।",o:["নন-ভলাটাইল মেমৰী","স্থায়ী মেমৰী","বাহিৰৰ মেমৰী"]},
+{q:"ৰম (ROM) ৰ সম্পূৰ্ণ ৰূপ কি?",e:"📀",a:"Read Only Memory।",o:["Random Only Memory","Read Open Memory","Run Only Memory"]},
+{q:"কম্পিউটাৰৰ আটাইতকৈ সৰু তথ্যৰ একক কি?",e:"🔢",a:"বিট (Bit)।",o:["বাইট (Byte)","কিলোবাইট","মেগাবাইট"]},
+{q:"১ বাইটত কিমান বিট থাকে?",e:"🧮",a:"৮ বিট।",o:["৪ বিট","১৬ বিট","৩২ বিট"]},
+{q:"হাৰ্ডৱেৰ কি?",e:"🖥️",a:"কম্পিউটাৰৰ ভৌতিক অংশ।",o:["ছফটৱেৰ প্ৰোগ্ৰাম","অপাৰেটিং ছিষ্টেম","এপ্লিকেচন"]},
+{q:"ছফটৱেৰ কি?",e:"📦",a:"কম্পিউটাৰত চলা প্ৰোগ্ৰাম আৰু নিৰ্দেশনা।",o:["কীবৰ্ড আৰু মাউছ","মনিটৰ","চিপিইউ"]},
+{q:"অপাৰেটিং ছিষ্টেমৰ উদাহৰণ কি?",e:"🪟",a:"ৱিণ্ড’জ (Windows)।",o:["মাইক্ৰ’ছফট ৱৰ্ড","গুগল ক্ৰোম","এক্সেল"]},
+{q:"মাইক্ৰ’ছফট ৱৰ্ড কি ধৰণৰ ছফটৱেৰ?",e:"📝",a:"ৱৰ্ড প্ৰচেছিং ছফটৱেৰ।",o:["স্প্ৰেডশ্বীট","প্ৰেজেণ্টেচন","ডাটাবেছ"]},
+{q:"মাইক্ৰ’ছফট এক্সেল কি কামত ব্যৱহাৰ হয়?",e:"📊",a:"স্প্ৰেডশ্বীট আৰু গণনাৰ বাবে।",o:["ডকুমেণ্ট লিখা","স্লাইড বনোৱা","ইমেইল পঠোৱা"]},
+{q:"পাৱাৰপইণ্ট কি কামত ব্যৱহাৰ হয়?",e:"📽️",a:"প্ৰেজেণ্টেচন বনাবলৈ।",o:["গণনা কৰিবলৈ","ছবি সম্পাদনা কৰিবলৈ","গেম খেলিবলৈ"]},
+{q:"ইণ্টাৰনেট কি?",e:"🌐",a:"বিশ্বজুৰি সংযুক্ত কম্পিউটাৰ নেটৱৰ্ক।",o:["এটা ছফটৱেৰ","এটা হাৰ্ডৱেৰ","এটা অপাৰেটিং ছিষ্টেম"]},
+{q:"WWW ৰ সম্পূৰ্ণ ৰূপ কি?",e:"🌍",a:"World Wide Web।",o:["World Wide Work","Web World Wide","Wide World Web"]},
+{q:"ইমেইলৰ পূৰ্ণ ৰূপ কি?",e:"📧",a:"Electronic Mail।",o:["Electric Mail","Easy Mail","Extra Mail"]},
+{q:"URL ৰ সম্পূৰ্ণ ৰূপ কি?",e:"🔗",a:"Uniform Resource Locator।",o:["Universal Resource Link","Uniform Resource Link","Unique Resource Locator"]},
+{q:"HTTP ৰ সম্পূৰ্ণ ৰূপ কি?",e:"📡",a:"HyperText Transfer Protocol।",o:["Hyper Transfer Text Protocol","High Text Transfer Protocol","Hyper Tool Transfer Protocol"]},
+{q:"IP ঠিকনা কি?",e:"📍",a:"কম্পিউটাৰৰ অনন্য ঠিকনা।",o:["ইমেইল ঠিকনা","ৱেবছাইটৰ নাম","ফাইলৰ নাম"]},
+{q:"কোনটো এটা ৱেব ব্ৰাউজাৰ?",e:"🧭",a:"গুগল ক্ৰোম।",o:["মাইক্ৰ’ছফট ৱৰ্ড","এক্সেল","ন’টপেড"]},
+{q:"ফায়াৰৱাল কি কাম কৰে?",e:"🛡️",a:"অনুমোদিত নোহোৱা প্ৰৱেশ ৰোধ কৰে।",o:["ফাইল সংৰক্ষণ কৰে","গেম চলায়","ছবি সম্পাদনা কৰে"]},
+{q:"ভাইৰাছ কি?",e:"🦠",a:"ক্ষতিকাৰক ছফটৱেৰ প্ৰোগ্ৰাম।",o:["এটা হাৰ্ডৱেৰ","এটা অপাৰেটিং ছিষ্টেম","এটা ব্ৰাউজাৰ"]},
+{q:"এণ্টিভাইৰাছ ছফটৱেৰৰ উদাহৰণ কি?",e:"🛡️",a:"এভাষ্ট (Avast)।",o:["ৱৰ্ড","এক্সেল","পাৱাৰপইণ্ট"]},
+{q:"কীবৰ্ডত Enter কি কাম কৰে?",e:"↩️",a:"কমাণ্ড এক্সিকিউট বা নতুন লাইন আৰম্ভ কৰে।",o:["ফাইল মচি পেলায়","কম্পিউটাৰ বন্ধ কৰে","ছবি লয়"]},
+{q:"মাউছৰ ৰাইট ক্লিক কি কামত ব্যৱহাৰ হয়?",e:"🖱️",a:"কণ্টেক্সট মেনু খুলিবলৈ।",o:["ফাইল খুলিবলৈ","প্ৰিণ্ট কৰিবলৈ","ইণ্টাৰনেট খুলিবলৈ"]},
+{q:"কপি কৰিবলৈ কোনটো ছৰ্টকাট ব্যৱহাৰ হয়?",e:"📋",a:"Ctrl + C।",o:["Ctrl + V","Ctrl + X","Ctrl + Z"]},
+{q:"পেষ্ট কৰিবলৈ কোনটো ছৰ্টকাট?",e:"📌",a:"Ctrl + V।",o:["Ctrl + C","Ctrl + A","Ctrl + S"]},
+{q:"আনডু কৰিবলৈ কোনটো ছৰ্টকাট?",e:"↩️",a:"Ctrl + Z।",o:["Ctrl + Y","Ctrl + X","Ctrl + S"]},
+{q:"সকলো চয়ন কৰিবলৈ কোনটো ছৰ্টকাট?",e:"🔲",a:"Ctrl + A।",o:["Ctrl + C","Ctrl + V","Ctrl + S"]},
+{q:"ফাইল সংৰক্ষণ কৰিবলৈ কোনটো ছৰ্টকাট?",e:"💾",a:"Ctrl + S।",o:["Ctrl + P","Ctrl + N","Ctrl + O"]},
+{q:"প্ৰিণ্ট কৰিবলৈ কোনটো ছৰ্টকাট?",e:"🖨️",a:"Ctrl + P।",o:["Ctrl + S","Ctrl + C","Ctrl + V"]},
+{q:"নতুন ফাইল খুলিবলৈ কোনটো ছৰ্টকাট?",e:"📄",a:"Ctrl + N।",o:["Ctrl + O","Ctrl + S","Ctrl + W"]},
+{q:"ফাইল খুলিবলৈ কোনটো ছৰ্টকাট?",e:"📂",a:"Ctrl + O।",o:["Ctrl + N","Ctrl + S","Ctrl + P"]},
+{q:"কোনটো এটা ষ্ট’ৰেজ ডিভাইচ?",e:"💿",a:"হাৰ্ড ডিস্ক।",o:["মনিটৰ","কীবৰ্ড","মাউছ"]},
+{q:"পেন ড্ৰাইভ কি?",e:"🔌",a:"পোৰ্টেবল ষ্ট’ৰেজ ডিভাইচ।",o:["ইনপুট ডিভাইচ","আউটপুট ডিভাইচ","প্ৰচেছিং ইউনিট"]},
+{q:"চিডি/ডিভিডি কি ধৰণৰ ডিভাইচ?",e:"💿",a:"অপ্টিকেল ষ্ট’ৰেজ ডিভাইচ।",o:["মেগনেটিক ষ্ট’ৰেজ","ছলিড ষ্টেট","প্ৰাইমেৰী মেমৰী"]},
+{q:"এছএছডি (SSD) কি?",e:"⚡",a:"Solid State Drive।",o:["Super Speed Disk","System Storage Device","Secure Software Drive"]},
+{q:"গুগল কি?",e:"🔍",a:"এটা ছাৰ্চ ইঞ্জিন।",o:["এটা অপাৰেটিং ছিষ্টেম","এটা ৱৰ্ড প্ৰচেছাৰ","এটা এণ্টিভাইৰাছ"]},
+{q:"ইউটিউব কি?",e:"▶️",a:"ভিডিঅ’ শ্বেয়াৰিং প্লেটফৰ্ম।",o:["এটা ছাৰ্চ ইঞ্জিন","এটা ইমেইল চাৰ্ভিছ","এটা অপাৰেটিং ছিষ্টেম"]},
+{q:"হোৱাটছএপ কি?",e:"💬",a:"মেছেজিং এপ্লিকেচন।",o:["এটা ব্ৰাউজাৰ","এটা ষ্ট’ৰেজ ডিভাইচ","এটা প্ৰিণ্টাৰ"]},
+{q:"ফেচবুক কি?",e:"👥",a:"ছ’চিয়েল মিডিয়া প্লেটফৰ্ম।",o:["এটা অপাৰেটিং ছিষ্টেম","এটা এণ্টিভাইৰাছ","এটা ছাৰ্চ ইঞ্জিন"]},
+{q:"কম্পিউটাৰত ফাইল মচিবলৈ কোনটো কি’ ব্যৱহাৰ হয়?",e:"🗑️",a:"Delete কি’।",o:["Enter কি’","Space কি’","Shift কি’"]},
+{q:"টাস্কবাৰ ক’ত থাকে?",e:"📌",a:"স্ক্ৰীনৰ তলত (সাধাৰণতে)।",o:["স্ক্ৰীনৰ ওপৰত","স্ক্ৰীনৰ মাজত","স্ক্ৰীনৰ কাষত"]},
+{q:"ডেস্কটপ কি?",e:"🖥️",a:"কম্পিউটাৰৰ মূল স্ক্ৰীন য’ত আইকন থাকে।",o:["এটা ফাইল","এটা ফ’ল্ডাৰ","এটা প্ৰোগ্ৰাম"]},
+{q:"ফ’ল্ডাৰ কি?",e:"📁",a:"ফাইল সংৰক্ষণৰ বাবে এটা পাত্ৰ।",o:["এটা প্ৰোগ্ৰাম","এটা হাৰ্ডৱেৰ","এটা ভাইৰাছ"]},
+{q:"ফাইল এক্সটেনচন .doc কি সূচায়?",e:"📄",a:"মাইক্ৰ’ছফট ৱৰ্ড ডকুমেণ্ট।",o:["এক্সেল ফাইল","পাৱাৰপইণ্ট ফাইল","ইমেজ ফাইল"]},
+{q:"ফাইল এক্সটেনচন .xlsx কি সূচায়?",e:"📊",a:"মাইক্ৰ’ছফট এক্সেল ফাইল।",o:["ৱৰ্ড ফাইল","পাৱাৰপইণ্ট ফাইল","টেক্সট ফাইল"]},
+{q:"ফাইল এক্সটেনচন .pptx কি সূচায়?",e:"📽️",a:"মাইক্ৰ’ছফট পাৱাৰপইণ্ট ফাইল।",o:["ৱৰ্ড ফাইল","এক্সেল ফাইল","পিডিএফ ফাইল"]},
+{q:"পিডিএফৰ সম্পূৰ্ণ ৰূপ কি?",e:"📕",a:"Portable Document Format।",o:["Personal Data File","Print Document Format","Public Document File"]},
+{q:"কোনটো এটা গ্ৰাফিক্স ছফটৱেৰ?",e:"🎨",a:"এড’ব ফ’ট’শ্বপ।",o:["মাইক্ৰ’ছফট ৱৰ্ড","এক্সেল","ন’টপেড"]},
+{q:"বাইনাৰী নম্বৰ ছিষ্টেমত কিমান সংখ্যা ব্যৱহাৰ হয়?",e:"0️⃣",a:"২ টা (০ আৰু ১)।",o:["১০ টা","৮ টা","১৬ টা"]},
+{q:"কম্পিউটাৰত তথ্য কি ৰূপত সংৰক্ষণ হয়?",e:"💾",a:"বাইনাৰী ৰূপত।",o:["ডেচিমেল ৰূপত","হেক্সাডেচিমেল ৰূপত","অক্টেল ৰূপত"]},
+{q:"মাদাৰব’ৰ্ড কি?",e:"🔌",a:"কম্পিউটাৰৰ মূল চাৰ্কিট ব’ৰ্ড।",o:["এটা ষ্ট’ৰেজ ডিভাইচ","এটা মনিটৰ","এটা কীবৰ্ড"]},
+{q:"পাৱাৰ চাপ্লাই ইউনিট (PSU) কি কাম কৰে?",e:"🔋",a:"কম্পিউটাৰক বিদ্যুৎ যোগান ধৰে।",o:["ডাটা প্ৰচেছ কৰে","ছবি দেখুৱায়","ধ্বনি উৎপাদন কৰে"]},
+{q:"গ্ৰাফিক্স কাৰ্ড কি কামত সহায় কৰে?",e:"🎮",a:"ভিজুৱেল আউটপুট আৰু গেমিং।",o:["ধ্বনি উৎপাদন","ইণ্টাৰনেট সংযোগ","ফাইল সংৰক্ষণ"]},
+{q:"লাউডস্পীকাৰ কি ধৰণৰ ডিভাইচ?",e:"🔊",a:"আউটপুট ডিভাইচ।",o:["ইনপুট ডিভাইচ","ষ্ট’ৰেজ ডিভাইচ","প্ৰচেছিং ডিভাইচ"]},
+{q:"মাইক্ৰ’ফোন কি ধৰণৰ ডিভাইচ?",e:"🎤",a:"ইনপুট ডিভাইচ।",o:["আউটপুট ডিভাইচ","ষ্ট’ৰেজ ডিভাইচ","প্ৰসেছিং ডিভাইচ"]},
+{q:"স্ক্যানাৰ কি কাম কৰে?",e:"📷",a:"কাগজৰ পৰা ডিজিটেল ইমেজ বনায়।",o:["প্ৰিণ্ট কৰে","ধ্বনি ৰেকৰ্ড কৰে","ভিডিঅ’ চলায়"]},
+{q:"ৱেবকেম কি কামত ব্যৱহাৰ হয়?",e:"📹",a:"ভিডিঅ’ কল আৰু ছবি তুলিবলৈ।",o:["প্ৰিণ্ট কৰিবলৈ","ফাইল মচিবলৈ","গণনা কৰিবলৈ"]},
+{q:"ইউএসবি ৰ সম্পূৰ্ণ ৰূপ কি?",e:"🔌",a:"Universal Serial Bus।",o:["United System Bus","Universal System Board","Unique Serial Bus"]},
+{q:"ৱাই-ফাই কি?",e:"📶",a:"ৱায়াৰলেছ ইণ্টাৰনেট সংযোগ প্ৰযুক্তি।",o:["এটা কেবল","এটা ছফটৱেৰ","এটা ভাইৰাছ"]},
+{q:"ব্লুটুথ কি কামত ব্যৱহাৰ হয়?",e:"🔵",a:"চমু দূৰত্বত ৱায়াৰলেছ ডাটা স্থানান্তৰ।",o:["দীৰ্ঘ দূৰত্বৰ ইণ্টাৰনেট","প্ৰিণ্ট কৰা","ফাইল মচা"]},
+{q:"ক্লাউড ষ্ট’ৰেজৰ উদাহৰণ কি?",e:"☁️",a:"গুগল ড্ৰাইভ।",o:["হাৰ্ড ডিস্ক","পেন ড্ৰাইভ","চিডি"]},
+{q:"অনলাইন মিটিঙৰ বাবে কোনটো এপ ব্যৱহাৰ হয়?",e:"🎥",a:"জুম (Zoom)।",o:["ন’টপেড","কেলকুলেটৰ","পেইণ্ট"]},
+{q:"কোনটো এটা প্ৰ’গ্ৰামিং ভাষা?",e:"💻",a:"পাইথন (Python)।",o:["মাইক্ৰ’ছফট ৱৰ্ড","গুগল ক্ৰোম","ৱিণ্ড’জ"]},
+{q:"এইচটিএমএল কি?",e:"🌐",a:"ৱেব পেজ বনাবলৈ ব্যৱহৃত মাৰ্কআপ ভাষা।",o:["এটা অপাৰেটিং ছিষ্টেম","এটা ডাটাবেছ","এটা এণ্টিভাইৰাছ"]},
+{q:"চিএছএছ (CSS) কি কামত ব্যৱহাৰ হয়?",e:"🎨",a:"ৱেব পেজৰ ডিজাইন আৰু ষ্টাইলৰ বাবে।",o:["ডাটাবেছ বনাবলৈ","গণনা কৰিবলৈ","ফাইল সংৰক্ষণ কৰিবলৈ"]},
+{q:"জাভাস্ক্ৰিপ্ট কি?",e:"⚡",a:"ৱেব পেজক ইণ্টাৰেক্টিভ কৰা প্ৰ’গ্ৰামিং ভাষা।",o:["এটা হাৰ্ডৱেৰ","এটা ষ্ট’ৰেজ ডিভাইচ","এটা প্ৰিণ্টাৰ"]},
+{q:"ডাটাবেছৰ উদাহৰণ কি?",e:"🗄️",a:"মাইএছকিউএল (MySQL)।",o:["মাইক্ৰ’ছফট ৱৰ্ড","গুগল ক্ৰোম","ৱিণ্ড’জ"]},
+{q:"এচকিউএল ৰ সম্পূৰ্ণ ৰূপ কি?",e:"🗃️",a:"Structured Query Language।",o:["Simple Query Language","System Query Link","Standard Question Language"]},
+{q:"কম্পিউটাৰ নেটৱৰ্কত LAN ৰ অৰ্থ কি?",e:"🏠",a:"Local Area Network।",o:["Large Area Network","Long Access Network","Local Access Node"]},
+{q:"WAN ৰ অৰ্থ কি?",e:"🌍",a:"Wide Area Network।",o:["Wireless Area Network","Web Access Network","Wide Access Node"]},
+{q:"ৰাউটাৰ কি কাম কৰে?",e:"📡",a:"নেটৱৰ্কৰ মাজত ডাটা পেকেট ৰাউটিং কৰে।",o:["ফাইল মচি পেলায়","ছবি সম্পাদনা কৰে","গেম চলায়"]},
+{q:"মডেম কি কাম কৰে?",e:"📶",a:"ডিজিটেল আৰু এনালগ চিগনেলৰ মাজত ৰূপান্তৰ কৰে।",o:["প্ৰিণ্ট কৰে","ফাইল সংৰক্ষণ কৰে","ভিডিঅ’ চলায়"]},
+{q:"চার্ভাৰ কি?",e:"🖥️",a:"অন্য কম্পিউটাৰক সেৱা প্ৰদান কৰা কম্পিউটাৰ।",o:["এটা ক্লায়েণ্ট","এটা প্ৰিণ্টাৰ","এটা কীবৰ্ড"]},
+{q:"ক্লায়েণ্ট কি?",e:"💻",a:"চার্ভাৰৰ পৰা সেৱা লোৱা কম্পিউটাৰ।",o:["এটা চার্ভাৰ","এটা ৰাউটাৰ","এটা মডেম"]},
+{q:"কুকিজ (Cookies) কি?",e:"🍪",a:"ৱেবছাইটে সংৰক্ষণ কৰা সৰু ডাটা ফাইল।",o:["এটা ভাইৰাছ","এটা অপাৰেটিং ছিষ্টেম","এটা ব্ৰাউজাৰ"]},
+{q:"কেচ্চ মেমৰী কি?",e:"⚡",a:"দ্ৰুত এক্সেছৰ বাবে সৰু আৰু দ্ৰুত মেমৰী।",o:["হাৰ্ড ডিস্ক","পেন ড্ৰাইভ","চিডি"]},
+{q:"বাইট, কিলোবাইট, মেগাবাইটৰ ক্ৰম কি?",e:"📏",a:"বাইট < কিলোবাইট < মেগাবাইট।",o:["মেগাবাইট < কিলোবাইট < বাইট","কিলোবাইট < বাইট < মেগাবাইট","বাইট < মেগাবাইট < কিলোবাইট"]},
+{q:"১ কিলোবাইটত প্ৰায় কিমান বাইট থাকে?",e:"🔢",a:"১০২৪ বাইট।",o:["১০০০ বাইট","১০০ বাইট","১০৪৮ বাইট"]},
+{q:"১ মেগাবাইটত প্ৰায় কিমান কিলোবাইট থাকে?",e:"📦",a:"১০২৪ কিলোবাইট।",o:["১০০০ কিলোবাইট","১০০ কিলোবাইট","৫১২ কিলোবাইট"]},
+{q:"গিগাবাইটত কিমান মেগাবাইট থাকে?",e:"💾",a:"১০২৪ মেগাবাইট।",o:["১০০০ মেগাবাইট","৫১২ মেগাবাইট","২০৪৮ মেগাবাইট"]},
+{q:"টেৰাবাইটত কিমান গিগাবাইট থাকে?",e:"🗄️",a:"১০২৪ গিগাবাইট।",o:["১০০০ গিগাবাইট","৫১২ গিগাবাইট","২০৪৮ গিগাবাইট"]},
+{q:"কোনটো এটা মোবাইল অপাৰেটিং ছিষ্টেম?",e:"📱",a:"এণ্ড্ৰইড (Android)।",o:["ৱিণ্ড’জ এক্সপি","এমএছ-ডছ","লিনাক্স কেৱল ডেস্কটপ"]},
+{q:"আইঅ’এছ (iOS) কোন কোম্পানীৰ?",e:"🍎",a:"এপল (Apple)।",o:["গুগল","মাইক্ৰ’ছফট","ছ্যামচাং"]},
+{q:"লিনাক্স কি?",e:"🐧",a:"এটা মুক্ত উৎস অপাৰেটিং ছিষ্টেম।",o:["এটা পেইড ছফটৱেৰ","এটা হাৰ্ডৱেৰ","এটা ভাইৰাছ"]},
+{q:"উবুণ্টু কি?",e:"🐧",a:"লিনাক্স ভিত্তিক অপাৰেটিং ছিষ্টেম।",o:["এটা ৱেব ব্ৰাউজাৰ","এটা এণ্টিভাইৰাছ","এটা ৱৰ্ড প্ৰচেছাৰ"]},
+{q:"কম্পিউটাৰত ৰিষ্টাৰ্ট কিমান?",e:"🔄",a:"কম্পিউটাৰ বন্ধ কৰি পুনৰ আৰম্ভ কৰা।",o:["ফাইল মচা","ইণ্টাৰনেট খোলা","প্ৰিণ্ট কৰা"]},
+{q:"শ্বটডাউন কি?",e:"⏻",a:"কম্পিউটাৰ সম্পূৰ্ণ বন্ধ কৰা।",o:["ৰিষ্টাৰ্ট কৰা","স্লিপ মোড","হাইবাৰনেট"]},
+{q:"স্লিপ মোড কি?",e:"😴",a:"কম শক্তি খৰচ কৰি ষ্টেণ্ডবাইত থকা।",o:["সম্পূৰ্ণ বন্ধ","ৰিষ্টাৰ্ট","ফাইল ডিলিট"]},
+{q:"হাইবাৰনেট কি?",e:"💤",a:"মেমৰীৰ অৱস্থা ডিস্কত সংৰক্ষণ কৰি বন্ধ কৰা।",o:["স্লিপ মোড","ৰিষ্টাৰ্ট","শ্বটডাউন"]},
+{q:"টাস্ক মেনেজাৰ খুলিবলৈ কোনটো ছৰ্টকাট?",e:"📋",a:"Ctrl + Shift + Esc।",o:["Ctrl + Alt + Del কেৱল","Ctrl + C","Alt + F4"]},
+{q:"এপ্লিকেচন বন্ধ কৰিবলৈ কোনটো ছৰ্টকাট?",e:"❌",a:"Alt + F4।",o:["Ctrl + S","Ctrl + P","Ctrl + Z"]},
+{q:"স্ক্রীনশ্বট ল’বলৈ কোনটো কি’?",e:"📸",a:"PrtSc (Print Screen)।",o:["Enter","Space","Delete"]},
+{q:"কীবৰ্ডত Spacebar কি কাম কৰে?",e:"␣",a:"খালী ঠাই দিয়ে।",o:["নতুন লাইন","ফাইল মচে","প্ৰিণ্ট কৰে"]},
+{q:"Shift কি’ কি কামত ব্যৱহাৰ হয়?",e:"⇧",a:"বৰফলা আখৰ বা বিশেষ চিহ্ন লিখিবলৈ।",o:["ফাইল মচিবলৈ","প্ৰিণ্ট কৰিবলৈ","ইণ্টাৰনেট খুলিবলৈ"]},
+{q:"Caps Lock কি কাম কৰে?",e:"🔠",a:"সকলো আখৰ বৰফলা কৰে।",o:["সৰুফলা কৰে","নম্বৰ লক কৰে","ফাইল সংৰক্ষণ কৰে"]},
+{q:"নম্বৰ লক (Num Lock) কি কাম কৰে?",e:"🔢",a:"নম্বৰ পেড সক্ৰিয়/নিষ্ক্ৰিয় কৰে।",o:["আখৰ লক কৰে","মাউছ লক কৰে","স্ক্ৰীন লক কৰে"]}];
+/* প্ৰতিটো প্ৰশ্নত সঠিক উত্তৰ আৰু তিনিটা বিকল্প মিহলাই দেখুওৱা হয়। */
+const questions = quiz.map((item, index) => {
+  const options = [...item.o, item.a];
+  // প্ৰশ্ন অনুসৰি স্থিৰভাৱে বিকল্পৰ ক্ৰম মিহলোৱা
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (index * 17 + i * 13 + 7) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q: item.q, o: options, a: options.indexOf(item.a), e: item.e };
+});
+const LEVELS=10,PER_LEVEL=10,STORAGE_KEY="computerQuizProgress_v1";
+let saved={completed:[],best:{},inProgress:null};try{saved={...saved,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch(e){}
+let level=0,questionIndex=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){}}
+function sound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;let tones,type,volume,duration,spacing;if(kind==="correct"){tones=[523.25,659.25,783.99,1046.5];type="sine";volume=.13;duration=.23;spacing=.13}else if(kind==="wrong"){tones=[220,165];type="triangle";volume=.07;duration=.23;spacing=.08}else{tones=[587.33,880];type="sine";volume=.045;duration=.12;spacing=.045}tones.forEach((f,i)=>{const t=now+i*spacing,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.02)});setTimeout(()=>ctx.close(),1200)}catch(e){}}
+// কোমল টেপ-সাউন্ড: পেজৰ যিকোনো ঠাইত ক্লিক/টেপ কৰিলে বাজিব
+ document.addEventListener("click",()=>sound("tap"),true);
+function isUnlocked(n){return n===0||saved.completed.includes(n-1)}
+function renderLevels(){
+  $("levelScreen").style.display="flex";$("gameScreen").style.display="none";
+  const menu=$("levelMenu");menu.innerHTML="";
+  for(let i=0;i<LEVELS;i++){
+    const done=saved.completed.includes(i),unlocked=isUnlocked(i);
+    const b=document.createElement("button");
+    b.className="level-btn"+(done?" done":"")+(i===level?" current":"")+(!unlocked?" locked":"");
+    b.textContent=done?"✓ "+(i+1):(!unlocked?"🔒 ":"")+(i+1);
+    b.disabled=!unlocked;
+    if(unlocked)b.onclick=()=>startLevel(i);
+    menu.appendChild(b);
+  }
+  const next=saved.completed.length>=LEVELS? "সকলো ১০টা লেভেল সম্পূৰ্ণ হৈছে!":`লেভেল ${Math.min(LEVELS,saved.completed.length+1)} খোলা আছে`;
+  $("unlockNote").textContent=next;
+}
+function startLevel(n){
+  if(!isUnlocked(n))return;
+  level=n;questionIndex=0;score=0;answered=false;
+  saved.inProgress={level:n,index:0,score:0};save();
+  $("levelScreen").style.display="none";$("gameScreen").style.display="flex";
+  $("result").style.display="none";$("question").style.display="flex";
+  $("answers").style.display="grid";$("next").style.display="block";
+  $("backBtn").style.display="inline-block";
+  document.querySelector("#gameScreen .media").style.display="flex";
+  document.querySelector("#gameScreen .bottom").style.display="flex";
+  renderQuestion();
+}
+function renderQuestion(){answered=false;const gi=level*10+questionIndex,item=questions[gi];$("levelLabel").textContent=String(level+1);$("counter").textContent=`প্ৰশ্ন ${questionIndex+1} / 10`;$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("totalProgress").textContent=`মুঠ ${gi+1} / 100`;$("progressBar").style.width=(questionIndex/10*100)+"%";$("question").textContent=item.e+" "+item.q;$("answers").innerHTML="";item.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)});$("next").disabled=true;$("next").classList.remove("ready");$("next").textContent=questionIndex===9?"লেভেল সম্পূৰ্ণ কৰক":"পৰৱৰ্তী প্ৰশ্ন"}
+function choose(choice){if(answered)return;answered=true;const correct=questions[level*10+questionIndex].a;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});if(choice===correct){score++;sound("correct")}else sound("wrong");$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("next").disabled=false;$("next").classList.add("ready");saved.inProgress={level,index:questionIndex,score};save()}
+$("next").onclick=()=>{if(!answered)return;if(questionIndex<9){questionIndex++;saved.inProgress={level,index:questionIndex,score};save();renderQuestion()}else completeLevel()};
+function completeLevel(){
+  const required=level+1;
+  const passed=score>=required;
+  saved.best[level]=Math.max(saved.best[level]||0,score);
+  if(passed&&!saved.completed.includes(level))saved.completed.push(level);
+  saved.inProgress=null;save();
+  $("progressBar").style.width="100%";
+  $("question").style.display="none";$("answers").style.display="none";
+  document.querySelector("#gameScreen .media").style.display="none";
+  document.querySelector("#gameScreen .bottom").style.display="none";
+  $("next").style.display="none";$("backBtn").style.display="none";
+  $("result").style.display="flex";
+  $("finalScore").textContent=`আপোনাৰ স্কোৰ: ${score} / 10`;
+  $("resultTitle").textContent=passed?"লেভেল সম্পূৰ্ণ!":"চেলেঞ্জ সম্পূৰ্ণ নহ'ল";
+  if(passed){
+    $("resultMessage").textContent=level===LEVELS-1
+      ?"অভিনন্দন! আপুনি সকলো ১০টা লেভেল জয় কৰিছে।"
+      :`আপুনি ${required}টা বা তাতকৈ অধিক শুদ্ধ উত্তৰ দিছে। এতিয়া লেভেল ${level+2} আনলক হৈছে।`;
+    $("retryLevel").style.display="none";
+  }else{
+    $("resultMessage").textContent=`এই লেভেল খুলিবলৈ কমেও ${required}টা শুদ্ধ উত্তৰ লাগিব। পুনৰ চেষ্টা কৰক!`;
+    $("retryLevel").style.display="inline-block";
+  }
+}
+$("backBtn").onclick=()=>{saved.inProgress=null;save();renderLevels()};
+$("retryLevel").onclick=()=>startLevel(level);
+$("toLevels").onclick=renderLevels;
+renderLevels();
+</script></body></html>

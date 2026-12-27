@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>খেলৰ কুইজ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans Bengali","Noto Sans Assamese","Arial",sans-serif;
+  color:#172033;
+  background:radial-gradient(circle at 15% 10%,#52677c 0,#182b42 48%,#0d1728 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.5vw,18px);
+}
+.app{
+  width:min(100%,1050px);height:100%;max-height:950px;
+  display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);
+}
+.hero{
+  flex:0 0 clamp(112px,25vh,260px);min-height:0;
+  border-radius:clamp(18px,3vw,34px);
+  background:linear-gradient(110deg,#ff9d21,#ffd16a 55%,#ff9d21);
+  box-shadow:0 7px 24px #ffb33d55,inset 0 0 0 2px #ffffff55;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #fff7;border-radius:50%;width:150px;height:150px}
+.hero:before{left:-65px;top:-80px}.hero:after{right:-70px;bottom:-100px}
+.hero h1{
+  font-size:clamp(27px,5vw,55px);font-weight:900;line-height:1.35;
+  color:#182033;text-shadow:0 2px 0 #fff8,0 4px 10px #6c3b1740;
+  position:relative;z-index:1;
+}
+.quiz{
+  flex:1;min-height:0;background:#fff;border-radius:clamp(20px,3vw,34px);
+  padding:clamp(13px,2.4vw,25px);display:flex;flex-direction:column;
+  gap:clamp(8px,1.35vh,14px);box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,2.1vw,22px);font-weight:800}
+.progress{height:clamp(10px,1.7vh,17px);background:#dedfe3;border-radius:99px;overflow:hidden;flex-shrink:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9b20,#ffca55);border-radius:99px;transition:width .3s}
+.question{
+  font-size:clamp(19px,3.2vw,34px);font-weight:900;line-height:1.35;
+  min-height:2.3em;display:flex;align-items:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,14px);flex-shrink:0}
+.answer{
+  min-height:clamp(48px,8.5vh,84px);border:3px solid #dce1eb;border-radius:clamp(13px,2vw,22px);
+  background:#f2f5fb;color:#1d293b;text-align:left;padding:8px clamp(10px,2vw,22px);
+  font-size:clamp(14px,2.3vw,23px);font-weight:750;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.answer:active{transform:scale(.98)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#d9f7e5;border-color:#20a65a;color:#126b37}
+.answer.wrong{background:#ffe0e0;border-color:#e24b4b;color:#a51e1e}
+.media{
+  flex:1;min-height:70px;border-radius:clamp(14px,2vw,24px);overflow:hidden;
+  background:linear-gradient(135deg,#302e68,#48256b);position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
+.media:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff22;border-radius:inherit}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.score{font-size:clamp(15px,2.4vw,23px);font-weight:850}
+.next{
+  min-height:clamp(48px,7.5vh,72px);border:0;border-radius:18px;
+  background:#a9a9a9;color:#fff;font-size:clamp(17px,2.8vw,26px);font-weight:900;
+  width:100%;cursor:not-allowed;flex-shrink:0;
+}
+.next.ready{background:linear-gradient(100deg,#ff9b20,#f6b83c);cursor:pointer;box-shadow:0 5px 14px #ffae3645}
+.result{display:none;text-align:center;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.result h2{font-size:clamp(25px,5vw,46px)}
+.result p{font-size:clamp(19px,3vw,28px);font-weight:800}
+.restart{border:0;border-radius:14px;padding:13px 30px;background:#ff9f26;color:#172033;font-size:20px;font-weight:900}
+@media (max-width:600px){
+  body{padding:6px}
+  .app{gap:7px}
+  .hero{flex-basis:clamp(105px,22vh,205px);border-radius:24px}
+  .quiz{padding:12px;gap:8px;border-radius:24px}
+  .question{min-height:2.25em}
+  .answer{min-height:clamp(46px,7.5vh,66px);border-width:2px}
+  .media{min-height:65px}
+  .next{min-height:48px}
+}
+@media (max-height:650px){
+  .hero{flex-basis:19vh}
+  .quiz{gap:6px;padding:10px}
+  .answer{min-height:42px}
+  .question{font-size:clamp(17px,2.7vw,25px);min-height:1.8em}
+  .media{min-height:55px}
+  .next{min-height:42px}
+}
+
+.hero{justify-content:flex-start;text-align:left;gap:clamp(14px,3vw,34px)}
+.hero h1{text-align:left}
+.portrait-wrap{height:100%;max-height:220px;aspect-ratio:1;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.portrait-wrap:before{content:"";position:absolute;inset:-7px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 10px #fff,0 0 20px #ff8a00;animation:photoRing 2.5s linear infinite}
+.portrait-wrap:after{content:"";position:absolute;inset:-12px;border-radius:35px;border:2px dashed #fff9;animation:photoSpin 9s linear infinite}
+.portrait{width:100%;height:100%;max-height:none;aspect-ratio:1;border:0;position:relative;z-index:1}
+@keyframes photoRing{0%,100%{box-shadow:0 0 8px #fff,0 0 15px #ff8a00}50%{box-shadow:0 0 18px #fff,0 0 32px #ff5a00}}
+@keyframes photoSpin{to{transform:rotate(360deg)}}
+.level-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow:auto;min-height:0;padding:3px}
+.level-btn{border:2px solid #d8deea;border-radius:14px;background:#f3f5fa;padding:10px 4px;font-weight:900;font-size:clamp(13px,2vw,19px);color:#273449}
+.level-btn.done{background:#d9f7e5;border-color:#1eaa58;color:#087b38}
+.level-btn:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.level-btn.locked{background:#e8ebf1;color:#7b8494;border-color:#d4d9e2}
+.unlock-note{font-size:clamp(12px,1.8vw,16px);font-weight:800;color:#a15b08;text-align:center}
+.level-btn.current{border-color:#ff9f26;box-shadow:0 0 0 3px #ffbd6540}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;font-weight:900;font-size:clamp(13px,2vw,21px)}
+.level-tag{color:#07833d;background:#dcf8e7;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.back-btn{border:0;background:#e9edf5;color:#273449;border-radius:10px;padding:7px 12px;font-weight:800}
+#levelScreen{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+#gameScreen{display:none;flex-direction:column;gap:clamp(8px,1.2vh,13px);min-height:0;flex:1}
+.level-heading{text-align:center;font-size:clamp(18px,3vw,28px);font-weight:900}
+.level-note{text-align:center;color:#64748b;font-size:clamp(12px,1.8vw,16px)}
+.quiz{gap:clamp(8px,1.2vh,13px)}
+@media(max-width:600px){.hero{gap:12px}.portrait-wrap{max-width:42%;height:100%}.level-menu{gap:7px}.level-btn{padding:9px 2px}}
+@media(max-height:650px){.hero{flex-basis:19vh}.level-menu{gap:6px}.level-btn{padding:6px 2px}}
+
+.media{flex:1;min-height:58px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#252d68,#54266d);isolation:isolate}
+.media:before,.media:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;z-index:-1;width:clamp(90px,20vw,180px);height:clamp(90px,20vw,180px);animation:orbitGlow 4s ease-in-out infinite}
+.media:before{left:7%;top:5%}.media:after{right:8%;bottom:-40%}
+.media-content{text-align:center;color:#fff;z-index:1;padding:8px}
+.media-title{font-size:clamp(17px,2.8vw,28px);font-weight:900;animation:softPulse 2s ease-in-out infinite}
+.media-subtitle{font-size:clamp(11px,1.5vw,15px);opacity:.85;margin-top:4px}
+.spark{position:absolute;color:#fff;opacity:.8;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.s1{left:22%;top:18%}.spark.s2{right:20%;top:18%;animation-delay:.7s}.spark.s3{right:10%;bottom:20%;animation-delay:1.2s}
+.equalizer{position:absolute;left:10%;right:10%;bottom:9%;height:20px;display:flex;align-items:center;justify-content:center;gap:5px}
+.equalizer i{display:block;width:5px;height:var(--h,12px);border-radius:20px;background:#f3c66b;animation:bars .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.equalizer i:nth-child(3n){--h:18px;--d:.2s}.equalizer i:nth-child(3n+1){--h:10px;--d:.4s}.equalizer i:nth-child(3n+2){--h:23px;--d:.1s}
+@keyframes bars{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1.15);opacity:1}}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.2);opacity:1}}
+@keyframes orbitGlow{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="portrait-wrap"><img class="portrait" src="https://i.supaimg.com/ad054955-8497-4a46-a57a-d32ab8732ea1/e5eb67ac-18d3-4b6d-b3a8-72113a107f06.png" alt="খেলৰ কুইজ"></div><h1>খেলৰ<br>কুইজ</h1></header>
+<section class="quiz">
+<div id="levelScreen"><div class="level-heading">কুইজৰ ১০টা লেভেল</div><div class="level-note">প্ৰতিটো লেভেলত ১০টা প্ৰশ্ন আছে। পৰৱৰ্তী লেভেল খুলিবলৈ ক্ৰমে ১, ২, ৩...টা শুদ্ধ উত্তৰ দিব লাগিব।</div><div class="unlock-note" id="unlockNote">লেভেল ১ খোলা আছে</div><div class="level-menu" id="levelMenu"></div>
+<div class="media"><div class="media-content"><div class="media-title">🏆 খেলৰ জগতলৈ স্বাগতম 🏆</div><div class="media-subtitle">ক্ৰীড়াৰ জ্ঞান পৰীক্ষা</div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="gameScreen">
+<div class="game-head"><button class="back-btn" id="backBtn">← লেভেল</button><span class="level-tag" id="levelLabel">1</span><span id="counter">প্ৰশ্ন 1 / 10</span></div>
+<div class="topline"><span>স্কোৰ: <b id="scoreTop">0</b></span><span id="totalProgress">মুঠ 0 / 100</span></div><div class="progress"><span id="progressBar"></span></div>
+<h2 class="question" id="question"></h2><div class="answers" id="answers"></div>
+<div class="media"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="media-content"><div class="media-title">🏆 খেলৰ জগতলৈ স্বাগতম 🏆</div><div class="media-subtitle">ক্ৰীড়াৰ জ্ঞান পৰীক্ষা</div></div><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bottom"><div class="score">মুঠ স্কোৰ: <span id="scoreBottom">0</span></div></div><button class="next" id="next" disabled>পৰৱৰ্তী প্ৰশ্ন</button>
+<div class="result" id="result"><h2 id="resultTitle">লেভেল সম্পূৰ্ণ!</h2><p id="finalScore"></p><p id="resultMessage"></p><button class="restart" id="retryLevel">পুনৰ চেষ্টা কৰক</button><button class="restart" id="toLevels">লেভেল বাছনি কৰক</button></div>
+</div></section></main>
+<script>
+const quiz = [
+{q:"ক্ৰিকেট খেলত এটা দলত কিমানজন খেলুৱৈ থাকে?",e:"🏏",a:"১১ জন",o:["১০ জন", "১২ জন", "৯ জন"]},
+{q:"ফুটবল খেলত এটা দলত খেলপথাৰত কিমানজন খেলুৱৈ থাকে?",e:"⚽",a:"১১ জন",o:["১০ জন", "১২ জন", "৯ জন"]},
+{q:"অলিম্পিক খেল কিমান বছৰৰ মূৰে মূৰে অনুষ্ঠিত হয়?",e:"🏅",a:"৪ বছৰৰ মূৰে মূৰে",o:["২ বছৰৰ মূৰে মূৰে", "৩ বছৰৰ মূৰে মূৰে", "৫ বছৰৰ মূৰে মূৰে"]},
+{q:"ক্ৰিকেটত এটা অভাৰত কিমানটা বৈধ বল থাকে?",e:"🏏",a:"৬টা",o:["৫টা", "৮টা", "৪টা"]},
+{q:"ফুটবল খেলৰ বিশ্বকাপ কোন সংস্থাই আয়োজন কৰে?",e:"🌍",a:"FIFA",o:["ICC", "BCCI", "IOC"]},
+{q:"টেনিছ খেলত শূন্য স্কোৰক কি বুলি কোৱা হয়?",e:"🎾",a:"Love",o:["Nil", "Zero", "Duck"]},
+{q:"হকী খেলত এটা দলত খেলপথাৰত কিমানজন খেলুৱৈ থাকে?",e:"🏑",a:"১১ জন",o:["৯ জন", "১০ জন", "১২ জন"]},
+{q:"বেডমিণ্টন খেলত ব্যৱহাৰ কৰা বস্তুটোৰ নাম কি?",e:"🏸",a:"শ্বাটলকক",o:["বল", "ডিস্ক", "পাক"]},
+{q:"ক্ৰিকেটত বলটো সীমাৰ বাহিৰে মাটিত নপৰাকৈ পাৰ হ’লে কিমান ৰান হয়?",e:"🏏",a:"৬ ৰান",o:["৪ ৰান", "৫ ৰান", "৩ ৰান"]},
+{q:"ক্ৰিকেটত বলটো মাটিত লাগি সীমা পাৰ হ’লে কিমান ৰান হয়?",e:"🏏",a:"৪ ৰান",o:["৬ ৰান", "৩ ৰান", "২ ৰান"]},
+{q:"ভাৰতৰ ৰাষ্ট্ৰীয় খেলৰূপে চৰকাৰে আনুষ্ঠানিকভাৱে কোনটো খেল ঘোষণা কৰিছে?",e:"🇮🇳",a:"কোনো খেলক আনুষ্ঠানিকভাৱে ঘোষণা কৰা নাই",o:["হকী", "ক্ৰিকেট", "কাবাডী"]},
+{q:"ক্ৰিকেটৰ পিতৃপুৰুষ বুলি কাক কোৱা হয়?",e:"🏏",a:"W. G. Grace",o:["ডন ব্ৰেডমেন", "শচীন তেণ্ডুলকাৰ", "গাভাস্কাৰ"]},
+{q:"শচীন তেণ্ডুলকাৰ কোন খেলৰ সৈতে জড়িত?",e:"🏏",a:"ক্ৰিকেট",o:["ফুটবল", "হকী", "টেনিছ"]},
+{q:"মেজৰ ধ্যানচান্দ কোন খেলৰ কিংবদন্তি খেলুৱৈ আছিল?",e:"🏑",a:"হকী",o:["ক্ৰিকেট", "ফুটবল", "বেডমিণ্টন"]},
+{q:"মেৰী কম কোন খেলৰ সৈতে জড়িত?",e:"🥊",a:"বক্সিং",o:["কুস্তি", "টেনিছ", "দৌৰ"]},
+{q:"পি. ভি. সিন্ধু কোন খেলৰ খেলুৱৈ?",e:"🏸",a:"বেডমিণ্টন",o:["টেনিছ", "হকী", "ক্ৰিকেট"]},
+{q:"নীলকান্ত বৰুৱা নহয়, নীৰজ চোপ্ৰা কোন খেলত বিখ্যাত?",e:"🥇",a:"জেভেলিন থ্ৰো",o:["ডিস্কাছ থ্ৰো", "শ্বট পুট", "দীঘল জাঁপ"]},
+{q:"বিশ্বনাথন আনন্দ কোন খেলৰ সৈতে জড়িত?",e:"♟️",a:"দবা",o:["কেৰম", "টেনিছ", "গল্ফ"]},
+{q:"দবা খেলত প্ৰতিজন খেলুৱৈয়ে আৰম্ভণিতে কিমানটা গুটি পায়?",e:"♟️",a:"১৬টা",o:["১২টা", "১৪টা", "১৮টা"]},
+{q:"দবা খেলৰ আটাইতকৈ গুৰুত্বপূৰ্ণ গুটিটো কি?",e:"♟️",a:"ৰজা",o:["ৰাণী", "ঘোঁৰা", "হাতী"]},
+{q:"কাবাডী খেলত এটা দলৰ কিমানজন খেলুৱৈ খেলপথাৰত থাকে?",e:"🤼",a:"৭ জন",o:["৬ জন", "৮ জন", "৯ জন"]},
+{q:"ভলীবল খেলত এটা দলৰ কিমানজন খেলুৱৈ খেলপথাৰত থাকে?",e:"🏐",a:"৬ জন",o:["৫ জন", "৭ জন", "৮ জন"]},
+{q:"বাস্কেটবল খেলত এটা দলৰ কিমানজন খেলুৱৈ খেলপথাৰত থাকে?",e:"🏀",a:"৫ জন",o:["৬ জন", "৭ জন", "১১ জন"]},
+{q:"টেবুল টেনিছক আন কি নামেৰে জনা যায়?",e:"🏓",a:"পিং-পং",o:["বেড-পং", "মিনি টেনিছ", "ৰেকেট বল"]},
+{q:"মাৰাথন দৌৰৰ দূৰত্ব কিমান?",e:"🏃",a:"৪২.১৯৫ কিলোমিটাৰ",o:["৪০ কিলোমিটাৰ", "৪৫ কিলোমিটাৰ", "২১.১ কিলোমিটাৰ"]},
+{q:"এছিয়ান গেমছ কিমান বছৰৰ মূৰে মূৰে অনুষ্ঠিত হয়?",e:"🥇",a:"৪ বছৰৰ মূৰে মূৰে",o:["২ বছৰৰ মূৰে মূৰে", "৩ বছৰৰ মূৰে মূৰে", "৫ বছৰৰ মূৰে মূৰে"]},
+{q:"কমনৱেলথ গেমছ সাধাৰণতে কিমান বছৰৰ মূৰে মূৰে অনুষ্ঠিত হয়?",e:"🌏",a:"৪ বছৰৰ মূৰে মূৰে",o:["২ বছৰৰ মূৰে মূৰে", "৩ বছৰৰ মূৰে মূৰে", "৫ বছৰৰ মূৰে মূৰে"]},
+{q:"অলিম্পিকৰ প্ৰতীকত কিমানটা আঙঠি আছে?",e:"⭕",a:"৫টা",o:["৪টা", "৬টা", "৭টা"]},
+{q:"অলিম্পিকৰ আধুনিক খেল প্ৰথম ক'ত অনুষ্ঠিত হৈছিল?",e:"🏛️",a:"এথেন্স",o:["লণ্ডন", "পেৰিছ", "ৰোম"]},
+{q:"প্ৰাচীন অলিম্পিক খেল কোন দেশত আৰম্ভ হৈছিল?",e:"🏺",a:"গ্ৰীচ",o:["ইটালী", "ফ্ৰান্স", "ইজিপ্ত"]},
+{q:"ফুটবল খেলৰ সময় সাধাৰণতে কিমান?",e:"⚽",a:"৯০ মিনিট",o:["৬০ মিনিট", "৮০ মিনিট", "১০০ মিনিট"]},
+{q:"ফুটবল খেলত ৰঙা কাৰ্ডৰ অৰ্থ কি?",e:"🟥",a:"খেলুৱৈক খেলৰ পৰা বাহিৰ কৰা",o:["সতৰ্কবাণী দিয়া", "গ’ল দিয়া", "খেল বন্ধ কৰা"]},
+{q:"ফুটবলত গ’লৰক্ষকৰ মুখ্য কাম কি?",e:"🧤",a:"গ’ল ৰক্ষা কৰা",o:["গ’ল কৰা", "কৰ্ণাৰ মৰা", "ৰেফাৰী কৰা"]},
+{q:"ফুটবল খেলত খেল পৰিচালনা কৰা বিষয়াজনক কি কোৱা হয়?",e:"⚽",a:"ৰেফাৰী",o:["আম্পায়াৰ", "কোচ", "কেপ্টেইন"]},
+{q:"ক্ৰিকেটত LBW ৰ সম্পূৰ্ণ ৰূপ কি?",e:"🏏",a:"Leg Before Wicket",o:["Long Ball Wide", "Left Bat Win", "Leg Bat Wicket"]},
+{q:"ক্ৰিকেটত উইকেটৰ পিছফালে থকা ফিল্ডাৰজনক কি কোৱা হয়?",e:"🧤",a:"উইকেটকীপাৰ",o:["ব’লাৰ", "আম্পায়াৰ", "নন-ষ্ট্ৰাইকাৰ"]},
+{q:"ক্ৰিকেটত এটা দলৰ ইনিংছত ১০টা উইকেট পৰিলে কি হয়?",e:"🏏",a:"সকলো খেলুৱৈ আউট হয়",o:["ইনিংছ আৰম্ভ হয়", "অতিৰিক্ত ৰান হয়", "মেচ ড্ৰ হয়"]},
+{q:"টেষ্ট ক্ৰিকেটৰ এখন মেচ সৰ্বাধিক কিমান দিনলৈ চলিব পাৰে?",e:"🏏",a:"৫ দিন",o:["৩ দিন", "৪ দিন", "৬ দিন"]},
+{q:"এদিনীয়া আন্তঃৰাষ্ট্ৰীয় ক্ৰিকেটত প্ৰতিটো দলৰ ইনিংছত কিমান অভাৰ থাকে?",e:"🏏",a:"৫০ অভাৰ",o:["২০ অভাৰ", "৪০ অভাৰ", "৬০ অভাৰ"]},
+{q:"T20 ক্ৰিকেটত প্ৰতিটো দলৰ ইনিংছত কিমান অভাৰ থাকে?",e:"🏏",a:"২০ অভাৰ",o:["১০ অভাৰ", "২৫ অভাৰ", "৫০ অভাৰ"]},
+{q:"IPL ৰ সম্পূৰ্ণ ৰূপ কি?",e:"🏆",a:"Indian Premier League",o:["International Player League", "Indian Playing League", "International Premier League"]},
+{q:"BCCI কোন খেলৰ সৈতে জড়িত?",e:"🏏",a:"ক্ৰিকেট",o:["ফুটবল", "হকী", "কাবাডী"]},
+{q:"ICC কোন খেলৰ আন্তঃৰাষ্ট্ৰীয় সংস্থা?",e:"🏏",a:"ক্ৰিকেট",o:["ফুটবল", "টেনিছ", "হকী"]},
+{q:"FIFA ৰ মুখ্য কাৰ্যালয় ক'ত অৱস্থিত?",e:"🌍",a:"জুৰিখ",o:["লণ্ডন", "পেৰিছ", "নিউয়ৰ্ক"]},
+{q:"উইম্বলডন কোন খেলৰ প্ৰতিযোগিতা?",e:"🎾",a:"টেনিছ",o:["গল্ফ", "বেডমিণ্টন", "স্কোৱাছ"]},
+{q:"ফ্ৰেঞ্চ অ'পেন কোন খেলৰ গ্ৰেণ্ড স্লাম?",e:"🎾",a:"টেনিছ",o:["বেডমিণ্টন", "টেবুল টেনিছ", "গল্ফ"]},
+{q:"ডেভিছ কাপ কোন খেলৰ সৈতে জড়িত?",e:"🎾",a:"পুৰুষৰ টেনিছ",o:["মহিলাৰ টেনিছ", "ফুটবল", "হকী"]},
+{q:"থ'মাছ কাপ কোন খেলৰ প্ৰতিযোগিতা?",e:"🏸",a:"পুৰুষৰ বেডমিণ্টন দলীয় প্ৰতিযোগিতা",o:["মহিলাৰ বেডমিণ্টন দলীয় প্ৰতিযোগিতা", "টেনিছ", "হকী"]},
+{q:"উবেৰ কাপ কোন খেলৰ সৈতে জড়িত?",e:"🏸",a:"মহিলাৰ বেডমিণ্টন দলীয় প্ৰতিযোগিতা",o:["পুৰুষৰ বেডমিণ্টন দলীয় প্ৰতিযোগিতা", "ক্ৰিকেট", "টেবুল টেনিছ"]},
+{q:"সুদিৰ্মান কাপ কোন খেলৰ প্ৰতিযোগিতা?",e:"🏸",a:"মিশ্ৰ দলীয় বেডমিণ্টন",o:["পুৰুষৰ ফুটবল", "মহিলাৰ হকী", "টেনিছ"]},
+{q:"ৰাইডাৰ কাপ কোন খেলৰ সৈতে জড়িত?",e:"⛳",a:"গল্ফ",o:["টেনিছ", "ক্ৰিকেট", "হকী"]},
+{q:"ফৰ্মুলা ৱান (F1) কোন ধৰণৰ খেল?",e:"🏎️",a:"মটৰ ৰেচিং",o:["ঘোঁৰা দৌৰ", "সাইকেল দৌৰ", "নাওঁ বাইচ"]},
+{q:"ট্যুৰ ডি ফ্ৰান্স কোন খেলৰ প্ৰতিযোগিতা?",e:"🚴",a:"চাইকেল ৰেচিং",o:["মটৰ ৰেচিং", "মাৰাথন", "স্কেটিং"]},
+{q:"সাঁতোৰত অলিম্পিকৰ এটা সাধাৰণ পুলৰ দৈৰ্ঘ্য কিমান?",e:"🏊",a:"৫০ মিটাৰ",o:["২৫ মিটাৰ", "৭৫ মিটাৰ", "১০০ মিটাৰ"]},
+{q:"বক্সিং ৰিঙৰ আকৃতি সাধাৰণতে কেনেকুৱা?",e:"🥊",a:"চাৰিকোণীয়া",o:["বৃত্তাকাৰ", "ত্ৰিভুজাকাৰ", "অষ্টভুজ"]},
+{q:"জুডো কোন দেশত উদ্ভৱ হৈছিল?",e:"🥋",a:"জাপান",o:["চীন", "কোৰিয়া", "থাইলেণ্ড"]},
+{q:"তাইকোৱাণ্ডো কোন দেশৰ যুদ্ধকলা?",e:"🥋",a:"কোৰিয়া",o:["জাপান", "ভাৰত", "থাইলেণ্ড"]},
+{q:"কুংফু কোন দেশৰ যুদ্ধকলাৰ সৈতে জড়িত?",e:"🥋",a:"চীন",o:["জাপান", "ভাৰত", "গ্ৰীচ"]},
+{q:"যোগাসনৰ উৎপত্তি কোন দেশত হৈছিল?",e:"🧘",a:"ভাৰত",o:["চীন", "জাপান", "ইজিপ্ত"]},
+{q:"প’ল ভল্টত খেলুৱৈয়ে কি ব্যৱহাৰ কৰে?",e:"🏃",a:"দীঘল নমনীয় খুঁটা",o:["ডিস্ক", "জেভেলিন", "হাতুৰী"]},
+{q:"শ্বট পুটত খেলুৱৈয়ে কি নিক্ষেপ কৰে?",e:"🏅",a:"ধাতুৰ গধুৰ গোলক",o:["জেভেলিন", "ডিস্ক", "বল"]},
+{q:"ডিস্কাছ থ্ৰোত কি নিক্ষেপ কৰা হয়?",e:"🥏",a:"ডিস্ক",o:["জেভেলিন", "গোলক", "বল"]},
+{q:"জেভেলিন থ্ৰোত কি নিক্ষেপ কৰা হয়?",e:"🥇",a:"জেভেলিন বা বৰছা",o:["ডিস্ক", "গোলক", "হাতুৰী"]},
+{q:"উচ্চ জাঁপত খেলুৱৈয়ে কি অতিক্ৰম কৰে?",e:"🏃",a:"ওখ দণ্ড",o:["জাল", "দেৱাল", "গোলপোষ্ট"]},
+{q:"দীঘল জাঁপত খেলুৱৈয়ে কিহৰ ওপৰত অৱতৰণ কৰে?",e:"🏖️",a:"বালিৰ গাঁত",o:["ঘাঁহৰ পথাৰ", "পানীৰ পুখুৰী", "কাঠৰ মঞ্চ"]},
+{q:"ৰিলে দৌৰত খেলুৱৈসকলে কি আদান-প্ৰদান কৰে?",e:"🏃",a:"বেটন",o:["বল", "পতাকা", "ৰেকেট"]},
+{q:"১০০ মিটাৰ দৌৰ কোন ধৰণৰ এথলেটিকছ?",e:"🏃",a:"স্প্ৰিণ্ট দৌৰ",o:["দীৰ্ঘ দূৰত্বৰ দৌৰ", "মাৰাথন", "ৰিলে"]},
+{q:"হেপ্টাথলনত কিমানটা ইভেণ্ট থাকে?",e:"🏅",a:"৭টা",o:["৫টা", "৮টা", "১০টা"]},
+{q:"ডেকাথলনত কিমানটা ইভেণ্ট থাকে?",e:"🏅",a:"১০টা",o:["৭টা", "৮টা", "১২টা"]},
+{q:"প’ল ভল্ট, জেভেলিন আদি কোন খেলৰ শাখা?",e:"🏟️",a:"এথলেটিকছ",o:["জিমনাষ্টিকছ", "সাঁতোৰ", "কুস্তি"]},
+{q:"জিমনাষ্টিকছত খেলুৱৈয়ে মূলত কি প্ৰদৰ্শন কৰে?",e:"🤸",a:"শাৰীৰিক কৌশল আৰু ভংগিমা",o:["বল নিক্ষেপ", "দ্ৰুত সাঁতোৰ", "ঘোঁৰা চলোৱা"]},
+{q:"ছিৰিজত ট্ৰফী জিকিবলৈ দলটোৱে কি কৰিব লাগে?",e:"🏆",a:"প্ৰতিযোগিতাৰ নিয়ম অনুসৰি জয়লাভ",o:["কেৱল টছ জিকা", "কেৱল অধিক খেলুৱৈ থকা", "কেৱল প্ৰথমে খেল আৰম্ভ"]},
+{q:"ক্ৰিকেটত হেট্ৰিক বুলিলে কি বুজায়?",e:"🏏",a:"এজন বলাৰে একেৰাহে তিনিটা বলত তিনিটা উইকেট লোৱা",o:["এজন বেটাৰে তিনিটা ছয় মৰা", "তিনিটা অভাৰ মেডেন কৰা", "তিনিজন খেলুৱৈ আউট হোৱা"]},
+{q:"ক্ৰিকেটত 'ডাক' বুলিলে কি বুজায়?",e:"🏏",a:"শূন্য ৰানত আউট হোৱা",o:["১০ ৰান কৰা", "৫০ ৰান কৰা", "১০০ ৰান কৰা"]},
+{q:"ক্ৰিকেটত শতক বুলিলে কিমান ৰান বুজায়?",e:"💯",a:"১০০ ৰান",o:["৫০ ৰান", "৭৫ ৰান", "২০০ ৰান"]},
+{q:"ক্ৰিকেটত অৰ্ধশতক কিমান ৰানত হয়?",e:"🏏",a:"৫০ ৰান",o:["২৫ ৰান", "৭৫ ৰান", "১০০ ৰান"]},
+{q:"ক্ৰিকেটত আম্পায়াৰৰ এটা মুখ্য দায়িত্ব কি?",e:"🏏",a:"খেলৰ নিয়ম প্ৰয়োগ আৰু সিদ্ধান্ত দিয়া",o:["দল বাছনি কৰা", "দৰ্শক নিয়ন্ত্ৰণ কৰা", "প্ৰশিক্ষণ দিয়া"]},
+{q:"ফুটবলত পেনাল্টি কিক সাধাৰণতে কিমান দূৰত্বৰ পৰা লোৱা হয়?",e:"⚽",a:"১১ মিটাৰ",o:["৯ মিটাৰ", "১০ মিটাৰ", "১২ মিটাৰ"]},
+{q:"ফুটবলত কৰ্ণাৰ কিক কেতিয়া দিয়া হয়?",e:"⚽",a:"ৰক্ষক দলৰ খেলুৱৈৰ স্পৰ্শত বল গ’ললাইন পাৰ হ’লে আৰু গ’ল নহ’লে",o:["আক্ৰমণকাৰীয়ে বল বাহিৰ কৰিলে", "ফাউল হ’লে", "গ’ল হ’লে"]},
+{q:"ফুটবলত অফছাইড নিয়ম কোন খেলৰ সৈতে জড়িত?",e:"⚽",a:"ফুটবল",o:["ক্ৰিকেট", "হকী", "ভলীবল"]},
+{q:"ভলীবলত বলটো জালৰ ওপৰেৰে পঠিয়াবলৈ এটা দলে সৰ্বাধিক কিমানটা স্পৰ্শ কৰিব পাৰে?",e:"🏐",a:"৩টা",o:["২টা", "৪টা", "৫টা"]},
+{q:"বাস্কেটবলত ফ্ৰী থ্ৰ’ৰ মূল্য কিমান পইণ্ট?",e:"🏀",a:"১ পইণ্ট",o:["২ পইণ্ট", "৩ পইণ্ট", "৪ পইণ্ট"]},
+{q:"বাস্কেটবলত তিনিপইণ্টৰ শ্বট ক'ৰ পৰা লোৱা হয়?",e:"🏀",a:"তিনিপইণ্ট ৰেখাৰ বাহিৰৰ পৰা",o:["ফ্ৰী থ্ৰ’ ৰেখাৰ পৰা", "বাস্কেটৰ তলৰ পৰা", "মিড-ক’ৰ্টৰ ভিতৰৰ পৰা"]},
+{q:"টেবুল টেনিছত খেল আৰম্ভ কৰিবলৈ কি কৰা হয়?",e:"🏓",a:"চাৰ্ভ",o:["কৰ্ণাৰ", "পেনাল্টি", "থ্ৰ’"]},
+{q:"বেডমিণ্টনত খেলৰ বস্তুটো জালৰ ওপৰেৰে কি কৰি পঠিওৱা হয়?",e:"🏸",a:"ৰেকেটেৰে মাৰি",o:["ভৰিৰে লাথি মাৰি", "হাতেৰে দলিয়াই", "বেটেৰে কোবাই"]},
+{q:"বেডমিণ্টনৰ একক খেলত প্ৰতিপক্ষৰ সংখ্যা কিমান?",e:"🏸",a:"১ জন",o:["২ জন", "৩ জন", "৪ জন"]},
+{q:"বেডমিণ্টনৰ দ্বৈত খেলত প্ৰতিটো দলত কিমানজন খেলুৱৈ থাকে?",e:"🏸",a:"২ জন",o:["১ জন", "৩ জন", "৪ জন"]},
+{q:"কাবাডীত ৰেইড কৰিবলৈ যোৱা খেলুৱৈজনক কি কোৱা হয়?",e:"🤼",a:"ৰেইডাৰ",o:["গ’লকীপাৰ", "ব’লাৰ", "চাৰ্ভাৰ"]},
+{q:"কাবাডীত প্ৰতিপক্ষৰ খেলুৱৈক স্পৰ্শ কৰি নিজৰ ক’ৰ্টলৈ উভতি আহিলে কি লাভ হয়?",e:"🤼",a:"পইণ্ট",o:["ফ্ৰী কিক", "কৰ্ণাৰ", "অভাৰ"]},
+{q:"হকী খেলত বল মাৰিবলৈ কি ব্যৱহাৰ কৰা হয়?",e:"🏑",a:"ষ্টিক",o:["ৰেকেট", "বেট", "ক্লাব"]},
+{q:"আইচ হকী খেল কোন পৃষ্ঠত খেলা হয়?",e:"🏒",a:"বৰফৰ ওপৰত",o:["ঘাঁহৰ ওপৰত", "বালিৰ ওপৰত", "পানীৰ ওপৰত"]},
+{q:"প’ল’ খেলত খেলুৱৈয়ে কি ব্যৱহাৰ কৰি বল মাৰে?",e:"🐎",a:"দীঘল মেলেট",o:["বেডমিণ্টন ৰেকেট", "ক্ৰিকেট বেট", "হকী ষ্টিক"]},
+{q:"গল্ফ খেলত বলটো গাঁতত পেলাবলৈ কি ব্যৱহাৰ কৰা হয়?",e:"⛳",a:"গল্ফ ক্লাব",o:["ক্ৰিকেট বেট", "হকী ষ্টিক", "টেনিছ ৰেকেট"]},
+{q:"স্কোৱাছ খেল সাধাৰণতে ক'ত খেলা হয়?",e:"🎾",a:"বেৰ থকা ইনড’ৰ ক’ৰ্টত",o:["মুকলি ফুটবল পথাৰত", "বৰফৰ ৰিংত", "পানীৰ পুলত"]},
+{q:"স্কেটিং খেলত খেলুৱৈয়ে ভৰিত কি পিন্ধে?",e:"🛼",a:"স্কেট",o:["ক্ৰিকেট পেড", "ফুটবল বুট", "সাঁতোৰৰ ফিন"]},
+{q:"চেছ অলিম্পিক কোন খেলৰ সৈতে জড়িত?",e:"♟️",a:"দবা",o:["কাবাডী", "হকী", "ক্ৰিকেট"]},
+{q:"পেৰালিম্পিক গেমছ মূলত কাৰ বাবে অনুষ্ঠিত হয়?",e:"♿",a:"প্ৰতিবন্ধী খেলুৱৈসকলৰ বাবে",o:["কেৱল শিশুৰ বাবে", "কেৱল প্ৰশিক্ষকৰ বাবে", "কেৱল ৰেফাৰীৰ বাবে"]},
+{q:"অলিম্পিকত সোণৰ পদক সাধাৰণতে কাক দিয়া হয়?",e:"🥇",a:"প্ৰথম স্থান লাভ কৰোঁতাক",o:["দ্বিতীয় স্থান লাভ কৰোঁতাক", "তৃতীয় স্থান লাভ কৰোঁতাক", "সকলো অংশগ্ৰহণকাৰীক"]},
+{q:"অলিম্পিকত ৰূপৰ পদক সাধাৰণতে কাক দিয়া হয়?",e:"🥈",a:"দ্বিতীয় স্থান লাভ কৰোঁতাক",o:["প্ৰথম স্থান লাভ কৰোঁতাক", "তৃতীয় স্থান লাভ কৰোঁতাক", "চতুৰ্থ স্থান লাভ কৰোঁতাক"]},
+{q:"অলিম্পিকত ব্ৰঞ্জৰ পদক সাধাৰণতে কাক দিয়া হয়?",e:"🥉",a:"তৃতীয় স্থান লাভ কৰোঁতাক",o:["প্ৰথম স্থান লাভ কৰোঁতাক", "দ্বিতীয় স্থান লাভ কৰোঁতাক", "পঞ্চম স্থান লাভ কৰোঁতাক"]}
+];
+/* প্ৰতিটো প্ৰশ্নত সঠিক উত্তৰ আৰু তিনিটা বিকল্প মিহলাই দেখুওৱা হয়। */
+const questions = quiz.map((item, index) => {
+  const options = [...item.o, item.a];
+  // প্ৰশ্ন অনুসৰি স্থিৰভাৱে বিকল্পৰ ক্ৰম মিহলোৱা
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (index * 17 + i * 13 + 7) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q: item.q, o: options, a: options.indexOf(item.a) };
+});
+const LEVELS=10,PER_LEVEL=10,STORAGE_KEY="sportsQuizProgress_v1";
+let saved={completed:[],best:{},inProgress:null};try{saved={...saved,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch(e){}
+let level=0,questionIndex=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){}}
+function sound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;let tones,type,volume,duration,spacing;if(kind==="correct"){tones=[523.25,659.25,783.99,1046.5];type="sine";volume=.13;duration=.23;spacing=.13}else if(kind==="wrong"){tones=[220,165];type="triangle";volume=.07;duration=.23;spacing=.08}else{tones=[587.33,880];type="sine";volume=.045;duration=.12;spacing=.045}tones.forEach((f,i)=>{const t=now+i*spacing,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.02)});setTimeout(()=>ctx.close(),1200)}catch(e){}}
+// কোমল টেপ-সাউন্ড: পেজৰ যিকোনো ঠাইত ক্লিক/টেপ কৰিলে বাজিব
+ document.addEventListener("click",()=>sound("tap"),true);
+function isUnlocked(n){return n===0||saved.completed.includes(n-1)}
+function renderLevels(){
+  $("levelScreen").style.display="flex";$("gameScreen").style.display="none";
+  const menu=$("levelMenu");menu.innerHTML="";
+  for(let i=0;i<LEVELS;i++){
+    const done=saved.completed.includes(i),unlocked=isUnlocked(i);
+    const b=document.createElement("button");
+    b.className="level-btn"+(done?" done":"")+(i===level?" current":"")+(!unlocked?" locked":"");
+    b.textContent=done?"✓ "+(i+1):(!unlocked?"🔒 ":"")+(i+1);
+    b.disabled=!unlocked;
+    if(unlocked)b.onclick=()=>startLevel(i);
+    menu.appendChild(b);
+  }
+  const next=saved.completed.length>=LEVELS? "সকলো ১০টা লেভেল সম্পূৰ্ণ হৈছে!":`লেভেল ${Math.min(LEVELS,saved.completed.length+1)} খোলা আছে`;
+  $("unlockNote").textContent=next;
+}
+function startLevel(n){
+  if(!isUnlocked(n))return;
+  level=n;questionIndex=0;score=0;answered=false;
+  saved.inProgress={level:n,index:0,score:0};save();
+  $("levelScreen").style.display="none";$("gameScreen").style.display="flex";
+  $("result").style.display="none";$("question").style.display="flex";
+  $("answers").style.display="grid";$("next").style.display="block";
+  $("backBtn").style.display="inline-block";
+  document.querySelector("#gameScreen .media").style.display="flex";
+  document.querySelector("#gameScreen .bottom").style.display="flex";
+  renderQuestion();
+}
+function renderQuestion(){answered=false;const gi=level*10+questionIndex,item=questions[gi];$("levelLabel").textContent=String(level+1);$("counter").textContent=`প্ৰশ্ন ${questionIndex+1} / 10`;$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("totalProgress").textContent=`মুঠ ${gi+1} / 100`;$("progressBar").style.width=(questionIndex/10*100)+"%";$("question").textContent=item.q;$("answers").innerHTML="";item.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)});$("next").disabled=true;$("next").classList.remove("ready");$("next").textContent=questionIndex===9?"লেভেল সম্পূৰ্ণ কৰক":"পৰৱৰ্তী প্ৰশ্ন"}
+function choose(choice){if(answered)return;answered=true;const correct=questions[level*10+questionIndex].a;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});if(choice===correct){score++;sound("correct")}else sound("wrong");$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("next").disabled=false;$("next").classList.add("ready");saved.inProgress={level,index:questionIndex,score};save()}
+$("next").onclick=()=>{if(!answered)return;if(questionIndex<9){questionIndex++;saved.inProgress={level,index:questionIndex,score};save();renderQuestion()}else completeLevel()};
+function completeLevel(){
+  const required=level+1;
+  const passed=score>=required;
+  saved.best[level]=Math.max(saved.best[level]||0,score);
+  if(passed&&!saved.completed.includes(level))saved.completed.push(level);
+  saved.inProgress=null;save();
+  $("progressBar").style.width="100%";
+  $("question").style.display="none";$("answers").style.display="none";
+  document.querySelector("#gameScreen .media").style.display="none";
+  document.querySelector("#gameScreen .bottom").style.display="none";
+  $("next").style.display="none";$("backBtn").style.display="none";
+  $("result").style.display="flex";
+  $("finalScore").textContent=`আপোনাৰ স্কোৰ: ${score} / 10`;
+  $("resultTitle").textContent=passed?"লেভেল সম্পূৰ্ণ!":"চেলেঞ্জ সম্পূৰ্ণ নহ'ল";
+  if(passed){
+    $("resultMessage").textContent=level===LEVELS-1
+      ?"অভিনন্দন! আপুনি সকলো ১০টা লেভেল জয় কৰিছে।"
+      :`আপুনি ${required}টা বা তাতকৈ অধিক শুদ্ধ উত্তৰ দিছে। এতিয়া লেভেল ${level+2} আনলক হৈছে।`;
+    $("retryLevel").style.display="none";
+  }else{
+    $("resultMessage").textContent=`এই লেভেল খুলিবলৈ কমেও ${required}টা শুদ্ধ উত্তৰ লাগিব। পুনৰ চেষ্টা কৰক!`;
+    $("retryLevel").style.display="inline-block";
+  }
+}
+$("backBtn").onclick=()=>{saved.inProgress=null;save();renderLevels()};
+$("retryLevel").onclick=()=>startLevel(level);
+$("toLevels").onclick=renderLevels;
+renderLevels();
+</script></body></html>

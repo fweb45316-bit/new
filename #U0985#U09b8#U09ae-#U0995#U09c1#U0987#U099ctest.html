@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>অসম কুইজ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans Bengali","Noto Sans Assamese","Arial",sans-serif;
+  color:#172033;
+  background:radial-gradient(circle at 15% 10%,#52677c 0,#182b42 48%,#0d1728 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1.5vw,18px);
+}
+.app{
+  width:min(100%,1050px);height:100%;max-height:950px;
+  display:flex;flex-direction:column;gap:clamp(7px,1.2vh,13px);
+}
+.hero{
+  flex:0 0 clamp(112px,25vh,260px);min-height:0;
+  border-radius:clamp(18px,3vw,34px);
+  background:linear-gradient(110deg,#ff9d21,#ffd16a 55%,#ff9d21);
+  box-shadow:0 7px 24px #ffb33d55,inset 0 0 0 2px #ffffff55;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;position:relative;overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #fff7;border-radius:50%;width:150px;height:150px}
+.hero:before{left:-65px;top:-80px}.hero:after{right:-70px;bottom:-100px}
+.hero h1{
+  font-size:clamp(27px,5vw,55px);font-weight:900;line-height:1.35;
+  color:#182033;text-shadow:0 2px 0 #fff8,0 4px 10px #6c3b1740;
+  position:relative;z-index:1;
+}
+.quiz{
+  flex:1;min-height:0;background:#fff;border-radius:clamp(20px,3vw,34px);
+  padding:clamp(13px,2.4vw,25px);display:flex;flex-direction:column;
+  gap:clamp(8px,1.35vh,14px);box-shadow:0 8px 30px #0003;overflow:hidden;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,2.1vw,22px);font-weight:800}
+.progress{height:clamp(10px,1.7vh,17px);background:#dedfe3;border-radius:99px;overflow:hidden;flex-shrink:0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9b20,#ffca55);border-radius:99px;transition:width .3s}
+.question{
+  font-size:clamp(19px,3.2vw,34px);font-weight:900;line-height:1.35;
+  min-height:2.3em;display:flex;align-items:center;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,14px);flex-shrink:0}
+.answer{
+  min-height:clamp(48px,8.5vh,84px);border:3px solid #dce1eb;border-radius:clamp(13px,2vw,22px);
+  background:#f2f5fb;color:#1d293b;text-align:left;padding:8px clamp(10px,2vw,22px);
+  font-size:clamp(14px,2.3vw,23px);font-weight:750;cursor:pointer;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.answer:active{transform:scale(.98)}
+.answer:disabled{cursor:default}
+.answer.correct{background:#d9f7e5;border-color:#20a65a;color:#126b37}
+.answer.wrong{background:#ffe0e0;border-color:#e24b4b;color:#a51e1e}
+.media{
+  flex:1;min-height:70px;border-radius:clamp(14px,2vw,24px);overflow:hidden;
+  background:linear-gradient(135deg,#302e68,#48256b);position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.media img{width:100%;height:100%;object-fit:contain;display:block}
+.media:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff22;border-radius:inherit}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.score{font-size:clamp(15px,2.4vw,23px);font-weight:850}
+.next{
+  min-height:clamp(48px,7.5vh,72px);border:0;border-radius:18px;
+  background:#a9a9a9;color:#fff;font-size:clamp(17px,2.8vw,26px);font-weight:900;
+  width:100%;cursor:not-allowed;flex-shrink:0;
+}
+.next.ready{background:linear-gradient(100deg,#ff9b20,#f6b83c);cursor:pointer;box-shadow:0 5px 14px #ffae3645}
+.result{display:none;text-align:center;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.result h2{font-size:clamp(25px,5vw,46px)}
+.result p{font-size:clamp(19px,3vw,28px);font-weight:800}
+.restart{border:0;border-radius:14px;padding:13px 30px;background:#ff9f26;color:#172033;font-size:20px;font-weight:900}
+@media (max-width:600px){
+  body{padding:6px}
+  .app{gap:7px}
+  .hero{flex-basis:clamp(105px,22vh,205px);border-radius:24px}
+  .quiz{padding:12px;gap:8px;border-radius:24px}
+  .question{min-height:2.25em}
+  .answer{min-height:clamp(46px,7.5vh,66px);border-width:2px}
+  .media{min-height:65px}
+  .next{min-height:48px}
+}
+@media (max-height:650px){
+  .hero{flex-basis:19vh}
+  .quiz{gap:6px;padding:10px}
+  .answer{min-height:42px}
+  .question{font-size:clamp(17px,2.7vw,25px);min-height:1.8em}
+  .media{min-height:55px}
+  .next{min-height:42px}
+}
+
+.hero{justify-content:flex-start;text-align:left;gap:clamp(14px,3vw,34px)}
+.hero h1{text-align:left}
+.portrait-wrap{height:100%;max-height:220px;aspect-ratio:1;flex:0 0 auto;position:relative;display:grid;place-items:center}
+.portrait-wrap:before{content:"";position:absolute;inset:-7px;border-radius:30px;border:4px solid #fff;box-shadow:0 0 10px #fff,0 0 20px #ff8a00;animation:photoRing 2.5s linear infinite}
+.portrait-wrap:after{content:"";position:absolute;inset:-12px;border-radius:35px;border:2px dashed #fff9;animation:photoSpin 9s linear infinite}
+.portrait{width:100%;height:100%;max-height:none;aspect-ratio:1;border:0;position:relative;z-index:1}
+@keyframes photoRing{0%,100%{box-shadow:0 0 8px #fff,0 0 15px #ff8a00}50%{box-shadow:0 0 18px #fff,0 0 32px #ff5a00}}
+@keyframes photoSpin{to{transform:rotate(360deg)}}
+.level-menu{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;overflow:auto;min-height:0;padding:3px}
+.level-btn{border:2px solid #d8deea;border-radius:14px;background:#f3f5fa;padding:10px 4px;font-weight:900;font-size:clamp(13px,2vw,19px);color:#273449}
+.level-btn.done{background:#d9f7e5;border-color:#1eaa58;color:#087b38}
+.level-btn:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+.level-btn.locked{background:#e8ebf1;color:#7b8494;border-color:#d4d9e2}
+.unlock-note{font-size:clamp(12px,1.8vw,16px);font-weight:800;color:#a15b08;text-align:center}
+.level-btn.current{border-color:#ff9f26;box-shadow:0 0 0 3px #ffbd6540}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0;font-weight:900;font-size:clamp(13px,2vw,21px)}
+.level-tag{color:#07833d;background:#dcf8e7;border-radius:9px;padding:4px 9px;white-space:nowrap}
+.back-btn{border:0;background:#e9edf5;color:#273449;border-radius:10px;padding:7px 12px;font-weight:800}
+#levelScreen{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+#gameScreen{display:none;flex-direction:column;gap:clamp(8px,1.2vh,13px);min-height:0;flex:1}
+.level-heading{text-align:center;font-size:clamp(18px,3vw,28px);font-weight:900}
+.level-note{text-align:center;color:#64748b;font-size:clamp(12px,1.8vw,16px)}
+.quiz{gap:clamp(8px,1.2vh,13px)}
+@media(max-width:600px){.hero{gap:12px}.portrait-wrap{max-width:42%;height:100%}.level-menu{gap:7px}.level-btn{padding:9px 2px}}
+@media(max-height:650px){.hero{flex-basis:19vh}.level-menu{gap:6px}.level-btn{padding:6px 2px}}
+
+.media{flex:1;min-height:58px;border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#252d68,#54266d);isolation:isolate}
+.media:before,.media:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;z-index:-1;width:clamp(90px,20vw,180px);height:clamp(90px,20vw,180px);animation:orbitGlow 4s ease-in-out infinite}
+.media:before{left:7%;top:5%}.media:after{right:8%;bottom:-40%}
+.media-content{text-align:center;color:#fff;z-index:1;padding:8px}
+.media-title{font-size:clamp(17px,2.8vw,28px);font-weight:900;animation:softPulse 2s ease-in-out infinite}
+.media-subtitle{font-size:clamp(11px,1.5vw,15px);opacity:.85;margin-top:4px}
+.spark{position:absolute;color:#fff;opacity:.8;font-size:22px;animation:twinkle 2.4s ease-in-out infinite}
+.spark.s1{left:22%;top:18%}.spark.s2{right:20%;top:18%;animation-delay:.7s}.spark.s3{right:10%;bottom:20%;animation-delay:1.2s}
+.equalizer{position:absolute;left:10%;right:10%;bottom:9%;height:20px;display:flex;align-items:center;justify-content:center;gap:5px}
+.equalizer i{display:block;width:5px;height:var(--h,12px);border-radius:20px;background:#f3c66b;animation:bars .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.equalizer i:nth-child(3n){--h:18px;--d:.2s}.equalizer i:nth-child(3n+1){--h:10px;--d:.4s}.equalizer i:nth-child(3n+2){--h:23px;--d:.1s}
+@keyframes bars{from{transform:scaleY(.35);opacity:.65}to{transform:scaleY(1.15);opacity:1}}
+@keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.2);opacity:1}}
+@keyframes orbitGlow{0%,100%{transform:scale(.94);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="portrait-wrap"><img class="portrait" src="https://i.supaimg.com/51a76a25-074e-4631-9720-8cab29dd7f02/7e2b9e58-47cd-4964-af58-db9063c9ab2a.png" alt="অসম কুইজ"></div><h1>অসম<br>কুইজ</h1></header>
+<section class="quiz">
+<div id="levelScreen"><div class="level-heading">কুইজৰ ১০টা লেভেল</div><div class="level-note">প্ৰতিটো লেভেলত ১০টা প্ৰশ্ন আছে। পৰৱৰ্তী লেভেল খুলিবলৈ ক্ৰমে ১, ২, ৩...টা শুদ্ধ উত্তৰ দিব লাগিব।</div><div class="unlock-note" id="unlockNote">লেভেল ১ খোলা আছে</div><div class="level-menu" id="levelMenu"></div>
+<div class="media"><div class="media-content"><div class="media-title">🌿 অসমৰ ঐতিহ্য আৰু সংস্কৃতি 🌿</div><div class="media-subtitle">অসমৰ গৌৰৱময় পৰম্পৰাৰ সৈতে</div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="gameScreen">
+<div class="game-head"><button class="back-btn" id="backBtn">← লেভেল</button><span class="level-tag" id="levelLabel">1</span><span id="counter">প্ৰশ্ন 1 / 10</span></div>
+<div class="topline"><span>স্কোৰ: <b id="scoreTop">0</b></span><span id="totalProgress">মুঠ 0 / 100</span></div><div class="progress"><span id="progressBar"></span></div>
+<h2 class="question" id="question"></h2><div class="answers" id="answers"></div>
+<div class="media"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="media-content"><div class="media-title">🌿 অসমৰ ঐতিহ্য আৰু সংস্কৃতি 🌿</div><div class="media-subtitle">অসমৰ গৌৰৱময় পৰম্পৰাৰ সৈতে</div></div><div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="bottom"><div class="score">মুঠ স্কোৰ: <span id="scoreBottom">0</span></div></div><button class="next" id="next" disabled>পৰৱৰ্তী প্ৰশ্ন</button>
+<div class="result" id="result"><h2 id="resultTitle">লেভেল সম্পূৰ্ণ!</h2><p id="finalScore"></p><p id="resultMessage"></p><button class="restart" id="retryLevel">পুনৰ চেষ্টা কৰক</button><button class="restart" id="toLevels">লেভেল বাছনি কৰক</button></div>
+</div></section></main>
+<script>
+const quiz = [
+{q:"অসমৰ ৰাজধানী কি?",e:"🌿",a:"দিছপুৰ",o:["গুৱাহাটী", "শ্বিলং", "যোৰহাট"]},
+{q:"অসমৰ আটাইতকৈ ডাঙৰ চহৰ কোনখন?",e:"🌿",a:"গুৱাহাটী",o:["শিলচৰ", "ডিব্ৰুগড়", "তেজপুৰ"]},
+{q:"অসমৰ ৰাজ্যিক পশু কি?",e:"🌿",a:"এশিঙীয়া গঁড়",o:["হাতী", "বাঘ", "হৰিণ"]},
+{q:"অসমৰ ৰাজ্যিক চৰাই কি?",e:"🌿",a:"দেওহাঁহ",o:["ময়ূৰ", "শগুন", "কপৌ"]},
+{q:"অসমৰ ৰাজ্যিক ফুল কি?",e:"🌿",a:"কপৌ ফুল",o:["নাহৰ ফুল", "পলাশ ফুল", "শেৱালি ফুল"]},
+{q:"অসমৰ ৰাজ্যিক গছ কি?",e:"🌿",a:"হোলোং",o:["শাল", "নিম", "বট"]},
+{q:"অসমৰ ৰাজ্যিক পানীয় কি?",e:"🌿",a:"চাহ",o:["গাখীৰ", "নাৰিকলৰ পানী", "কফি"]},
+{q:"অসমৰ ৰাজ্যিক উৎসৱ কোনটো?",e:"🌿",a:"বিহু",o:["দুৰ্গা পূজা", "হোলী", "পোংগল"]},
+{q:"অসমৰ প্ৰধান নদী কোনখন?",e:"🌿",a:"ব্ৰহ্মপুত্ৰ",o:["বৰাক", "মানস", "ধনশিৰি"]},
+{q:"ব্ৰহ্মপুত্ৰ নদী তিব্বতত কি নামেৰে জনা যায়?",e:"🌿",a:"য়াৰলুং ছাংপো",o:["মেকং", "ইৰাৱতী", "চিণ্ডৱিন"]},
+{q:"অসমৰ দক্ষিণ অংশৰ প্ৰধান নদী কোনখন?",e:"🌿",a:"বৰাক",o:["ব্ৰহ্মপুত্ৰ", "সোৱণশিৰি", "মানস"]},
+{q:"কাজিৰঙা ৰাষ্ট্ৰীয় উদ্যান কিহৰ বাবে বিখ্যাত?",e:"🌿",a:"এশিঙীয়া গঁড়",o:["সিংহ", "উট", "পেংগুইন"]},
+{q:"কাজিৰঙা ৰাষ্ট্ৰীয় উদ্যান কোনখন ৰাজ্যত অৱস্থিত?",e:"🌿",a:"অসম",o:["মেঘালয়", "নাগালেণ্ড", "অৰুণাচল প্ৰদেশ"]},
+{q:"মানস ৰাষ্ট্ৰীয় উদ্যান অসমৰ কোন অঞ্চলত অৱস্থিত?",e:"🌿",a:"পশ্চিম অসম",o:["উজনি অসম", "বৰাক উপত্যকা", "মধ্য অসম"]},
+{q:"ডিব্ৰু-ছৈখোৱা ৰাষ্ট্ৰীয় উদ্যান কোন জিলাৰ ওচৰত?",e:"🌿",a:"ডিব্ৰুগড় আৰু তিনিচুকীয়া অঞ্চলত",o:["কামৰূপ আৰু নলবাৰী", "ধুবুৰী আৰু গোৱালপাৰা", "কৰিমগঞ্জ আৰু হাইলাকান্দি"]},
+{q:"অসমৰ বিখ্যাত নদীদ্বীপ কোনটো?",e:"🌿",a:"মাজুলী",o:["উমানন্দ", "দীঘলীপুখুৰী", "পবিতৰা"]},
+{q:"মাজুলী কোনখন নদীৰ মাজত অৱস্থিত?",e:"🌿",a:"ব্ৰহ্মপুত্ৰ",o:["বৰাক", "মানস", "কপিলী"]},
+{q:"উমানন্দ দ্বীপ কোনখন নদীত অৱস্থিত?",e:"🌿",a:"ব্ৰহ্মপুত্ৰ",o:["বৰাক", "সোৱণশিৰি", "ধনশিৰি"]},
+{q:"অসমৰ বিখ্যাত সত্ৰীয়া নৃত্যৰ প্ৰৱৰ্তক কোন?",e:"🌿",a:"শ্ৰীমন্ত শংকৰদেৱ",o:["মাধৱদেৱ", "আজান ফকীৰ", "লাচিত বৰফুকন"]},
+{q:"একশৰণ নামধৰ্মৰ প্ৰৱৰ্তক কোন?",e:"🌿",a:"শ্ৰীমন্ত শংকৰদেৱ",o:["মাধৱদেৱ", "দামোদৰদেৱ", "হৰিদেৱ"]},
+{q:"শ্ৰীমন্ত শংকৰদেৱৰ প্ৰধান শিষ্য কোন আছিল?",e:"🌿",a:"মাধৱদেৱ",o:["লাচিত বৰফুকন", "গোপীনাথ বৰদলৈ", "ভট্টদেৱ"]},
+{q:"‘কীৰ্তন-ঘোষা’ কোনে ৰচনা কৰিছিল?",e:"🌿",a:"শ্ৰীমন্ত শংকৰদেৱ",o:["মাধৱদেৱ", "লক্ষ্মীনাথ বেজবৰুৱা", "হেমচন্দ্ৰ বৰুৱা"]},
+{q:"‘নামঘোষা’ৰ ৰচক কোন?",e:"🌿",a:"মাধৱদেৱ",o:["শংকৰদেৱ", "ভট্টদেৱ", "অনন্ত কন্দলি"]},
+{q:"অসমীয়া ভাষাৰ প্ৰথম ব্যাকৰণৰ ৰচক কোন?",e:"🌿",a:"নাথান ব্ৰাউন",o:["হেমচন্দ্ৰ বৰুৱা", "লক্ষ্মীনাথ বেজবৰুৱা", "আনন্দৰাম ঢেকিয়াল ফুকন"]},
+{q:"‘হেমকোষ’ৰ সংকলক কোন?",e:"🌿",a:"হেমচন্দ্ৰ বৰুৱা",o:["নাথান ব্ৰাউন", "গুণাভিৰাম বৰুৱা", "লক্ষ্মীনাথ বেজবৰুৱা"]},
+{q:"‘বুঢ়ী আইৰ সাধু’ৰ ৰচক কোন?",e:"🌿",a:"লক্ষ্মীনাথ বেজবৰুৱা",o:["হেমচন্দ্ৰ বৰুৱা", "জ্যোতিপ্ৰসাদ আগৰৱালা", "বিষ্ণুপ্ৰসাদ ৰাভা"]},
+{q:"‘অসমীয়া সাহিত্যৰ বুৰঞ্জী’ৰ সৈতে জড়িত সাহিত্যিক কোন?",e:"🌿",a:"বিৰিঞ্চি কুমাৰ বৰুৱা",o:["ভূপেন হাজৰিকা", "জ্যোতিপ্ৰসাদ আগৰৱালা", "হেমচন্দ্ৰ বৰুৱা"]},
+{q:"‘জোনাকী’ আলোচনী প্ৰথম প্ৰকাশ কিমান চনত?",e:"🌿",a:"১৮৮৯ চনত",o:["১৮৭২ চনত", "১৯০৫ চনত", "১৯১৭ চনত"]},
+{q:"‘জোনাকী’ আলোচনীৰ প্ৰথম সম্পাদক কোন আছিল?",e:"🌿",a:"চন্দ্ৰকুমাৰ আগৰৱালা",o:["লক্ষ্মীনাথ বেজবৰুৱা", "হেমচন্দ্ৰ গোস্বামী", "আনন্দচন্দ্ৰ আগৰৱালা"]},
+{q:"অসম সাহিত্য সভা কিমান চনত প্ৰতিষ্ঠা হৈছিল?",e:"🌿",a:"১৯১৭ চনত",o:["১৮৮৯ চনত", "১৯২৬ চনত", "১৯৪৭ চনত"]},
+{q:"অসম সাহিত্য সভাৰ প্ৰথম অধিৱেশন ক'ত অনুষ্ঠিত হৈছিল?",e:"🌿",a:"শিৱসাগৰত",o:["গুৱাহাটীত", "যোৰহাটত", "তেজপুৰত"]},
+{q:"অসমৰ প্ৰথম মুখ্যমন্ত্ৰী কোন আছিল?",e:"🌿",a:"গোপীনাথ বৰদলৈ",o:["বিষ্ণুৰাম মেধি", "তৰুণ গগৈ", "বিমলা প্ৰসাদ চলিহা"]},
+{q:"গোপীনাথ বৰদলৈক কি উপাধিৰে জনা যায়?",e:"🌿",a:"লোকপ্ৰিয়",o:["দেশপ্ৰাণ", "অসম কেশৰী", "জননায়ক"]},
+{q:"অসমৰ প্ৰথম মহিলা মুখ্যমন্ত্ৰী কোন?",e:"🌿",a:"ছৈয়দা আনোৱাৰা টাইমূৰ",o:["চন্দ্ৰপ্ৰভা শইকীয়ানী", "ইন্দিৰা মিৰি", "নলিনী বালা দেৱী"]},
+{q:"অসমৰ প্ৰথম ৰাজ্যপাল কোন আছিল?",e:"🌿",a:"জয়ৰামদাস দৌলতৰাম",o:["বিষ্ণুৰাম মেধি", "গোপীনাথ বৰদলৈ", "চন্দ্ৰেশ্বৰ প্ৰসাদ"]},
+{q:"অসম কেতিয়া ভাৰতৰ এখন ৰাজ্য হয়?",e:"🌿",a:"১৯৫০ চনত",o:["১৯৪৭ চনত", "১৯৫৬ চনত", "১৯৬৩ চনত"]},
+{q:"অসমৰ ৰাজ্যিক দিৱস ‘অসম দিৱস’ কেতিয়া পালন কৰা হয়?",e:"🌿",a:"২ ডিচেম্বৰ",o:["১৫ আগষ্ট", "২৬ জানুৱাৰী", "১ মে'"]},
+{q:"অসম দিৱস কাক স্মৰণ কৰি পালন কৰা হয়?",e:"🌿",a:"চাওলুং চুকাফা",o:["লাচিত বৰফুকন", "শংকৰদেৱ", "গোপীনাথ বৰদলৈ"]},
+{q:"আহোম ৰাজ্যৰ প্ৰতিষ্ঠাপক কোন?",e:"🌿",a:"চাওলুং চুকাফা",o:["লাচিত বৰফুকন", "ৰুদ্ৰসিংহ", "গদাধৰ সিংহ"]},
+{q:"চুকাফাই অসমত আহোম ৰাজ্য কিমান চনত স্থাপন কৰিছিল?",e:"🌿",a:"১২২৮ চনত",o:["১২০৬ চনত", "১২৬৮ চনত", "১৩২৮ চনত"]},
+{q:"আহোমসকলে প্ৰায় কিমান বছৰ অসম শাসন কৰিছিল?",e:"🌿",a:"প্ৰায় ৬০০ বছৰ",o:["প্ৰায় ২০০ বছৰ", "প্ৰায় ৩০০ বছৰ", "প্ৰায় ৯০০ বছৰ"]},
+{q:"সৰাইঘাটৰ যুদ্ধ কিমান চনত হৈছিল?",e:"🌿",a:"১৬৭১ চনত",o:["১৫২৬ চনত", "১৬১৫ চনত", "১৭৫৭ চনত"]},
+{q:"সৰাইঘাটৰ যুদ্ধত আহোম সেনাৰ সেনাপতি কোন আছিল?",e:"🌿",a:"লাচিত বৰফুকন",o:["চুকাফা", "ৰুদ্ৰসিংহ", "মোমাই তামুলী বৰবৰুৱা"]},
+{q:"সৰাইঘাটৰ যুদ্ধত আহোমসকলে কাৰ বিৰুদ্ধে যুঁজিছিল?",e:"🌿",a:"মোগলৰ বিৰুদ্ধে",o:["ব্ৰিটিছৰ বিৰুদ্ধে", "পৰ্তুগীজৰ বিৰুদ্ধে", "ডাচসকলৰ বিৰুদ্ধে"]},
+{q:"লাচিত দিৱস কেতিয়া পালন কৰা হয়?",e:"🌿",a:"২৪ নৱেম্বৰ",o:["২ ডিচেম্বৰ", "১৫ আগষ্ট", "২৬ জানুৱাৰী"]},
+{q:"ৰংঘৰ কোন ঠাইত অৱস্থিত?",e:"🌿",a:"শিৱসাগৰ",o:["গুৱাহাটী", "তেজপুৰ", "ধুবুৰী"]},
+{q:"তলাতল ঘৰ কোন ঠাইত অৱস্থিত?",e:"🌿",a:"শিৱসাগৰ",o:["যোৰহাট", "নগাঁও", "বৰপেটা"]},
+{q:"কাৰেংঘৰ কোন ঠাইত অৱস্থিত?",e:"🌿",a:"গড়গাঁও",o:["মাজুলী", "হাজো", "শুৱালকুছি"]},
+{q:"শিৱদৌল কোন ঠাইত অৱস্থিত?",e:"🌿",a:"শিৱসাগৰ",o:["গুৱাহাটী", "ডিব্ৰুগড়", "তেজপুৰ"]},
+{q:"কামাখ্যা মন্দিৰ কোন পাহাৰত অৱস্থিত?",e:"🌿",a:"নীলাচল পাহাৰ",o:["চিত্ৰাচল পাহাৰ", "নৱগ্ৰহ পাহাৰ", "শৰণীয়া পাহাৰ"]},
+{q:"কামাখ্যা মন্দিৰ কোন চহৰত অৱস্থিত?",e:"🌿",a:"গুৱাহাটী",o:["যোৰহাট", "শিলচৰ", "ডিব্ৰুগড়"]},
+{q:"হাজো কোন জিলাত অৱস্থিত?",e:"🌿",a:"কামৰূপ",o:["শিৱসাগৰ", "ডিব্ৰুগড়", "কাছাৰ"]},
+{q:"পোৱামক্কা কোন ঠাইত অৱস্থিত?",e:"🌿",a:"হাজো",o:["শিৱসাগৰ", "মাজুলী", "তেজপুৰ"]},
+{q:"অসমৰ বিখ্যাত ৰেচম নগৰী কোনখন?",e:"🌿",a:"শুৱালকুছি",o:["ডিগবৈ", "মাৰ্ঘেৰিটা", "হাফলং"]},
+{q:"শুৱালকুছি কোন উদ্যোগৰ বাবে বিখ্যাত?",e:"🌿",a:"ৰেচম বয়ন",o:["কাগজ উদ্যোগ", "তেল শোধন", "চাহ প্ৰস্তুতকৰণ"]},
+{q:"অসমৰ প্ৰথম তেল শোধনাগাৰ ক'ত স্থাপন কৰা হৈছিল?",e:"🌿",a:"ডিগবৈ",o:["নুনমাটি", "বঙাইগাঁও", "নুমলীগড়"]},
+{q:"ডিগবৈ তেল শোধনাগাৰ কোন জিলাত?",e:"🌿",a:"তিনিচুকীয়া",o:["কামৰূপ", "নগাঁও", "বৰপেটা"]},
+{q:"অসমৰ প্ৰথমখন ৰেলগাড়ী চলাচলৰ সৈতে জড়িত ঐতিহাসিক ঠাই কোনখন?",e:"🌿",a:"ডিব্ৰুগড় অঞ্চল",o:["ধুবুৰী", "হাফলং", "কৰিমগঞ্জ"]},
+{q:"অসমৰ প্ৰধান কৃষিজাত শস্য কি?",e:"🌿",a:"ধান",o:["গম", "জোৱাৰ", "বাজৰা"]},
+{q:"অসমৰ বিখ্যাত চাহ উৎপাদন অঞ্চল কোনটো?",e:"🌿",a:"উজনি অসম",o:["বৰাক উপত্যকা", "কাৰ্বি পাহাৰ", "ধুবুৰী অঞ্চল"]},
+{q:"অসমৰ চাহৰ নিলাম কেন্দ্ৰ ক'ত আছে?",e:"🌿",a:"গুৱাহাটী",o:["শিলচৰ", "তেজপুৰ", "হাফলং"]},
+{q:"অসমৰ কোন জিলাত কয়লা উৎপাদনৰ বাবে মাৰ্ঘেৰিটা বিখ্যাত?",e:"🌿",a:"তিনিচুকীয়া",o:["নলবাৰী", "বৰপেটা", "কামৰূপ"]},
+{q:"অসমৰ এখন পাহাৰীয়া জিলা কোনখন?",e:"🌿",a:"কাৰ্বি আংলং",o:["ধুবুৰী", "নলবাৰী", "মৰিগাঁও"]},
+{q:"ডিমা হাছাও জিলাৰ মুখ্য চহৰ কোনখন?",e:"🌿",a:"হাফলং",o:["ডিফু", "হোজাই", "গোলাঘাট"]},
+{q:"কাৰ্বি আংলং জিলাৰ মুখ্য চহৰ কোনখন?",e:"🌿",a:"ডিফু",o:["হাফলং", "শিলচৰ", "যোৰহাট"]},
+{q:"অসমৰ বৰাক উপত্যকাৰ প্ৰধান চহৰ কোনখন?",e:"🌿",a:"শিলচৰ",o:["তেজপুৰ", "ডিব্ৰুগড়", "গুৱাহাটী"]},
+{q:"অসমৰ কোন ঠাইত বিখ্যাত ‘মাজুলীৰ ৰাস’ অনুষ্ঠিত হয়?",e:"🌿",a:"মাজুলী",o:["হাজো", "শুৱালকুছি", "ডিগবৈ"]},
+{q:"বিহুৰ কেইটা প্ৰধান ৰূপ আছে?",e:"🌿",a:"তিনিটা",o:["দুটা", "চাৰিটা", "পাঁচটা"]},
+{q:"বহাগ বিহু কোন মাহত পালন কৰা হয়?",e:"🌿",a:"ব'হাগ",o:["মাঘ", "কাতি", "আহিন"]},
+{q:"মাঘ বিহু আন কি নামেৰে জনা যায়?",e:"🌿",a:"ভোগালী বিহু",o:["ৰঙালী বিহু", "কঙালী বিহু", "দেউল বিহু"]},
+{q:"কাতি বিহু আন কি নামেৰে জনা যায়?",e:"🌿",a:"কঙালী বিহু",o:["ভোগালী বিহু", "ৰঙালী বিহু", "ব'হাগী বিহু"]},
+{q:"বহাগ বিহু আন কি নামেৰে জনা যায়?",e:"🌿",a:"ৰঙালী বিহু",o:["ভোগালী বিহু", "কঙালী বিহু", "মাঘালী বিহু"]},
+{q:"বিহুৰ সময়ত বজোৱা পৰম্পৰাগত বাদ্যযন্ত্ৰ কোনটো?",e:"🌿",a:"ঢোল",o:["সেতাৰ", "তবলা", "সৰোদ"]},
+{q:"পেঁপা সাধাৰণতে কিহেৰে তৈয়াৰ কৰা হয়?",e:"🌿",a:"ম'হৰ শিঙেৰে",o:["বাঁহেৰে", "মাটিৰে", "লোহাৰে"]},
+{q:"গামোচা অসমীয়া সংস্কৃতিৰ কি প্ৰতীক?",e:"🌿",a:"সন্মান আৰু আদৰৰ",o:["যুদ্ধৰ", "কৃষি কৰৰ", "বাণিজ্যৰ"]},
+{q:"অসমৰ পৰম্পৰাগত খাদ্যৰ এবিধ কি?",e:"🌿",a:"খাৰ",o:["ধোকলা", "ইডলি", "লিট্টি"]},
+{q:"অসমৰ বিখ্যাত মিঠাই ‘পিঠা’ সাধাৰণতে কেতিয়া বিশেষভাৱে খোৱা হয়?",e:"🌿",a:"বিহুৰ সময়ত",o:["দীপাৱলীত", "ঈদতহে", "খ্ৰীষ্টমাছতহে"]},
+{q:"অসমৰ লোকগীতৰ এটা প্ৰধান ধাৰা কি?",e:"🌿",a:"বিহুগীত",o:["ভজন", "গজল", "কীৰ্তনিয়া"]},
+{q:"ভূপেন হাজৰিকা কোন ক্ষেত্ৰত বিখ্যাত?",e:"🌿",a:"সংগীত আৰু চলচ্চিত্ৰ",o:["ক্ৰিকেট", "মল্লযুদ্ধ", "জ্যোতিৰ্বিজ্ঞান"]},
+{q:"ভূপেন হাজৰিকাক কি নামেৰে জনা যায়?",e:"🌿",a:"সুধাকণ্ঠ",o:["কলাগুৰু", "ৰূপকোঁৱৰ", "দেশপ্ৰাণ"]},
+{q:"জ্যোতিপ্ৰসাদ আগৰৱালাক কি উপাধিৰে জনা যায়?",e:"🌿",a:"ৰূপকোঁৱৰ",o:["সুধাকণ্ঠ", "কলাগুৰু", "লোকপ্ৰিয়"]},
+{q:"বিষ্ণুপ্ৰসাদ ৰাভাক কি নামেৰে জনা যায়?",e:"🌿",a:"কলাগুৰু",o:["ৰূপকোঁৱৰ", "সুধাকণ্ঠ", "লোকপ্ৰিয়"]},
+{q:"‘জয়মতী’ চলচ্চিত্ৰৰ পৰিচালক কোন?",e:"🌿",a:"জ্যোতিপ্ৰসাদ আগৰৱালা",o:["ভূপেন হাজৰিকা", "বিষ্ণুপ্ৰসাদ ৰাভা", "ফণী শৰ্মা"]},
+{q:"‘জয়মতী’ অসমীয়া চলচ্চিত্ৰ কিমান চনত মুক্তি পাইছিল?",e:"🌿",a:"১৯৩৫ চনত",o:["১৯২৫ চনত", "১৯৪৫ চনত", "১৯৫৫ চনত"]},
+{q:"অসমৰ প্ৰথম অসমীয়া চলচ্চিত্ৰখনৰ নাম কি?",e:"🌿",a:"জয়মতী",o:["ইন্দ্ৰমালতী", "পিয়লি ফুকন", "চিৰাজ"]},
+{q:"‘ইন্দ্ৰমালতী’ চলচ্চিত্ৰৰ সৈতে জড়িত ব্যক্তি কোন?",e:"🌿",a:"জ্যোতিপ্ৰসাদ আগৰৱালা",o:["লক্ষ্মীনাথ বেজবৰুৱা", "হেমচন্দ্ৰ বৰুৱা", "ভূপেন হাজৰিকা"]},
+{q:"অসমৰ প্ৰথম মহিলা সাহিত্য অকাডেমি বঁটা বিজয়ী কোন?",e:"🌿",a:"নলিনী বালা দেৱী",o:["চন্দ্ৰপ্ৰভা শইকীয়ানী", "ইন্দিৰা গোস্বামী", "নিৰ্মলপ্ৰভা বৰদলৈ"]},
+{q:"জ্ঞানপীঠ বঁটা লাভ কৰা অসমীয়া সাহিত্যিক কোন?",e:"🌿",a:"ইন্দিৰা গোস্বামী",o:["লক্ষ্মীনাথ বেজবৰুৱা", "হেমচন্দ্ৰ বৰুৱা", "ভূপেন হাজৰিকা"]},
+{q:"ইন্দিৰা গোস্বামী কোন নামেৰে অধিক পৰিচিত?",e:"🌿",a:"মামণি ৰয়ছম গোস্বামী",o:["নলিনী বালা দেৱী", "চন্দ্ৰপ্ৰভা শইকীয়ানী", "নিৰ্মলপ্ৰভা বৰদলৈ"]},
+{q:"অসমৰ বিখ্যাত চিকিৎসা আৰু শিক্ষাৰ প্ৰতিষ্ঠান ‘AIIMS’ ক'ত অৱস্থিত?",e:"🌿",a:"চাংসাৰীত",o:["ডিব্ৰুগড়ত", "শিলচৰত", "যোৰহাটত"]},
+{q:"গুৱাহাটী বিশ্ববিদ্যালয় কিমান চনত স্থাপিত হৈছিল?",e:"🌿",a:"১৯৪৮ চনত",o:["১৯৩৫ চনত", "১৯৫৬ চনত", "১৯৬৫ চনত"]},
+{q:"ডিব্ৰুগড় বিশ্ববিদ্যালয় কিমান চনত স্থাপিত হৈছিল?",e:"🌿",a:"১৯৬৫ চনত",o:["১৯৪৮ চনত", "১৯৫০ চনত", "১৯৭৫ চনত"]},
+{q:"অসমৰ উচ্চ ন্যায়ালয়ৰ নাম কি?",e:"🌿",a:"গুৱাহাটী উচ্চ ন্যায়ালয়",o:["শিলচৰ উচ্চ ন্যায়ালয়", "যোৰহাট উচ্চ ন্যায়ালয়", "ডিব্ৰুগড় উচ্চ ন্যায়ালয়"]},
+{q:"গুৱাহাটী উচ্চ ন্যায়ালয় কিমান চনত স্থাপিত হৈছিল?",e:"🌿",a:"১৯৪৮ চনত",o:["১৯৩৫ চনত", "১৯৫৬ চনত", "১৯৬২ চনত"]},
+{q:"অসমৰ ৰাজ্যিক সংগ্ৰহালয় ক'ত অৱস্থিত?",e:"🌿",a:"গুৱাহাটী",o:["শিৱসাগৰ", "ডিব্ৰুগড়", "শিলচৰ"]},
+{q:"অসমৰ বিখ্যাত ‘আমচাং’ অভয়াৰণ্য ক'ত অৱস্থিত?",e:"🌿",a:"গুৱাহাটী মহানগৰীৰ ওচৰত",o:["শিলচৰৰ ওচৰত", "ডিব্ৰুগড়ৰ ওচৰত", "ধুবুৰীৰ ওচৰত"]},
+{q:"পবিতৰা অভয়াৰণ্য কিহৰ বাবে বিখ্যাত?",e:"🌿",a:"এশিঙীয়া গঁড়",o:["সিংহ", "হাতী", "কৃষ্ণসাৰ"]},
+{q:"ওৰাং ৰাষ্ট্ৰীয় উদ্যানক আন কি নামেৰে জনা যায়?",e:"🌿",a:"ৰাজীৱ গান্ধী ওৰাং ৰাষ্ট্ৰীয় উদ্যান",o:["মানস ৰাষ্ট্ৰীয় উদ্যান", "নামেৰী ৰাষ্ট্ৰীয় উদ্যান", "ডিব্ৰু-ছৈখোৱা ৰাষ্ট্ৰীয় উদ্যান"]},
+{q:"নামেৰী ৰাষ্ট্ৰীয় উদ্যান কোন জিলাত অৱস্থিত?",e:"🌿",a:"শোণিতপুৰ",o:["কামৰূপ", "ধুবুৰী", "তিনিচুকীয়া"]},
+{q:"অসমৰ কোন ৰাষ্ট্ৰীয় উদ্যান বাঘ সংৰক্ষণৰ বাবেও জনাজাত?",e:"🌿",a:"মানস",o:["ডিব্ৰু-ছৈখোৱা", "পবিতৰা", "উমানন্দ"]}
+];
+/* প্ৰতিটো প্ৰশ্নত সঠিক উত্তৰ আৰু তিনিটা বিকল্প মিহলাই দেখুওৱা হয়। */
+const questions = quiz.map((item, index) => {
+  const options = [...item.o, item.a];
+  // প্ৰশ্ন অনুসৰি স্থিৰভাৱে বিকল্পৰ ক্ৰম মিহলোৱা
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = (index * 17 + i * 13 + 7) % (i + 1);
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q: item.q, o: options, a: options.indexOf(item.a) };
+});
+const LEVELS=10,PER_LEVEL=10,STORAGE_KEY="axomQuizProgress_v1";
+let saved={completed:[],best:{},inProgress:null};try{saved={...saved,...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}}catch(e){}
+let level=0,questionIndex=0,score=0,answered=false;const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(saved))}catch(e){}}
+function sound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;let tones,type,volume,duration,spacing;if(kind==="correct"){tones=[523.25,659.25,783.99,1046.5];type="sine";volume=.13;duration=.23;spacing=.13}else if(kind==="wrong"){tones=[220,165];type="triangle";volume=.07;duration=.23;spacing=.08}else{tones=[587.33,880];type="sine";volume=.045;duration=.12;spacing=.045}tones.forEach((f,i)=>{const t=now+i*spacing,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.02)});setTimeout(()=>ctx.close(),1200)}catch(e){}}
+// কোমল টেপ-সাউন্ড: পেজৰ যিকোনো ঠাইত ক্লিক/টেপ কৰিলে বাজিব
+ document.addEventListener("click",()=>sound("tap"),true);
+function isUnlocked(n){return n===0||saved.completed.includes(n-1)}
+function renderLevels(){
+  $("levelScreen").style.display="flex";$("gameScreen").style.display="none";
+  const menu=$("levelMenu");menu.innerHTML="";
+  for(let i=0;i<LEVELS;i++){
+    const done=saved.completed.includes(i),unlocked=isUnlocked(i);
+    const b=document.createElement("button");
+    b.className="level-btn"+(done?" done":"")+(i===level?" current":"")+(!unlocked?" locked":"");
+    b.textContent=done?"✓ "+(i+1):(!unlocked?"🔒 ":"")+(i+1);
+    b.disabled=!unlocked;
+    if(unlocked)b.onclick=()=>startLevel(i);
+    menu.appendChild(b);
+  }
+  const next=saved.completed.length>=LEVELS? "সকলো ১০টা লেভেল সম্পূৰ্ণ হৈছে!":`লেভেল ${Math.min(LEVELS,saved.completed.length+1)} খোলা আছে`;
+  $("unlockNote").textContent=next;
+}
+function startLevel(n){
+  if(!isUnlocked(n))return;
+  level=n;questionIndex=0;score=0;answered=false;
+  saved.inProgress={level:n,index:0,score:0};save();
+  $("levelScreen").style.display="none";$("gameScreen").style.display="flex";
+  $("result").style.display="none";$("question").style.display="flex";
+  $("answers").style.display="grid";$("next").style.display="block";
+  $("backBtn").style.display="inline-block";
+  document.querySelector("#gameScreen .media").style.display="flex";
+  document.querySelector("#gameScreen .bottom").style.display="flex";
+  renderQuestion();
+}
+function renderQuestion(){answered=false;const gi=level*10+questionIndex,item=questions[gi];$("levelLabel").textContent=String(level+1);$("counter").textContent=`প্ৰশ্ন ${questionIndex+1} / 10`;$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("totalProgress").textContent=`মুঠ ${gi+1} / 100`;$("progressBar").style.width=(questionIndex/10*100)+"%";$("question").textContent=item.q;$("answers").innerHTML="";item.o.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>choose(i);$("answers").appendChild(b)});$("next").disabled=true;$("next").classList.remove("ready");$("next").textContent=questionIndex===9?"লেভেল সম্পূৰ্ণ কৰক":"পৰৱৰ্তী প্ৰশ্ন"}
+function choose(choice){if(answered)return;answered=true;const correct=questions[level*10+questionIndex].a;[...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});if(choice===correct){score++;sound("correct")}else sound("wrong");$("scoreTop").textContent=score;$("scoreBottom").textContent=score;$("next").disabled=false;$("next").classList.add("ready");saved.inProgress={level,index:questionIndex,score};save()}
+$("next").onclick=()=>{if(!answered)return;if(questionIndex<9){questionIndex++;saved.inProgress={level,index:questionIndex,score};save();renderQuestion()}else completeLevel()};
+function completeLevel(){
+  const required=level+1;
+  const passed=score>=required;
+  saved.best[level]=Math.max(saved.best[level]||0,score);
+  if(passed&&!saved.completed.includes(level))saved.completed.push(level);
+  saved.inProgress=null;save();
+  $("progressBar").style.width="100%";
+  $("question").style.display="none";$("answers").style.display="none";
+  document.querySelector("#gameScreen .media").style.display="none";
+  document.querySelector("#gameScreen .bottom").style.display="none";
+  $("next").style.display="none";$("backBtn").style.display="none";
+  $("result").style.display="flex";
+  $("finalScore").textContent=`আপোনাৰ স্কোৰ: ${score} / 10`;
+  $("resultTitle").textContent=passed?"লেভেল সম্পূৰ্ণ!":"চেলেঞ্জ সম্পূৰ্ণ নহ'ল";
+  if(passed){
+    $("resultMessage").textContent=level===LEVELS-1
+      ?"অভিনন্দন! আপুনি সকলো ১০টা লেভেল জয় কৰিছে।"
+      :`আপুনি ${required}টা বা তাতকৈ অধিক শুদ্ধ উত্তৰ দিছে। এতিয়া লেভেল ${level+2} আনলক হৈছে।`;
+    $("retryLevel").style.display="none";
+  }else{
+    $("resultMessage").textContent=`এই লেভেল খুলিবলৈ কমেও ${required}টা শুদ্ধ উত্তৰ লাগিব। পুনৰ চেষ্টা কৰক!`;
+    $("retryLevel").style.display="inline-block";
+  }
+}
+$("backBtn").onclick=()=>{saved.inProgress=null;save();renderLevels()};
+$("retryLevel").onclick=()=>startLevel(level);
+$("toLevels").onclick=renderLevels;
+renderLevels();
+</script></body></html>
